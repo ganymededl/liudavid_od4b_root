@@ -94,63 +94,154 @@ h1 em { font-style: normal; color: var(--cp-accent); }
 .colophon { color: var(--cp-text-soft); font-size: 9px; line-height: 2; letter-spacing: .09em; text-transform: uppercase;
   font-family: Consolas, "Courier New", Courier, monospace; }
 
-.plates { display: grid; gap: 0; }
-.plate { display: grid; grid-template-columns: 470px 1fr; gap: 46px; align-items: center;
-  padding: 44px 0; border-bottom: 1px solid var(--cp-border); text-decoration: none; }
-.plate:hover .shot { transform: translateY(-4px); box-shadow: var(--cp-shadow); }
-.plate:hover .enter { color: var(--cp-accent); }
-.plate:hover .enter span { transform: translateX(5px); }
-.plate-media { display: grid; gap: 10px; align-content: start; }
-.shot { width: 100%; aspect-ratio: 576 / 400; object-fit: cover; display: block; border: 1px solid var(--cp-border);
-  border-radius: 16px; background: var(--cp-surface-soft); transition: transform .25s ease, box-shadow .25s ease; }
-.build-label {
+.catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 28px 0 22px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill-btn {
+  border: 1px solid var(--cp-border);
+  background: var(--cp-bg-elevated);
+  color: var(--cp-text-soft);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: Consolas, "Courier New", Courier, monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.pill-btn:hover {
+  border-color: var(--cp-border-strong);
+  color: var(--cp-text);
+}
+.pill-btn.active {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+}
+.catalog-count {
   color: var(--cp-text-soft);
   font-family: Consolas, "Courier New", Courier, monospace;
   font-size: 10px;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.build-label strong { color: var(--cp-accent); font-weight: 600; }
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 18px;
+}
+.plate {
+  display: flex;
+  flex-direction: column;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.plate:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cp-shadow);
+  border-color: var(--cp-accent);
+}
+.plate:hover .shot { transform: scale(1.03); }
+.plate:hover .enter { color: var(--cp-accent); }
+.plate:hover .enter span { transform: translateX(5px); }
+.plate-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--cp-surface-soft);
+  border-bottom: 1px solid var(--cp-border);
+}
+.shot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background: var(--cp-surface-soft);
+  transition: transform .35s ease;
+}
+.plate.film .shot { object-fit: cover; }
+.build-label {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(18, 18, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(240, 240, 244, 0.9);
+  font-family: Consolas, "Courier New", Courier, monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.build-label strong { color: #fd8ea1; font-weight: 600; }
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 20px 22px 22px;
+}
 .body .index { color: var(--cp-accent); display: flex; align-items: center; gap: 10px; }
-.body .index::after { content: ""; height: 1px; width: 26px; background: var(--cp-accent); }
-.body h2 { margin: 16px 0 0; font-size: 27px; font-weight: 350; letter-spacing: -.035em; }
-.body .what { margin: 14px 0 0; color: var(--cp-text-muted); font-size: 13.5px; line-height: 1.8; max-width: 480px; }
-.body .how { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-.body .how li { color: var(--cp-text-soft); font-size: 11px; line-height: 1.6; display: flex; gap: 10px; }
-.body .how li::before { content: ""; margin-top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--cp-border-strong); flex: none; }
-.meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.tag { border: 1px solid var(--cp-border); border-radius: 999px; padding: 6px 11px; color: var(--cp-text-soft);
-  font-family: Consolas, "Courier New", Courier, monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.body .index::after { content: ""; height: 1px; width: 22px; background: var(--cp-accent); }
+.body h2 { margin: 11px 0 0; font-size: 20px; font-weight: 450; letter-spacing: -.025em; line-height: 1.24; }
+.body .what { margin: 10px 0 0; color: var(--cp-text-muted); font-size: 13px; line-height: 1.66; }
+.body .how { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.body .how li { color: var(--cp-text-soft); font-size: 11px; line-height: 1.55; display: flex; gap: 8px; }
+.body .how li::before { content: ""; margin-top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--cp-border-strong); flex: none; }
+.meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { border: 1px solid var(--cp-border); border-radius: 999px; padding: 4px 9px; color: var(--cp-text-soft);
+  font-family: Consolas, "Courier New", Courier, monospace; font-size: 8.5px; letter-spacing: .07em; text-transform: uppercase; }
 .tag.model { border-color: var(--cp-accent); color: var(--cp-accent); }
-.enter { margin-top: 24px; display: inline-flex; align-items: center; gap: 9px; color: var(--cp-text);
+.enter { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 9px; color: var(--cp-text);
   font-family: Consolas, "Courier New", Courier, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .enter span { transition: transform .2s ease; }
-.plate.film .shot { aspect-ratio: 16 / 9; object-fit: contain; }
-.release-note { padding: 22px 26px; margin: 28px 0 0; border-left: 2px solid var(--cp-accent);
-  background: var(--cp-bg-elevated); color: var(--cp-text-muted); font-size: 13px; line-height: 1.8; }
-.release-note p { margin: 0 0 10px; }
+.release-note { padding: 18px 22px; margin: 24px 0 0; border-left: 2px solid var(--cp-accent);
+  background: var(--cp-bg-elevated); color: var(--cp-text-muted); font-size: 12.5px; line-height: 1.75; }
+.release-note p { margin: 0 0 8px; }
 .release-note p:last-child { margin-bottom: 0; }
 .release-note .mono, .release-note a { color: var(--cp-accent); }
 
-footer { padding-top: 40px; display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+footer { padding-top: 34px; border-top: 1px solid var(--cp-border); display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap;
   color: var(--cp-text-soft); font-size: 11px; line-height: 1.9; }
 footer p { margin: 0; max-width: 620px; }
 
-@media (max-width: 1040px) {
-  .plate { grid-template-columns: 340px 1fr; gap: 32px; }
+@media (max-width: 1120px) {
+  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .lede { grid-template-columns: 1fr; gap: 26px; align-items: start; }
 }
-@media (max-width: 760px) {
-  .wrap { padding: 0 20px 48px; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px 48px; }
   header { height: 74px; }
   .brand-name { font-size: 10px; letter-spacing: .16em; }
   .top-right { gap: 16px; }
-  .lede { padding: 36px 0 28px; }
-  .plate { grid-template-columns: 1fr; gap: 22px; padding: 30px 0; }
-  .body h2 { font-size: 22px; }
+  .lede { padding: 34px 0 24px; }
+  .plates { grid-template-columns: 1fr; gap: 18px; }
+  .body h2 { font-size: 19px; }
   .colophon { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .shot, .enter span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .plate, .shot, .enter span { transition: none; } }
 </style>
 </head>
 <body>
@@ -176,11 +267,11 @@ footer p { margin: 0; max-width: 620px; }
 
   <section class="lede">
     <div>
-      <div class="mono" style="color: var(--cp-text-soft)">Thirteen studies &nbsp;/&nbsp; 2026</div>
-      <h1>Thirteen works<br>you can <em>play</em>.</h1>
+      <div class="mono" style="color: var(--cp-text-soft)">Fifteen studies &nbsp;/&nbsp; 2026</div>
+      <h1>Fifteen works<br>you can <em>play</em>.</h1>
       <p>
-        Twelve interactive studies and an original short film explore generated geometry,
-        synthetic ecologies, cinematic cityscapes, AI zeitgeist narratives, and generated sound.
+        Fourteen interactive studies and an original short film explore generated geometry,
+        synthetic ecologies, cinematic 3D worlds, AI zeitgeist maps, and generated sound.
         Shape the live sculptures and transit narratives, or watch <em>The Imitation of Light</em>,
         a 64-second unofficial fan tribute.
       </p>
@@ -205,6 +296,14 @@ footer p { margin: 0; max-width: 620px; }
     <p><em>The Imitation of Light</em> below is an independent, unofficial fan film with original music and visuals.
       It is not an album video and is not affiliated with Pet Shop Boys.</p>
   </aside>
+
+  <div class="catalog-bar" aria-label="Catalog filters">
+    <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter artworks by category"></div>
+    <div class="sort-group">
+      <span class="catalog-count" id="catalogCount"></span>
+      <button type="button" class="pill-btn" id="sortToggle" title="Toggle between catalog order and newest first">Order: Catalog</button>
+    </div>
+  </div>
 
   <main class="plates" id="plates"></main>
 
@@ -437,74 +536,134 @@ footer p { margin: 0; max-width: 620px; }
 
   const arrow = "\u2192";
   const container = document.getElementById("plates");
-  WORKS.forEach(work => {
-    const plate = document.createElement("a");
-    plate.className = "plate" + (work.kind === "film" ? " film" : "");
-    const target = new URL(work.href, location.href);
-    target.searchParams.set("scoutTheme", document.documentElement.dataset.theme);
-    plate.href = target.href;
+  const filterBar = document.getElementById("filterPills");
+  const countLabel = document.getElementById("catalogCount");
+  const sortToggle = document.getElementById("sortToggle");
 
-    const shot = document.createElement("img");
-    shot.className = "shot";
-    shot.src = work.image;
-    shot.alt = work.title + " preview";
-    shot.loading = "lazy";
-    shot.decoding = "async";
+  function categorize(work) {
+    const blob = (work.title + " " + work.what + " " + work.tags.join(" ")).toLowerCase();
+    if (/3d|webgl|clockwork|snow globe|sculpture|chrome/.test(blob)) return "3D & Spatial";
+    if (/frontier pulse|signal|zeitgeist|bloom|chroma|ecolog/.test(blob)) return "Generative & Signal";
+    if (/transit|manhattan|departure|city|subway|rail/.test(blob)) return "Transit & City";
+    if (work.kind === "film" || /soundtrack|score|orchestra|film|mp4|noise/.test(blob)) return "Audio & Film";
+    return "Generative & Signal";
+  }
 
-    const media = document.createElement("div");
-    media.className = "plate-media";
-    const build = document.createElement("div");
-    build.className = "build-label";
-    const builtOn = work.builtOn || "2026-10-29";
-    build.innerHTML = "<strong>" + work.model + "</strong> · built " + builtOn;
-    media.append(shot, build);
+  const CATEGORIES = ["All", "3D & Spatial", "Generative & Signal", "Transit & City", "Audio & Film"];
+  let activeCategory = "All";
+  let newestFirst = false;
 
-    const body = document.createElement("div");
-    body.className = "body";
-
-    const index = document.createElement("div");
-    index.className = "index mono";
-    index.textContent = work.index;
-
-    const title = document.createElement("h2");
-    title.textContent = work.title;
-
-    const what = document.createElement("p");
-    what.className = "what";
-    what.textContent = work.what;
-
-    const how = document.createElement("ul");
-    how.className = "how";
-    work.how.forEach(line => {
-      const item = document.createElement("li");
-      item.textContent = line;
-      how.appendChild(item);
+  function renderPills() {
+    filterBar.innerHTML = "";
+    CATEGORIES.forEach(cat => {
+      const n = cat === "All" ? WORKS.length : WORKS.filter(w => categorize(w) === cat).length;
+      if (cat !== "All" && n === 0) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill-btn" + (activeCategory === cat ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(activeCategory === cat));
+      btn.textContent = cat + " (" + n + ")";
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderPills();
+        renderCards();
+      });
+      filterBar.appendChild(btn);
     });
+  }
 
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    const model = document.createElement("span");
-    model.className = "tag model";
-    model.textContent = "Built with " + work.model;
-    meta.appendChild(model);
-    work.tags.forEach(text => {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = text;
-      meta.appendChild(tag);
+  function renderCards() {
+    container.innerHTML = "";
+    let list = WORKS.map((work, idx) => ({ work, idx }))
+      .filter(({ work }) => activeCategory === "All" || categorize(work) === activeCategory);
+
+    if (newestFirst) {
+      list = list.slice().sort((a, b) => {
+        const da = Date.parse(a.work.builtOn || "2026-01-01") || 0;
+        const db = Date.parse(b.work.builtOn || "2026-01-01") || 0;
+        if (db !== da) return db - da;
+        return b.idx - a.idx;
+      });
+    }
+
+    countLabel.textContent = list.length + " of " + WORKS.length + " works";
+
+    list.forEach(({ work }) => {
+      const plate = document.createElement("a");
+      plate.className = "plate" + (work.kind === "film" ? " film" : "");
+      const target = new URL(work.href, location.href);
+      target.searchParams.set("scoutTheme", document.documentElement.dataset.theme);
+      plate.href = target.href;
+
+      const shot = document.createElement("img");
+      shot.className = "shot";
+      shot.src = work.image;
+      shot.alt = work.title + " preview";
+      shot.loading = "lazy";
+      shot.decoding = "async";
+
+      const media = document.createElement("div");
+      media.className = "plate-media";
+      const build = document.createElement("div");
+      build.className = "build-label";
+      const builtOn = work.builtOn || "2026-10-29";
+      build.innerHTML = "<strong>" + work.model + "</strong> · " + builtOn;
+      media.append(shot, build);
+
+      const body = document.createElement("div");
+      body.className = "body";
+
+      const index = document.createElement("div");
+      index.className = "index mono";
+      index.textContent = work.index;
+
+      const title = document.createElement("h2");
+      title.textContent = work.title;
+
+      const what = document.createElement("p");
+      what.className = "what";
+      what.textContent = work.what;
+
+      const how = document.createElement("ul");
+      how.className = "how";
+      work.how.forEach(line => {
+        const item = document.createElement("li");
+        item.textContent = line;
+        how.appendChild(item);
+      });
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      work.tags.forEach(text => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = text;
+        meta.appendChild(tag);
+      });
+
+      const enter = document.createElement("div");
+      enter.className = "enter";
+      enter.textContent = (work.cta || "Enter the work") + " ";
+      const chevron = document.createElement("span");
+      chevron.textContent = arrow;
+      enter.appendChild(chevron);
+
+      body.append(index, title, what, how, meta, enter);
+      plate.append(media, body);
+      container.appendChild(plate);
     });
+  }
 
-    const enter = document.createElement("div");
-    enter.className = "enter";
-    enter.textContent = (work.cta || "Enter the work") + " ";
-    const chevron = document.createElement("span");
-    chevron.textContent = arrow;
-    enter.appendChild(chevron);
-
-    body.append(index, title, what, how, meta, enter);
-    plate.append(media, body);
-    container.appendChild(plate);
+  sortToggle.addEventListener("click", () => {
+    newestFirst = !newestFirst;
+    sortToggle.textContent = newestFirst ? "Order: Newest" : "Order: Catalog";
+    sortToggle.classList.toggle("active", newestFirst);
+    renderCards();
   });
+
+  renderPills();
+  renderCards();
 
   document.getElementById("theme").addEventListener("click", () => {
     const root = document.documentElement;
