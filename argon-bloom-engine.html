@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Argon Bloom Engine</title>
+<script src="artwork-background.js"></script>
 <style>
 :root {
   --bg: #0d0b18;
@@ -36,6 +37,9 @@ button {
 }
 button:hover { background: rgba(122, 230, 255, 0.12); }
 canvas { width: 100vw; height: 100vh; display: block; }
+html[data-background="true"] .hud,
+html[data-background="true"] [data-ph-last-updated],
+html[data-background="true"] [data-global-hub-back] { display: none !important; }
 </style>
 </head>
 <body>
@@ -49,6 +53,8 @@ canvas { width: 100vw; height: 100vh; display: block; }
 <script>
 (() => {
   "use strict";
+  const bg = window.artworkBackground;
+  const bgMode = Boolean(bg && bg.enabled);
   const t = new URLSearchParams(location.search).get("scoutTheme");
   document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
 
@@ -62,13 +68,19 @@ canvas { width: 100vw; height: 100vh; display: block; }
     return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
   }
 
+  function fillBg() {
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0d0b18";
+    ctx.fillRect(0, 0, w, h);
+  }
+
   function reset(seed = (Math.random() * 1e9) | 0) {
     const r = rng(seed);
     hueBias = 150 + r() * 170;
     swirl = 0.9 + r() * 2.1;
     pts.length = 0;
     petalSeeds.length = 0;
-    for (let i = 0; i < 5200; i++) {
+    const count = bgMode ? 2800 : 5200;
+    for (let i = 0; i < count; i++) {
       pts.push({
         x: r() * w,
         y: r() * h,
@@ -84,22 +96,25 @@ canvas { width: 100vw; height: 100vh; display: block; }
         phase: r() * Math.PI * 2
       });
     }
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg");
-    ctx.fillRect(0, 0, w, h);
+    fillBg();
+    if (bgMode) {
+      for (let i = 0; i < 20; i++) drawStep();
+    }
   }
 
   function resize() {
-    w = canvas.width = Math.floor(innerWidth * devicePixelRatio);
-    h = canvas.height = Math.floor(innerHeight * devicePixelRatio);
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.floor(innerWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(innerHeight * dpr));
     canvas.style.width = innerWidth + "px";
     canvas.style.height = innerHeight + "px";
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.scale(devicePixelRatio, devicePixelRatio);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     w = innerWidth;
     h = innerHeight;
     cx = w * 0.5;
     cy = h * 0.5;
     reset();
+    bg?.invalidate();
   }
 
   function field(x, y) {
@@ -127,7 +142,7 @@ canvas { width: 100vw; height: 100vh; display: block; }
     }
   }
 
-  function frame() {
+  function drawStep() {
     tick++;
     ctx.fillStyle = document.documentElement.dataset.theme === "light"
       ? "rgba(245,243,255,0.06)"
@@ -148,14 +163,32 @@ canvas { width: 100vw; height: 100vh; display: block; }
       ctx.fillStyle = `hsla(${hue}, 98%, 68%, 0.28)`;
       ctx.fillRect(p.x, p.y, 1.1, 1.1);
     }
+  }
+
+  function frame(now) {
+    if (bgMode) {
+      const step = bg.tick(now);
+      if (!step) { requestAnimationFrame(frame); return; }
+      if (step.animate) drawStep();
+    } else {
+      drawStep();
+    }
     requestAnimationFrame(frame);
+  }
+
+  if (bgMode) {
+    bg.onThemeChange(() => {
+      reset();
+      bg.invalidate();
+    });
   }
 
   addEventListener("resize", resize);
   document.getElementById("reseed").addEventListener("click", () => reset((Math.random() * 1e9) | 0));
   canvas.addEventListener("click", () => reset((Math.random() * 1e9) | 0));
   resize();
-  frame();
+  requestAnimationFrame(frame);
+  bg?.ready();
 })();
 </script>
 <script id="hub-nav-controls">(function(){if(document.querySelector('[data-global-hub-back]'))return;var p=window.location.pathname.toLowerCase();if(p.endsWith('/liudavid_od4b_root/')||p.endsWith('/liudavid_od4b_root/index.html'))return;var bar=document.createElement('div');bar.setAttribute('data-global-hub-back','true');bar.style.cssText='position:fixed;top:12px;left:12px;z-index:2147483647;display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:999px;border:1px solid rgba(177,31,75,.45);background:rgba(20,20,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.28)';var back=document.createElement('button');back.type='button';back.textContent='← Back';back.style.cssText='border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:600 12px/1 "Segoe UI",sans-serif;cursor:pointer';back.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin){history.back();return;}}catch(e){}location.href=new URL('.',window.location.href).href;});var hub=document.createElement('a');hub.href='https://ganymededl.github.io/liudavid_od4b_root/index.html';hub.textContent='Main hub';hub.style.cssText='border:1px solid rgba(177,31,75,.85);background:rgba(177,31,75,.22);color:#fff;text-decoration:none;border-radius:999px;padding:4px 10px;font:600 12px/1 "Segoe UI",sans-serif';bar.appendChild(back);bar.appendChild(hub);document.body.appendChild(bar);})();</script></body>

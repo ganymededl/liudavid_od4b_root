@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sonnet Chroma Zoo</title>
+<script src="artwork-background.js"></script>
 <style>
 :root {
   --bg: #070710;
@@ -33,6 +34,9 @@ a { color: inherit; text-decoration: none; }
 label { font-size: 12px; color: var(--muted); }
 input[type="range"] { accent-color: var(--accent); vertical-align: middle; width: 130px; }
 canvas { width: 100vw; height: 100vh; display: block; }
+html[data-background="true"] .hud,
+html[data-background="true"] [data-ph-last-updated],
+html[data-background="true"] [data-global-hub-back] { display: none !important; }
 </style>
 </head>
 <body>
@@ -46,6 +50,8 @@ canvas { width: 100vw; height: 100vh; display: block; }
 <script>
 (() => {
   "use strict";
+  const bg = window.artworkBackground;
+  const bgMode = Boolean(bg && bg.enabled);
   const t = new URLSearchParams(location.search).get("scoutTheme");
   document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
 
@@ -53,6 +59,11 @@ canvas { width: 100vw; height: 100vh; display: block; }
   const ctx = canvas.getContext("2d");
   const agents = [];
   let w = 0, h = 0, tm = 0, wacky = 0.62;
+
+  function fillBg() {
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#070710";
+    ctx.fillRect(0, 0, w, h);
+  }
 
   function reset() {
     agents.length = 0;
@@ -67,24 +78,27 @@ canvas { width: 100vw; height: 100vh; display: block; }
         hue: i * (360 / count)
       });
     }
+    fillBg();
+    if (bgMode) {
+      for (let i = 0; i < 32; i++) drawStep(1);
+    }
   }
 
   function resize() {
-    const dpr = devicePixelRatio || 1;
-    canvas.width = Math.floor(innerWidth * dpr);
-    canvas.height = Math.floor(innerHeight * dpr);
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.floor(innerWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(innerHeight * dpr));
     canvas.style.width = innerWidth + "px";
     canvas.style.height = innerHeight + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     w = innerWidth;
     h = innerHeight;
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg");
-    ctx.fillRect(0, 0, w, h);
     reset();
+    bg?.invalidate();
   }
 
-  function frame() {
-    tm += 0.014;
+  function drawStep(scale) {
+    tm += 0.014 * scale;
     const fade = document.documentElement.dataset.theme === "light" ? 0.065 : 0.05;
     ctx.fillStyle = document.documentElement.dataset.theme === "light"
       ? `rgba(250,247,255,${fade})`
@@ -122,7 +136,24 @@ canvas { width: 100vw; height: 100vh; display: block; }
       ctx.lineTo(a.x, a.y);
       ctx.stroke();
     }
+  }
+
+  function frame(now) {
+    if (bgMode) {
+      const tick = bg.tick(now);
+      if (!tick) { requestAnimationFrame(frame); return; }
+      if (tick.animate) drawStep(Math.max(0.5, tick.dt * 60));
+    } else {
+      drawStep(1);
+    }
     requestAnimationFrame(frame);
+  }
+
+  if (bgMode) {
+    bg.onThemeChange(() => {
+      reset();
+      bg.invalidate();
+    });
   }
 
   document.getElementById("wacky").addEventListener("input", e => {
@@ -130,7 +161,8 @@ canvas { width: 100vw; height: 100vh; display: block; }
   });
   addEventListener("resize", resize);
   resize();
-  frame();
+  requestAnimationFrame(frame);
+  bg?.ready();
 })();
 </script>
 <script id="hub-nav-controls">(function(){if(document.querySelector('[data-global-hub-back]'))return;var p=window.location.pathname.toLowerCase();if(p.endsWith('/liudavid_od4b_root/')||p.endsWith('/liudavid_od4b_root/index.html'))return;var bar=document.createElement('div');bar.setAttribute('data-global-hub-back','true');bar.style.cssText='position:fixed;top:12px;left:12px;z-index:2147483647;display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:999px;border:1px solid rgba(177,31,75,.45);background:rgba(20,20,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.28)';var back=document.createElement('button');back.type='button';back.textContent='← Back';back.style.cssText='border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:600 12px/1 "Segoe UI",sans-serif;cursor:pointer';back.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin){history.back();return;}}catch(e){}location.href=new URL('.',window.location.href).href;});var hub=document.createElement('a');hub.href='https://ganymededl.github.io/liudavid_od4b_root/index.html';hub.textContent='Main hub';hub.style.cssText='border:1px solid rgba(177,31,75,.85);background:rgba(177,31,75,.22);color:#fff;text-decoration:none;border-radius:999px;padding:4px 10px;font:600 12px/1 "Segoe UI",sans-serif';bar.appendChild(back);bar.appendChild(hub);document.body.appendChild(bar);})();</script></body>
