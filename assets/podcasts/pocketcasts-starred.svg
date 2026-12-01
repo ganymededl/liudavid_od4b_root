@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 144" role="img" aria-label="Pocket Casts Starred">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140d26"/>
+      <stop offset="0.55" stop-color="#1b1438"/>
+      <stop offset="1" stop-color="#0a1f2e"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f43e37"/>
+      <stop offset="0.55" stop-color="#ff6bb5"/>
+      <stop offset="1" stop-color="#7b61ff"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="144" rx="16" fill="url(#bg)"/>
+  <circle cx="96" cy="64" r="42" fill="none" stroke="url(#ring)" stroke-width="5" stroke-dasharray="198 66" stroke-linecap="round"/>
+  <circle cx="96" cy="64" r="28" fill="none" stroke="#00d9ff" stroke-opacity="0.45" stroke-width="3.5" stroke-dasharray="130 46" stroke-linecap="round"/>
+  <path d="M96 42l5.9 12.1 13.3 1.9-9.6 9.4 2.3 13.2L96 72.3 84.1 78.6l2.3-13.2-9.6-9.4 13.3-1.9z" fill="url(#star)"/>
+  <text x="96" y="126" text-anchor="middle" fill="#eaf4ff" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">STARRED</text>
+</svg>

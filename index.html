@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>
+<script id="clarity-consent">
   (() => {
     const consentKey = "liudavid-clarity-consent-v1";
     const url = new URL(window.location.href);
@@ -76,13 +76,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="David Shih Chun Liu — Hub">
 <meta property="og:description" content="Public Copilot field playbooks, demos, automation, governance resources, creative experiments, and podcasts.">
-<meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/frontier-pulse-neon-thumb.png">
+<meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
 <meta property="og:url" content="https://ganymededl.github.io/liudavid_od4b_root/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="David Shih Chun Liu — Hub">
 <meta name="twitter:description" content="Public Copilot field playbooks, demos, automation, governance resources, creative experiments, and podcasts.">
-<meta name="twitter:image" content="https://ganymededl.github.io/liudavid_od4b_root/frontier-pulse-neon-thumb.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%2300d9ff'/%3E%3Cstop%20offset='1'%20stop-color='%2300ffa3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='url(%23g)'/%3E%3Cg%20fill='none'%20stroke='%23000'%20stroke-width='2.4'%20stroke-linejoin='round'%20stroke-linecap='round'%3E%3Cpath%20d='M6.9%2010.8L16%207.1l9.1%203.7L16%2014.7z'/%3E%3Cpath%20d='M6.9%2016l9.1%203.9%209.1-3.9'/%3E%3Cpath%20d='M6.9%2021.2l9.1%203.7%209.1-3.7'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
+<link rel="canonical" href="https://ganymededl.github.io/liudavid_od4b_root/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Space Grotesk (SIL OFL 1.1, licence in assets/fonts/OFL.txt) is self-hosted so first paint needs
@@ -135,17 +137,20 @@
   [data-light="true"] {
     --bg:       #f0f2f8;
     --bg2:      #e4e7f0;
+    --c1:       #006680;
+    --c2:       #007a52;
     --t1:       #0a0a14;
     --t2:       #3d4454;
-    --t3:       #5a6376;
-    --glass:    rgba(240,242,248,0.88);
-    --card:     rgba(255,255,255,0.84);
+    --t3:       #4f586b;
+    --glass:    rgba(240,242,248,0.90);
+    --card:     rgba(255,255,255,0.86);
     --cardh:    rgba(255,255,255,0.96);
-    --tile:     rgba(255,255,255,0.86);
-    --tileh:    rgba(255,255,255,0.96);
-    --border:   rgba(0,0,0,0.10);
-    --border2:  rgba(0,150,185,0.40);
+    --tile:     rgba(255,255,255,0.88);
+    --tileh:    rgba(255,255,255,0.98);
+    --border:   rgba(10,10,20,0.12);
+    --border2:  rgba(0,102,128,0.38);
     --ownerDim: rgba(10,10,20,0.78);
+    --navBorder: rgba(10,10,20,0.12);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -205,6 +210,7 @@
   .app {
     position: relative;
     background: var(--bg);
+    color: var(--t1);
     min-height: 100vh;
     isolation: isolate;
   }
@@ -217,13 +223,19 @@
     height: 100vh;
     border: 0;
     z-index: 0;
-    opacity: .48;
+    opacity: .40;
     pointer-events: none;
   }
-  [data-light="true"] .noir-backdrop { opacity: .25; }
-  .backdrop-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; }
+  [data-light="true"] .noir-backdrop { opacity: .20; }
+  .backdrop-bar {
+    padding: 4px 32px 6px;
+    display: flex;
+    justify-content: center;
+  }
+  .backdrop-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
   .backdrop-controls button {
-    padding: 8px 13px;
+    min-height: 32px;
+    padding: 6px 13px;
     color: var(--t1);
     background: var(--glass);
     border: 1px solid var(--border);
@@ -233,8 +245,8 @@
     font-size: 13px;
     font-weight: 500;
   }
+  .backdrop-controls button:hover { border-color: var(--border2); }
   .backdrop-controls button:focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
-  .hero .backdrop-controls { margin-top: 20px; }
   @media (prefers-reduced-motion: reduce) {
     .slide.active { animation: none; }
     .quote-line {
@@ -307,16 +319,16 @@
     font-size: clamp(12px, 1.4vw, 16px);
     font-weight: 500;
     letter-spacing: 0.01em;
-    color: rgba(234, 244, 255, 0.25);
-    text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+    color: rgba(234, 244, 255, 0.13);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.25);
     transform: translateX(-120%);
     animation-name: quoteDrift;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
   }
   [data-light="true"] .quote-line {
-    color: rgba(19, 37, 64, 0.28);
-    text-shadow: 0 1px 6px rgba(255,255,255,0.35);
+    color: rgba(19, 37, 64, 0.12);
+    text-shadow: none;
   }
   @keyframes quoteDrift {
     from { transform: translateX(-120%); }
@@ -337,7 +349,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 24px;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 12px 24px;
     background: var(--glass);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -349,6 +363,33 @@
     gap: 10px;
     min-width: 0;
   }
+  .nav-brand {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 10px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--t2);
+    text-decoration: none;
+    transition: color 0.16s, background 0.16s;
+  }
+  .nav-link:hover {
+    color: var(--t1);
+    background: var(--card);
+  }
   .logo {
     width: 28px;
     height: 28px;
@@ -359,6 +400,8 @@
     justify-content: center;
     flex-shrink: 0;
   }
+  [data-light="true"] .logo svg path { stroke: #ffffff; }
+  [data-light="true"] .play svg { fill: #ffffff; }
   .nav-name {
     display: flex;
     flex-direction: column;
@@ -471,34 +514,52 @@
     margin-top: 2px;
   }
   .station .sg .change {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+    padding: 2px 7px;
+    border-radius: 999px;
     color: var(--c1);
     cursor: pointer;
     background: none;
     border: none;
-    padding: 0;
     font: inherit;
+    font-weight: 600;
   }
   .station .sg .change:hover { text-decoration: underline; }
   .vol {
     -webkit-appearance: none;
     appearance: none;
-    width: 44px;
+    width: 48px;
+    height: 24px;
+    background: transparent;
+    accent-color: var(--c1);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .vol::-webkit-slider-runnable-track {
     height: 3px;
     background: var(--border);
     border-radius: 2px;
-    accent-color: var(--c1);
-    flex-shrink: 0;
   }
   .vol::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
+    margin-top: -4px;
     border-radius: 50%;
     background: var(--c1);
     cursor: pointer;
   }
+  .vol::-moz-range-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+  }
   .vol::-moz-range-thumb {
-    width: 10px; height: 10px;
+    width: 11px; height: 11px;
     border-radius: 50%;
     background: var(--c1);
     border: none;
@@ -522,11 +583,21 @@
   .theme:hover { background: var(--cardh); transform: scale(1.05); }
   /* ── Hero ───────────────────────────────────────────── */
   .hero {
-    padding: 46px 32px 28px;
+    position: relative;
+    margin: 14px 16px 6px;
+    padding: 32px 24px 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(6,6,9,0.68), rgba(6,6,9,0.42));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 0.5px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
+  }
+  [data-light="true"] .hero {
+    background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(240,242,248,0.68));
   }
   .hero-ownerline {
     font-size: 13px;
@@ -543,6 +614,9 @@
     max-width: 900px;
     text-wrap: balance;
     text-shadow: 0 2px 18px rgba(0,0,0,0.42);
+  }
+  [data-light="true"] .hero-title {
+    text-shadow: none;
   }
 
   .hero-rule {
@@ -573,10 +647,17 @@
     padding: 14px 16px;
     transition: transform 0.15s, border-color 0.2s, background 0.18s;
   }
+  .pathcard-primary {
+    border-color: var(--border2);
+    background: linear-gradient(135deg, rgba(0,217,255,0.12), var(--tile) 68%);
+  }
+  [data-light="true"] .pathcard-primary {
+    background: linear-gradient(135deg, rgba(0,102,128,0.10), var(--tile) 68%);
+  }
   .pathcard:hover {
     transform: translateY(-2px);
     background: var(--tileh);
-    border-color: rgba(0,217,255,0.24);
+    border-color: var(--border2);
   }
   .path-title {
     display: block;
@@ -628,6 +709,7 @@
   .libraries {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    align-items: start;
     gap: 14px;
   }
   .lib {
@@ -725,10 +807,6 @@
     color: var(--t2);
     line-height: 1.45;
     margin-bottom: 14px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
   .lib-cta {
     display: flex;
@@ -746,15 +824,17 @@
   }
   .lib:hover .lib-cta svg { transform: translateX(3px); }
 
-  /* Secondary action on a card that is itself an anchor, so it is a span, not a nested link. */
   .lib-download {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     margin-top: 8px;
     padding: 6px 11px;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--c1);
+    text-decoration: none;
     border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent);
     border-radius: 999px;
     cursor: pointer;
@@ -765,7 +845,18 @@
     color: #05060c;
     outline: none;
   }
+  [data-light="true"] .lib-download:hover,
+  [data-light="true"] .lib-download:focus-visible {
+    background: var(--c1);
+    color: #ffffff;
+  }
   .lib-download svg { width: 10px; height: 10px; vertical-align: -1px; }
+  .lib-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
 
   .lib-badges {
     display: flex;
@@ -871,6 +962,13 @@
     background: linear-gradient(135deg, var(--c1), var(--c2));
     color: #041016;
     border-color: transparent;
+  }
+  [data-light="true"] .lib-public-badge,
+  [data-light="true"] .lib-access-badge.public,
+  [data-light="true"] .resource-filter[aria-pressed="true"],
+  [data-light="true"] .done {
+    color: #ffffff;
+    background: linear-gradient(135deg, #006680, #007a52);
   }
   .resource-scope-note {
     font-size: 13px;
@@ -984,6 +1082,81 @@
   }
   .footer-text {
     text-align: center;
+  }
+  .footer-updated {
+    color: var(--t3);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .analytics-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0.5px solid var(--border2);
+    border-radius: 18px;
+    background: var(--bg2);
+    color: var(--t1);
+    width: min(440px, calc(100vw - 32px));
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .analytics-dialog::backdrop {
+    background: rgba(6,6,9,0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .analytics-dialog-inner {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .analytics-dialog h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .analytics-dialog p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t2);
+  }
+  .analytics-status-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 0.5px solid var(--border2);
+    background: var(--card);
+    color: var(--t1);
+  }
+  .analytics-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .analytics-btn {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border2);
+    background: var(--card);
+    color: var(--t1);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .analytics-btn:hover { background: var(--cardh); }
+  .analytics-btn.primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    color: #041016;
+  }
+  [data-light="true"] .analytics-btn.primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #006680, #007a52);
   }
   .footer-link {
     border: 0.5px solid var(--border2);
@@ -1185,7 +1358,8 @@
   }
   .pod-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pod-sub {
-    display: flex; align-items: center; gap: 5px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+    min-height: 24px; padding: 3px 4px;
     font-size: 13px; font-weight: 600; color: var(--c1);
   }
   .pod-sub svg { width: 10px; height: 10px; transition: transform 0.18s; }
@@ -1332,18 +1506,45 @@
     outline-offset: 3px;
   }
 
+  @media (pointer: coarse) {
+    .play,
+    .theme,
+    .tv-pip-close {
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+    }
+    .nav-link,
+    .station .sg .change,
+    .pod-sub,
+    .resource-filter,
+    .footer-link,
+    .tv-launcher,
+    .backdrop-controls button,
+    .lib-download,
+    .dot,
+    .analytics-btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .vol { height: 44px; }
+  }
+
   @media (max-width: 560px) {
-    .hero { padding: 40px 20px 24px; }
+    .hero { margin: 10px 12px 6px; padding: 24px 18px 20px; }
     .pathways { grid-template-columns: 1fr; }
-    .resource-controls-wrap { padding: 2px 20px 12px; }
+    .resource-controls-wrap { padding: 2px 16px 12px; }
     .start-wrap,
-    .libraries-wrap, .podcasts-wrap { padding: 16px 20px; }
-    .nav { padding: 12px 16px; }
-    .music { max-width: 200px; }
-    .station .sn { max-width: 70px; }
-    .vol { display: none; }
-    .station .sn, #stationGenre { display: none; }
-    .station .sg .change { padding: 4px 6px; margin: -4px -6px; }
+    .libraries-wrap, .podcasts-wrap { padding: 14px 16px; }
+    .backdrop-bar { padding: 4px 16px 6px; }
+    .nav { padding: 10px 14px; gap: 8px 10px; }
+    .nav-links { order: 3; width: 100%; justify-content: flex-start; gap: 4px; border-top: 0.5px solid var(--border); padding-top: 8px; }
+    .nav-link { padding: 4px 9px; font-size: 12px; }
+    .music { max-width: none; padding: 4px 10px 4px 4px; gap: 6px; }
+    .viz, .vol, .station .sn, #stationGenre { display: none; }
+    .station .sg { margin-top: 0; }
+    .station .sg .change { padding: 4px 8px; font-size: 12px; }
     .now-playing:not([hidden]) { display: block; }
     .tv-pip { right: 12px; bottom: 12px; width: calc(100% - 24px); max-width: none; }
     .quote-line { font-size: 11px; }
@@ -1351,8 +1552,6 @@
 </style>
 </head>
 <body>
-<div data-ph-last-updated style="position:fixed;top:8px;left:8px;z-index:2147483647;background:rgba(17,17,17,.74);color:#fff;font:600 11px/1.4 'Segoe UI',Arial,sans-serif;padding:4px 9px;border-radius:7px;pointer-events:none;letter-spacing:.01em;box-shadow:0 2px 8px rgba(0,0,0,.25)">Last updated: November 24, 2026</div>
-
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="app" id="app">
   <iframe class="noir-backdrop" id="noirBackdrop" title="Decorative generative artwork" aria-hidden="true" tabindex="-1" inert></iframe>
@@ -1362,10 +1561,10 @@
 
   <div class="content">
     <!-- NAV -->
-    <nav class="nav" aria-label="Personal hub utilities">
-      <div class="nav-left">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-left nav-brand" href="./">
         <div class="logo" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
             <path d="M3 6 L10 3 L17 6 L10 9 Z" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>
             <path d="M3 10 L10 13 L17 10" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>
             <path d="M3 14 L10 17 L17 14" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>
@@ -1375,24 +1574,30 @@
           <span class="nm" id="navName">David Shih Chun Liu</span>
           <span class="now-playing" id="navNowPlaying" aria-live="polite" aria-atomic="true" hidden></span>
         </div>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#start-here">Featured</a>
+        <a class="nav-link" href="#public-library">Public</a>
+        <a class="nav-link" href="#internal-library">Internal</a>
+        <a class="nav-link" href="#podcasts-section">Podcasts</a>
       </div>
       <div class="nav-right">
         <div class="music" id="music">
-          <button class="play" id="playBtn" aria-label="Play focus soundtrack" aria-pressed="false">
-            <svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000"><path d="M2 1 L9 5 L2 9 Z"/></svg>
+          <button class="play" id="playBtn" type="button" aria-label="Play focus soundtrack" aria-pressed="false">
+            <svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000" aria-hidden="true" focusable="false"><path d="M2 1 L9 5 L2 9 Z"/></svg>
           </button>
           <div class="viz" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="station">
             <span class="sn" id="stationName">Press play</span>
             <span class="sg">
               <span id="stationGenre">focus · ambient</span>
-              <button class="change" id="changeGenre" type="button">change</button>
+              <button class="change" id="changeGenre" type="button" aria-label="Change focus soundtrack genre">Stations</button>
             </span>
           </div>
           <input type="range" class="vol" id="vol" min="0" max="100" value="70" aria-label="Volume">
         </div>
-        <button class="theme" id="themeBtn" aria-label="Switch to light mode">
-          <svg id="themeIcon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <button class="theme" id="themeBtn" type="button" aria-label="Switch to light mode">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M11.5 8.5 A4.5 4.5 0 1 1 5.5 2.5 A3.5 3.5 0 0 0 11.5 8.5 Z"/>
           </svg>
         </button>
@@ -1407,19 +1612,14 @@
       <hr class="hero-rule">
       <p class="tagline" id="tagline">Find practical resources for adoption, governance, automation, and customer demonstrations. Protected internal workflows require Microsoft sign-in.</p>
       <div class="pathways" role="navigation" aria-label="Hub pathways">
-        <a class="pathcard" href="#start-here">
-          <span class="path-title">Browse public resources</span>
+        <a class="pathcard pathcard-primary" href="#start-here">
+          <span class="path-title">Browse public resources &rarr;</span>
           <span class="path-desc">Open field playbooks, demos, scripts, and governance guidance. No sign-in required.</span>
         </a>
-        <a class="pathcard" href="https://microsoft-my.sharepoint.com/personal/liudavid_microsoft_com/Documents/PHPrivate/personal-vault.html" target="_blank" rel="noopener">
-          <span class="path-title">Open protected toolkit</span>
-          <span class="path-desc">Internal workflows in David&apos;s Microsoft workspace. Microsoft sign-in and access are required. Opens in a new tab.</span>
+        <a class="pathcard" href="#internal-library">
+          <span class="path-title">Microsoft &amp; internal tools &rarr;</span>
+          <span class="path-desc">Internal field guides, Q&amp;A catalogs, and utilities. Microsoft sign-in required.</span>
         </a>
-      </div>
-      <div class="backdrop-controls">
-        <button id="backgroundPause" type="button" aria-pressed="false">Pause artworks</button>
-        <button id="backgroundNext" type="button">Next artwork</button>
-        <button id="backgroundSwitch" type="button">Use photo background</button>
       </div>
     </section>
 
@@ -1464,7 +1664,7 @@
     </section>
 
     <!-- PODCASTS -->
-    <section class="podcasts-wrap">
+    <section class="podcasts-wrap" id="podcasts-section">
       <h2 class="section-label">AI and technology podcasts · external links</h2>
       <details class="podcasts-details" id="podcastsDetails">
         <summary class="podcasts-summary">
@@ -1481,8 +1681,17 @@
     </div>
     </main>
 
+    <div class="backdrop-bar" aria-label="Background artwork controls">
+      <div class="backdrop-controls">
+        <button id="backgroundPause" type="button" aria-pressed="false">Pause artworks</button>
+        <button id="backgroundNext" type="button">Next artwork</button>
+        <button id="backgroundSwitch" type="button">Use photo background</button>
+      </div>
+    </div>
+
     <footer class="footer">
       <span class="footer-text" id="backgroundCredit">Background artwork controls · Optional Microsoft Clarity behavioral analytics</span>
+      <span class="footer-updated" data-ph-last-updated>Last updated: December 1, 2026</span>
       <button class="tv-launcher" id="tvLauncher" type="button" aria-controls="tvPip" aria-expanded="false" hidden>
         <span class="tv-live-dot" aria-hidden="true"></span>
         Watch Bloomberg
@@ -1497,9 +1706,23 @@
       <h3 id="mTitle">Focus soundtrack</h3>
       <p class="sub">Pick a vibe</p>
       <div class="genres" id="genreGrid" role="radiogroup" aria-label="Focus soundtrack genre"></div>
-      <button class="done" id="modalDone">Done</button>
+      <button class="done" id="modalDone" type="button">Done</button>
     </div>
   </div>
+
+  <!-- ANALYTICS DIALOG -->
+  <dialog class="analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsDialogTitle">
+    <div class="analytics-dialog-inner">
+      <h3 id="analyticsDialogTitle">Privacy and analytics settings</h3>
+      <span class="analytics-status-pill" id="analyticsDialogStatus">Analytics: Off</span>
+      <p>Microsoft Clarity behavioral analytics is optional and off by default. Enabling it helps measure which public resources are most useful; disabling it stops Clarity immediately.</p>
+      <div class="analytics-dialog-actions">
+        <button class="analytics-btn primary" id="analyticsEnableBtn" type="button">Enable analytics</button>
+        <button class="analytics-btn" id="analyticsDisableBtn" type="button">Disable analytics</button>
+        <button class="analytics-btn" id="analyticsCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <aside class="tv-pip" id="tvPip" aria-label="Bloomberg live video">
     <div class="tv-pip-bar">
@@ -1508,12 +1731,12 @@
         <span class="tv-pip-source" id="tvPipSource">Direct HLS · open on Parsa TV ↗</span>
       </a>
       <button class="tv-pip-close" id="tvPipClose" type="button" aria-label="Minimize Bloomberg live player" title="Minimize">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
           <path d="M3 7h8"/>
         </svg>
       </button>
     </div>
-    <div class="tv-pip-stage">
+    <div class="tv-pip-stage" id="tvPipStage">
       <video
         class="tv-pip-video"
         id="tvPipVideo"
@@ -1524,21 +1747,10 @@
       </video>
       <button class="tv-pip-overlay" id="tvPipPlayOverlay" type="button" aria-label="Play Bloomberg Live">
         <span class="tv-pip-play-btn" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M5 3.5 L15 9 L5 14.5 Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 3.5 L15 9 L5 14.5 Z"/></svg>
         </span>
         <span class="tv-pip-status" id="tvPipStatus">Click to play Bloomberg Live</span>
       </button>
-      <iframe
-        class="tv-pip-frame"
-        id="tvPipFrame"
-        title="Bloomberg Live"
-        data-src="https://www.parsatv.com/embed.php?name=Bloomberg&amp;auto=false"
-        loading="lazy"
-        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-forms allow-top-navigation-by-user-activation"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        hidden>
-      </iframe>
     </div>
   </aside>
 </div>
@@ -1565,10 +1777,9 @@ const CONFIG = {
   libraries: [
     {
       name:  "ARTificial Gallery",
-      desc:  "Twelve interactive studies and film, now including a humanist AI zeitgeist signal map",
+      desc:  "Fifteen interactive studies and film, now including a humanist AI zeitgeist signal map",
       href:  "artificial-gallery.html?scoutTheme=dark",
       cta:   "Enter gallery",
-      newTab: true,
       icon:  "palette",
       color: ["#00d9ff", "#00ffa3"],
       env:   "Web · All clouds",
@@ -1635,6 +1846,35 @@ const CONFIG = {
       ]
     },
     {
+      name:  "Governance & Purview",
+      desc:  "Public Purview governance controls for Copilot, Cowork, and Agents Governance scenarios, each with built-in video walkthroughs.",
+      icon:  "shield",
+      color: ["#0078d4", "#b11f4b"],
+      env:   "Commercial + GCC-Mod",
+      featured: true,
+      public: true,
+      groupItems: [
+        {
+          name: "Copilot & Cowork Controls",
+          desc: "11 guide cards for eDiscovery, Audit, DLP, Communication Compliance, Insider Risk, retention, and labels. Use the in-page \"Open video walkthroughs\" toggle.",
+          href: "purview-controls/index.html",
+          cta: "Open Copilot & Cowork guide",
+          actions: [
+            {
+              label: "PDF",
+              href: "purview-controls/copilot-cowork-purview-quick-guide.pdf"
+            }
+          ]
+        },
+        {
+          name: "Agents Controls",
+          desc: "11 agent-specific control cards with roles, click paths, wait times, and result checks. Use the in-page \"Open video walkthroughs\" toggle.",
+          href: "purview-controls/agents.html",
+          cta: "Open Agents guide"
+        }
+      ]
+    },
+    {
       name:  "Prompt Engineering",
       desc:  "Agent specs, prompt libraries, templates",
       href:  "prompt-engineering-public/index.html",
@@ -1642,17 +1882,6 @@ const CONFIG = {
       icon:  "star",
       color: ["#7b61ff", "#a855f7"],
       env:   "Commercial + GCC-Mod",
-      public: true
-    },
-    {
-      name:  "Governance & Purview",
-      desc:  "Purview governance controls for Copilot, Cowork, and Agents Governance scenarios",
-      href:  "purview-controls/index.html",
-      cta:   "Review Governance & Purview",
-      icon:  "shield",
-      color: ["#0078d4", "#b11f4b"],
-      env:   "Commercial + GCC-Mod",
-      featured: true,
       public: true
     },
     {
@@ -1734,7 +1963,7 @@ const CONFIG = {
         {
           name: "Read-only Hub",
           desc: "Browse answered Q&A across Copilot Teams channels and chats (Commercial + GCC).",
-          href: "https://onedrive.cloud.microsoft/my?viewid=d2d242d5%2Ded2d%2D46ef%2Db5a3%2Dd3339deee25e&id=%2Fa%40xu96zg3b%2FDocuments%2FPHPublic%2FDemosPublic%2FPersonal%20Hub%20Page%2Fliudavid%5Fod4b%5Froot%2FMicrosoft%2DCopilot%2DQA%2DHub%2Ehtml&parent=%2Fa%40xu96zg3b%2FDocuments%2FPHPublic%2FDemosPublic%2FPersonal%20Hub%20Page%2Fliudavid%5Fod4b%5Froot&routeid=a%40xu96zg3b&share=cQrYFZsSlCcuSKQqeALzfE52EgUCZGGSegg0wNJkxahsZBJrgA",
+          href: "https://microsoft-my.sharepoint.com/personal/liudavid_microsoft_com/Documents/PHMSFTAccess/Microsoft-Copilot-QA-Hub.html",
           cta: "Open read-only hub"
         }
       ]
@@ -1752,36 +1981,9 @@ const CONFIG = {
       env:   "MSFT only"
     },
     {
-      name:  "Purview Controls",
-      desc:  "Two fully public guides (GitHub Pages): Copilot & Cowork controls and Agent controls, each with built-in video walkthroughs.",
-      icon:  "lock",
-      color: ["#0078d4", "#b11f4b"],
-      env:   "Public",
-      groupItems: [
-        {
-          name: "Copilot & Cowork Controls",
-          desc: "11 guide cards for eDiscovery, Audit, DLP, Communication Compliance, Insider Risk, retention, and labels. Use the in-page \"Open video walkthroughs\" toggle.",
-          href: "purview-controls/index.html",
-          cta: "Open Copilot & Cowork guide",
-          actions: [
-            {
-              label: "PDF",
-              href: "purview-controls/copilot-cowork-purview-quick-guide.pdf"
-            }
-          ]
-        },
-        {
-          name: "Agents Controls",
-          desc: "11 agent-specific control cards with roles, click paths, wait times, and result checks. Use the in-page \"Open video walkthroughs\" toggle.",
-          href: "purview-controls/agents.html",
-          cta: "Open Agents guide"
-        }
-      ]
-    },
-    {
       name:  "Utilities",
       desc:  "Installable Windows utilities (Extract Transcript and Relabel Downloads).",
-      href:  "https://microsoft-my.sharepoint.com/personal/liudavid_microsoft_com/Documents/PHPublic/DemosPublic/Personal%20Hub%20Page/liudavid_od4b_root/useful-utilities.html",
+      href:  "https://microsoft-my.sharepoint.com/personal/liudavid_microsoft_com/Documents/PHMSFTAccess/useful-utilities.html",
       cta:   "Open utilities",
       icon:  "code",
       color: ["#ff6b35", "#7b61ff"],
@@ -1798,7 +2000,7 @@ const CONFIG = {
     },
     {
       name:  "Internal Field Resources",
-      desc:  "Microsoft FTE-only reference guides — not David-only.",
+      desc:  "Microsoft FTE-only reference guides and parity trackers.",
       icon:  "lock",
       color: ["#00d9ff", "#7b61ff"],
       env:   "MSFT only",
@@ -1884,8 +2086,8 @@ const CONFIG = {
   artworkBackground: {
     rotateSecs: 24,
     artworks: [
+      {name: "Cathedral of Transit", file: "cathedral-of-transit-gpt62.html", credit: "Built with GPT-6.2 Sol", addedOn: "2026-11-23", defaultFirst: true},
       {name: "Frontier Pulse — Signal Weather (Neon Edition)", file: "frontier-pulse-neon.html", credit: "Built with Gemini 4 Neon", addedOn: "2026-12-01"},
-      {name: "Cathedral of Transit", file: "cathedral-of-transit-gpt62.html", credit: "Built with GPT-6.2 Sol", addedOn: "2026-11-23"},
       {name: "Neon Pilgrim, Lower Manhattan", file: "neon-pilgrim-grok47.html", credit: "Built with Grok 4.7", addedOn: "2026-11-23"},
       {name: "Atlas of Departures", file: "atlas-of-departures-argon.html", credit: "Built with Gemini 4 Argon", addedOn: "2026-11-23"},
       {name: "Sonnet Chroma Zoo", file: "sonnet-chroma-zoo.html", credit: "Built with Claude Sonnet 5.5", addedOn: "2026-10-29"},
@@ -1968,7 +2170,7 @@ const CONFIG = {
       latestDate:  "Sync pending",
       latestLabel: "Open starred list",
       dynamicSource: "pocketcasts-starred",
-      img: "assets/podcasts/david-lius-favorite-ai-podcast-episodes.jpg"
+      img: "assets/podcasts/pocketcasts-starred.svg"
     }
   ],
 
@@ -1981,35 +2183,35 @@ const CONFIG = {
 // ╔══════════════════════════════════════════════════════════════╗
 // ║  END CONFIG                                                  ║
 // ╚══════════════════════════════════════════════════════════════╝
-<!-- CONFIG: edit above this line -->
 
 // ── ICONS ───────────────────────────────────────────────────
 const ICONS = {
-  play:    '<svg viewBox="0 0 10 10" fill="#000"><path d="M2 1 L9 5 L2 9 Z"/></svg>',
-  games:   '<svg viewBox="0 0 16 16" fill="#000"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>',
-  star:    '<svg viewBox="0 0 16 16" fill="#000"><path d="M8 1 L10 6 L15 6.2 L11 9.5 L12.3 14.5 L8 11.8 L3.7 14.5 L5 9.5 L1 6.2 L6 6 Z"/></svg>',
-  list:    '<svg viewBox="0 0 16 16" fill="#000"><rect x="1" y="3" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="11" width="14" height="2" rx="1"/></svg>',
-  code:    '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 4 1 8 5 12"/><polyline points="11 4 15 8 11 12"/></svg>',
-  hub:     '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><circle cx="8" cy="2.4" r="1.4"/><circle cx="13" cy="11.2" r="1.4"/><circle cx="3" cy="11.2" r="1.4"/><path d="M8 5.8V3.8M9.9 9.2L11.8 10.4M6.1 9.2L4.2 10.4"/></svg>',
-  palette: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="6" cy="6.2" r="1" fill="#000"/><circle cx="9.8" cy="5.8" r="1" fill="#000"/><circle cx="10.4" cy="9.2" r="1" fill="#000"/></svg>',
-  chart:   '<svg viewBox="0 0 16 16" fill="#000"><rect x="2" y="9" width="2.8" height="5" rx="0.8"/><rect x="6.6" y="5.5" width="2.8" height="8.5" rx="0.8"/><rect x="11.2" y="2.5" width="2.8" height="11.5" rx="0.8"/></svg>',
-  compass: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><polygon points="6.5 9.5 7.4 6.6 10.3 5.7 9.4 8.6" fill="#000"/></svg>',
-  sliders: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="4" x2="14" y2="4"/><circle cx="6" cy="4" r="1.7" fill="#000"/><line x1="2" y1="8" x2="14" y2="8"/><circle cx="10.5" cy="8" r="1.7" fill="#000"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="5" cy="12" r="1.7" fill="#000"/></svg>',
-  shield:  '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 L13 3.8 V7.8 C13 11 10.8 13.3 8 14.3 C5.2 13.3 3 11 3 7.8 V3.8 Z"/></svg>',
-  arrow:   '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="5" x2="9" y2="5"/><polyline points="6 2 9 5 6 8"/></svg>',
-  sun:     '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="2.6"/><line x1="7" y1="0.8" x2="7" y2="2.3"/><line x1="7" y1="11.7" x2="7" y2="13.2"/><line x1="0.8" y1="7" x2="2.3" y2="7"/><line x1="11.7" y1="7" x2="13.2" y2="7"/><line x1="2.4" y1="2.4" x2="3.5" y2="3.5"/><line x1="10.5" y1="10.5" x2="11.6" y2="11.6"/><line x1="2.4" y1="11.6" x2="3.5" y2="10.5"/><line x1="10.5" y1="3.5" x2="11.6" y2="2.4"/></svg>',
-  moon:    '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 8.5 A4.5 4.5 0 1 1 5.5 2.5 A3.5 3.5 0 0 0 11.5 8.5 Z"/></svg>',
-  lock:    '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" width="9" height="9"><rect x="2.5" y="5.3" width="7" height="5.2" rx="1"/><path d="M4 5.3V3.6a2 2 0 0 1 4 0v1.7"/></svg>'
+  play:    '<svg viewBox="0 0 10 10" fill="#000" aria-hidden="true" focusable="false"><path d="M2 1 L9 5 L2 9 Z"/></svg>',
+  games:   '<svg viewBox="0 0 16 16" fill="#000" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>',
+  star:    '<svg viewBox="0 0 16 16" fill="#000" aria-hidden="true" focusable="false"><path d="M8 1 L10 6 L15 6.2 L11 9.5 L12.3 14.5 L8 11.8 L3.7 14.5 L5 9.5 L1 6.2 L6 6 Z"/></svg>',
+  list:    '<svg viewBox="0 0 16 16" fill="#000" aria-hidden="true" focusable="false"><rect x="1" y="3" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="11" width="14" height="2" rx="1"/></svg>',
+  code:    '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="5 4 1 8 5 12"/><polyline points="11 4 15 8 11 12"/></svg>',
+  hub:     '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2"/><circle cx="8" cy="2.4" r="1.4"/><circle cx="13" cy="11.2" r="1.4"/><circle cx="3" cy="11.2" r="1.4"/><path d="M8 5.8V3.8M9.9 9.2L11.8 10.4M6.1 9.2L4.2 10.4"/></svg>',
+  palette: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><circle cx="6" cy="6.2" r="1" fill="#000"/><circle cx="9.8" cy="5.8" r="1" fill="#000"/><circle cx="10.4" cy="9.2" r="1" fill="#000"/></svg>',
+  chart:   '<svg viewBox="0 0 16 16" fill="#000" aria-hidden="true" focusable="false"><rect x="2" y="9" width="2.8" height="5" rx="0.8"/><rect x="6.6" y="5.5" width="2.8" height="8.5" rx="0.8"/><rect x="11.2" y="2.5" width="2.8" height="11.5" rx="0.8"/></svg>',
+  compass: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><polygon points="6.5 9.5 7.4 6.6 10.3 5.7 9.4 8.6" fill="#000"/></svg>',
+  sliders: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="2" y1="4" x2="14" y2="4"/><circle cx="6" cy="4" r="1.7" fill="#000"/><line x1="2" y1="8" x2="14" y2="8"/><circle cx="10.5" cy="8" r="1.7" fill="#000"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="5" cy="12" r="1.7" fill="#000"/></svg>',
+  shield:  '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 L13 3.8 V7.8 C13 11 10.8 13.3 8 14.3 C5.2 13.3 3 11 3 7.8 V3.8 Z"/></svg>',
+  arrow:   '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="1" y1="5" x2="9" y2="5"/><polyline points="6 2 9 5 6 8"/></svg>',
+  sun:     '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="2.6"/><line x1="7" y1="0.8" x2="7" y2="2.3"/><line x1="7" y1="11.7" x2="7" y2="13.2"/><line x1="0.8" y1="7" x2="2.3" y2="7"/><line x1="11.7" y1="7" x2="13.2" y2="7"/><line x1="2.4" y1="2.4" x2="3.5" y2="3.5"/><line x1="10.5" y1="10.5" x2="11.6" y2="11.6"/><line x1="2.4" y1="11.6" x2="3.5" y2="10.5"/><line x1="10.5" y1="3.5" x2="11.6" y2="2.4"/></svg>',
+  moon:    '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.5 8.5 A4.5 4.5 0 1 1 5.5 2.5 A3.5 3.5 0 0 0 11.5 8.5 Z"/></svg>',
+  lock:    '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" width="9" height="9" aria-hidden="true" focusable="false"><rect x="2.5" y="5.3" width="7" height="5.2" rx="1"/><path d="M4 5.3V3.6a2 2 0 0 1 4 0v1.7"/></svg>'
 };
 
 // ── THEME ───────────────────────────────────────────────────
 const root = document.getElementById("app");
 const themeBtn = document.getElementById("themeBtn");
-const themeIcon = document.getElementById("themeIcon");
 
 function applyTheme(mode) {
   const light = mode === "light";
-  root.setAttribute("data-light", light ? "true" : "false");
+  const value = light ? "true" : "false";
+  document.documentElement.setAttribute("data-light", value);
+  root.setAttribute("data-light", value);
   document.getElementById("themeIcon").outerHTML = (light ? ICONS.sun : ICONS.moon).replace('<svg', '<svg id="themeIcon"');
   themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
   document.documentElement.style.background = getComputedStyle(root).getPropertyValue("--bg");
@@ -2116,7 +2318,6 @@ function applyResourceFilters() {
   const cards = [...document.querySelectorAll(".resource-card")];
   let visibleCount = 0;
   const hasActiveFilters = activeResourceTopic !== "all" || !!query;
-  if (startHereSection) startHereSection.hidden = hasActiveFilters;
   cards.forEach(card => {
     const tags = (card.dataset.tags || "").split(/\s+/).filter(Boolean);
     const haystack = card.dataset.search || "";
@@ -2126,6 +2327,10 @@ function applyResourceFilters() {
     card.hidden = !isVisible;
     if (isVisible) visibleCount += 1;
   });
+  const publicSection = document.getElementById("public-library");
+  const internalSection = document.getElementById("internal-library");
+  if (publicSection) publicSection.hidden = !publicSection.querySelector(".resource-card:not([hidden])");
+  if (internalSection) internalSection.hidden = !internalSection.querySelector(".resource-card:not([hidden])");
   resourceFiltersReset.hidden = !hasActiveFilters;
   if (!resourceFilterStatus) return;
   if (!cards.length) {
@@ -2170,6 +2375,13 @@ resourceFiltersReset.addEventListener("click", () => {
   resourceSearch.focus();
 });
 
+function isExternalHref(href) {
+  return /^https?:\/\//i.test(href || "");
+}
+function linkTargetAttrs(href) {
+  return isExternalHref(href) ? ' target="_blank" rel="noopener"' : "";
+}
+
 function renderResourceGroup(items) {
   return `
     <div class="lib-group-items">
@@ -2178,8 +2390,8 @@ function renderResourceGroup(items) {
           <div class="lib-group-item-name">${item.name}</div>
           <div class="lib-group-item-desc">${item.desc}</div>
           <div class="lib-group-links">
-            <a class="lib-download" href="${item.href}" target="_blank" rel="noopener">${item.cta || "Open"} ${ICONS.arrow}</a>
-            ${(item.actions || []).map(action => `<a class="lib-download" href="${action.href}" target="_blank" rel="noopener">${action.label}</a>`).join("")}
+            <a class="lib-download" href="${item.href}"${linkTargetAttrs(item.href)}>${item.cta || "Open"} ${ICONS.arrow}</a>
+            ${(item.actions || []).map(action => `<a class="lib-download" href="${action.href}"${linkTargetAttrs(action.href)}>${action.label}</a>`).join("")}
           </div>
         </section>
       `).join("")}
@@ -2191,7 +2403,7 @@ CONFIG.libraries.forEach(lib => {
   card.className = `lib${lib.groupItems ? " lib-collection" : ""}`;
   if (!lib.groupItems) {
     card.href = lib.href;
-    if (lib.newTab) { card.target = "_blank"; card.rel = "noopener"; }
+    if (isExternalHref(lib.href)) { card.target = "_blank"; card.rel = "noopener"; }
   }
   card.innerHTML = `
     <div class="lib-badges">
@@ -2212,15 +2424,28 @@ CONFIG.libraries.forEach(lib => {
 
 const toolsEl = document.getElementById("tools");
 (CONFIG.tools || []).forEach(tool => {
-  const card = document.createElement(tool.groupItems ? "div" : "a");
-  card.className = `lib${tool.groupItems ? " lib-collection" : ""}`;
-  if (!tool.groupItems) {
+  const extraActions = [
+    ...(tool.actions || []),
+    ...(tool.downloadHref ? [{ label: tool.downloadLabel || "Download a copy", href: tool.downloadHref }] : [])
+  ];
+  const isContainer = Boolean(tool.groupItems || extraActions.length);
+  const card = document.createElement(isContainer ? "div" : "a");
+  card.className = `lib${isContainer ? " lib-collection" : ""}`;
+  if (!isContainer) {
     card.href = tool.href;
-    card.target = "_blank";
-    card.rel = "noopener";
+    if (isExternalHref(tool.href)) { card.target = "_blank"; card.rel = "noopener"; }
   }
   const accessLabel = tool.public ? "Public" : `${ICONS.lock} ${tool.privateOnly ? "Private" : "Internal"}`;
   const accessTip = tool.public ? "" : tool.privateOnly ? "Only David's Microsoft sign-in works" : "Microsoft sign-in required";
+  const noteAttr = tool.note ? ` title="${tool.note.replace(/"/g, "&quot;")}"` : "";
+  const bodyLinks = tool.groupItems
+    ? renderResourceGroup(tool.groupItems)
+    : extraActions.length
+      ? `<div class="lib-action-row">
+          <a class="lib-download" href="${tool.href}"${linkTargetAttrs(tool.href)}>${tool.cta || "Open"} ${ICONS.arrow}</a>
+          ${extraActions.map(action => `<a class="lib-download" href="${action.href}"${linkTargetAttrs(action.href)}${noteAttr}>${action.label}</a>`).join("")}
+        </div>`
+      : `<div class="lib-cta">${tool.cta || "Open"} ${ICONS.arrow}</div>`;
   card.innerHTML = `
     <div class="lib-access-badge ${tool.public ? "public" : "gated"}"${accessTip ? ` title="${accessTip}"` : ""}>${accessLabel}</div>
     ${tool.env ? `<div class="lib-badges"><span class="lib-env-badge">${tool.env}</span></div>` : ""}
@@ -2229,30 +2454,8 @@ const toolsEl = document.getElementById("tools");
     </div>
     <div class="lib-name">${tool.name}</div>
     <div class="lib-desc">${tool.desc}</div>
-    ${tool.groupItems ? renderResourceGroup(tool.groupItems) : `<div class="lib-cta">${tool.cta || "Open"} ${ICONS.arrow}</div>`}
-    ${[
-      ...(tool.actions || []),
-      ...(tool.downloadHref ? [{ label: tool.downloadLabel || "Download a copy", href: tool.downloadHref }] : [])
-    ].map((action, index) => `<span class="lib-download" role="link" tabindex="0" data-action-index="${index}"${tool.note ? ` title="${tool.note.replace(/"/g, "&quot;")}"` : ""}>${action.label}</span>`).join("")}
+    ${bodyLinks}
   `;
-  if (!tool.groupItems) {
-    const actions = [
-      ...(tool.actions || []),
-      ...(tool.downloadHref ? [{ label: tool.downloadLabel || "Download a copy", href: tool.downloadHref }] : [])
-    ];
-    card.querySelectorAll(".lib-download").forEach(downloadLink => {
-      const action = actions[Number(downloadLink.dataset.actionIndex)];
-      const openAction = event => {
-        event.preventDefault();
-        event.stopPropagation();
-        window.open(action.href, "_blank", "noopener");
-      };
-      downloadLink.addEventListener("click", openAction);
-      downloadLink.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") openAction(event);
-      });
-    });
-  }
   registerResourceCard(card, tool);
   toolsEl.appendChild(card);
 });
@@ -2261,12 +2464,51 @@ applyResourceFilters();
 
 // ── RENDER: podcasts ────────────────────────────────────────
 const podEl = document.getElementById("podcasts");
+const podcastCards = [];
+
+(CONFIG.podcasts || []).forEach(p => {
+  const acc = p.accent || "#00d9ff";
+  const isExternal = /^https?:\/\//i.test(p.latestUrl || "");
+  const card = document.createElement("div");
+  card.className = "pod";
+  card.innerHTML = `
+    <img class="pod-thumb" src="${p.img}" alt="${p.name}" width="96" height="72" loading="lazy" decoding="async"
+         onerror="this.style.display='none';">
+    <div class="pod-body">
+      <div class="pod-head">
+        <span class="pod-badge" style="background:${acc}; box-shadow:0 0 6px ${acc}88;"></span>
+        <span class="pod-name">${p.name}</span>
+      </div>
+      <div class="pod-host">${p.host}</div>
+      <a class="pod-latest"${isExternal ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="pod-play" style="background: linear-gradient(135deg, ${acc}, ${acc}bb);">${ICONS.play}</span>
+        <span class="pod-latest-txt">
+          <span class="pod-latest-label">${p.latestLabel || "Latest episode"}</span>
+          <span class="pod-latest-title"></span>
+        </span>
+      </a>
+      <div class="pod-foot">
+        ${p.channelUrl ? `<a class="pod-sub" href="${p.channelUrl}" target="_blank" rel="noopener">Channel ${ICONS.arrow}</a>` : `<span></span>`}
+        <span class="pod-date"></span>
+      </div>
+    </div>
+  `;
+  card.querySelector(".pod-latest").href = p.latestUrl;
+  card.querySelector(".pod-latest-title").textContent = p.latestTitle;
+  // "Latest" is a placeholder the daily refresh writes when it couldn't resolve
+  // a real publish date; showing "Latest episode" and "Latest" side by side reads
+  // as broken, so just omit the date pill in that case (:empty rule hides it).
+  card.querySelector(".pod-date").textContent = p.latestDate === "Latest" ? "" : p.latestDate;
+  podEl.appendChild(card);
+  podcastCards.push({ p, card });
+});
+
+// ── SLIDES ──────────────────────────────────────────────────
 const quoteDriftEl = document.getElementById("quoteDrift");
 const quoteSourceQuotes = [];
 let quoteRenderScheduled = false;
 let quoteRotationTimer = null;
 let previousQuoteKeys = new Set();
-const podcastCards = [];
 const QUOTE_ROTATION_MS = 90000;
 
 function normalizeQuote(value) {
@@ -2358,7 +2600,7 @@ function renderQuoteDrift() {
     const item = baseLines[i % baseLines.length];
     const text = `“${item.quote}”${item.speaker ? ` — ${item.speaker}` : ""}`;
     line.textContent = text;
-    line.style.top = (8 + (i * (82 / Math.max(1, rowCount - 1))) + (Math.random() * 2 - 1)) + "%";
+    line.style.top = (28 + (i * (64 / Math.max(1, rowCount - 1))) + (Math.random() * 2 - 1)) + "%";
     line.style.animationDuration = (70 + (i * 6) + Math.floor(Math.random() * 8)) + "s";
     line.style.animationDelay = "-" + ((i * 11 + Math.floor(Math.random() * 10)) % 50) + "s";
     quoteDriftEl.appendChild(line);
@@ -2373,47 +2615,11 @@ function startQuoteRotation() {
   }, QUOTE_ROTATION_MS);
 }
 
-(CONFIG.podcasts || []).forEach(p => {
-  const acc = p.accent || "#00d9ff";
-  const card = document.createElement("div");
-  card.className = "pod";
-  card.innerHTML = `
-    <img class="pod-thumb" src="${p.img}" alt="${p.name}" loading="lazy"
-         onerror="this.style.display='none';">
-    <div class="pod-body">
-      <div class="pod-head">
-        <span class="pod-badge" style="background:${acc}; box-shadow:0 0 6px ${acc}88;"></span>
-        <span class="pod-name">${p.name}</span>
-      </div>
-      <div class="pod-host">${p.host}</div>
-      <a class="pod-latest" target="_blank" rel="noopener">
-        <span class="pod-play" style="background: linear-gradient(135deg, ${acc}, ${acc}bb);">${ICONS.play}</span>
-        <span class="pod-latest-txt">
-          <span class="pod-latest-label">${p.latestLabel || "Latest episode"}</span>
-          <span class="pod-latest-title"></span>
-        </span>
-      </a>
-      <div class="pod-foot">
-        ${p.channelUrl ? `<a class="pod-sub" href="${p.channelUrl}" target="_blank" rel="noopener">Channel ${ICONS.arrow}</a>` : `<span></span>`}
-        <span class="pod-date"></span>
-      </div>
-    </div>
-  `;
-  card.querySelector(".pod-latest").href = p.latestUrl;
-  card.querySelector(".pod-latest-title").textContent = p.latestTitle;
-  // "Latest" is a placeholder the daily refresh writes when it couldn't resolve
-  // a real publish date; showing "Latest episode" and "Latest" side by side reads
-  // as broken, so just omit the date pill in that case (:empty rule hides it).
-  card.querySelector(".pod-date").textContent = p.latestDate === "Latest" ? "" : p.latestDate;
-  podEl.appendChild(card);
-  podcastCards.push({ p, card });
-});
-
 async function hydratePocketCastsStarredCard() {
   const match = podcastCards.find(entry => entry.p.dynamicSource === "pocketcasts-starred");
   if (!match) return;
   try {
-    const response = await fetch(`data/pocketcasts-starred.json?ts=${Date.now()}`, { cache: "no-store" });
+    const response = await fetch("data/pocketcasts-starred.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     if (!payload || !Array.isArray(payload.items)) throw new Error("Invalid Pocket Casts payload");
@@ -2423,7 +2629,15 @@ async function hydratePocketCastsStarredCard() {
     const title = match.card.querySelector(".pod-latest-title");
     const date = match.card.querySelector(".pod-date");
     const host = match.card.querySelector(".pod-host");
-    latest.href = payload.publicUrl || "pocketcasts-starred.html";
+    const targetHref = payload.publicUrl || "pocketcasts-starred.html";
+    latest.href = targetHref;
+    if (isExternalHref(targetHref)) {
+      latest.target = "_blank";
+      latest.rel = "noopener";
+    } else {
+      latest.removeAttribute("target");
+      latest.removeAttribute("rel");
+    }
     title.textContent = top.title;
     date.textContent = payload.generatedDisplay || "Updated";
     if (typeof payload.total === "number" && payload.total > 0) {
@@ -2437,7 +2651,7 @@ hydratePocketCastsStarredCard();
 
 async function hydrateQuoteDrift() {
   try {
-    const response = await fetch(`data/ai-quote-drift.json?ts=${Date.now()}`, { cache: "no-store" });
+    const response = await fetch("data/ai-quote-drift.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     addQuoteSourceQuotes(payload?.quotes);
@@ -2448,8 +2662,6 @@ async function hydrateQuoteDrift() {
 hydrateQuoteDrift();
 renderQuoteDrift();
 startQuoteRotation();
-
-// ── SLIDES ──────────────────────────────────────────────────
 const slidesEl = document.getElementById("slides");
 const dotsEl = document.getElementById("dots");
 
@@ -2485,6 +2697,7 @@ function renderDots() {
   dotsEl.innerHTML = "";
   photoQueue.forEach((_, i) => {
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "dot" + (i === currentSlide ? " active" : "");
     b.setAttribute("aria-label", "Slide " + (i + 1));
     b.setAttribute("aria-current", String(i === currentSlide));
@@ -2563,6 +2776,7 @@ const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const artworks = (CONFIG.artworkBackground.artworks || [])
   .map((item, sourceIndex) => ({ ...item, sourceIndex }))
   .sort((a, b) => {
+    if (Boolean(a.defaultFirst) !== Boolean(b.defaultFirst)) return a.defaultFirst ? -1 : 1;
     const timeA = Date.parse(a.addedOn || "");
     const timeB = Date.parse(b.addedOn || "");
     const validA = Number.isFinite(timeA);
@@ -2659,7 +2873,11 @@ addEventListener("message", event => {
   if (event.data.type === "artwork-motion-preference") updateBackgroundPause();
   if (event.data.type === "artwork-error") artworkFailed(event.data.message);
 });
-loadArtwork();
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(() => loadArtwork(), { timeout: 600 });
+} else {
+  setTimeout(loadArtwork, 150);
+}
 backgroundPause.addEventListener("click", () => { artworkPaused = !artworkPaused; updateBackgroundPause(); });
 backgroundNext.addEventListener("click", advanceArtwork);
 motionPreference.addEventListener("change", () => {
@@ -2748,9 +2966,9 @@ volEl.addEventListener("input", () => {
 function setPlayIcon(playing) {
   const icon = document.getElementById("playIcon");
   if (playing) {
-    icon.outerHTML = '<svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000"><rect x="2" y="1.5" width="2.4" height="7" rx="0.5"/><rect x="5.6" y="1.5" width="2.4" height="7" rx="0.5"/></svg>';
+    icon.outerHTML = '<svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.4" height="7" rx="0.5"/><rect x="5.6" y="1.5" width="2.4" height="7" rx="0.5"/></svg>';
   } else {
-    icon.outerHTML = '<svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000"><path d="M2 1 L9 5 L2 9 Z"/></svg>';
+    icon.outerHTML = '<svg id="playIcon" width="10" height="10" viewBox="0 0 10 10" fill="#000" aria-hidden="true" focusable="false"><path d="M2 1 L9 5 L2 9 Z"/></svg>';
   }
 }
 
@@ -2768,6 +2986,7 @@ function buildGenreGrid() {
   genreGrid.innerHTML = "";
   GENRES.forEach(g => {
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "gbtn" + (g.cls ? " " + g.cls : "") + (g.id === currentGenre ? " selected" : "");
     b.dataset.id = g.id;
     b.innerHTML = g.label;
@@ -3031,20 +3250,45 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
 
 // ── LIVE TV PICTURE-IN-PICTURE ──────────────────────────────
 const tvPip = document.getElementById("tvPip");
+const tvPipStage = document.getElementById("tvPipStage");
 const tvPipVideo = document.getElementById("tvPipVideo");
 const tvPipPlayOverlay = document.getElementById("tvPipPlayOverlay");
 const tvPipStatus = document.getElementById("tvPipStatus");
 const tvPipSource = document.getElementById("tvPipSource");
-const tvPipFrame = document.getElementById("tvPipFrame");
 const tvPipClose = document.getElementById("tvPipClose");
 const tvLauncher = document.getElementById("tvLauncher");
 const tvPipPrefKey = "dsc-tv-pip-open";
 const tvHlsUrl = tvPipVideo.dataset.hlsSrc;
+const tvFallbackEmbedUrl = "https://www.parsatv.com/embed.php?name=Bloomberg&auto=false";
 const tvHlsLibUrl = "https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js";
+let tvPipFrame = null;
 let tvHlsInstance = null;
 let tvHlsLibPromise = null;
 let tvUsingFallback = false;
 let tvFatalRetries = 0;
+
+function ensureTvFallbackFrame() {
+  if (!tvPipFrame) {
+    const frame = document.createElement("iframe");
+    frame.className = "tv-pip-frame";
+    frame.id = "tvPipFrame";
+    frame.title = "Bloomberg Live";
+    frame.loading = "lazy";
+    frame.sandbox = "allow-scripts allow-presentation allow-popups allow-forms allow-top-navigation-by-user-activation";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    tvPipStage.appendChild(frame);
+    tvPipFrame = frame;
+  }
+  return tvPipFrame;
+}
+
+function removeTvFallbackFrame() {
+  if (tvPipFrame) {
+    tvPipFrame.remove();
+    tvPipFrame = null;
+  }
+}
 
 function setTvPlayingState(playing) {
   if (tvPlaying === playing) return;
@@ -3083,15 +3327,16 @@ function activateTvFallback() {
   destroyTvHls();
   tvPipVideo.hidden = true;
   tvPipPlayOverlay.hidden = true;
-  tvPipFrame.hidden = false;
+  const frame = ensureTvFallbackFrame();
+  frame.hidden = false;
   tvPipSource.textContent = "via Parsa TV (fallback) ↗";
-  if (!tvPipFrame.hasAttribute("src")) tvPipFrame.src = tvPipFrame.dataset.src;
+  if (!frame.hasAttribute("src")) frame.src = tvFallbackEmbedUrl;
 }
 
 async function startTvStream() {
   if (tvUsingFallback) return;
   tvPipStatus.textContent = "Connecting to Bloomberg Live…";
-  tvPipFrame.hidden = true;
+  if (tvPipFrame) tvPipFrame.hidden = true;
   tvPipVideo.hidden = false;
 
   // Prefer hls.js over MSE when supported — Chromium/Edge report native HLS support
@@ -3167,14 +3412,16 @@ function setTvPipOpen(open, persist = true) {
   if (persist) localStorage.setItem(tvPipPrefKey, open ? "1" : "0");
   if (open) {
     if (tvUsingFallback) {
-      if (!tvPipFrame.hasAttribute("src")) tvPipFrame.src = tvPipFrame.dataset.src;
+      const frame = ensureTvFallbackFrame();
+      frame.hidden = false;
+      if (!frame.hasAttribute("src")) frame.src = tvFallbackEmbedUrl;
     } else if (!tvHlsInstance && !tvPipVideo.src) {
       tvPipStatus.textContent = "Click to play Bloomberg Live";
       tvPipPlayOverlay.hidden = false;
     }
   } else {
     destroyTvHls();
-    tvPipFrame.removeAttribute("src");
+    removeTvFallbackFrame();
     tvPipStatus.textContent = "Click to play Bloomberg Live";
     tvPipPlayOverlay.hidden = false;
   }
@@ -3188,21 +3435,59 @@ setTvPipOpen(startTvOpen && !matchMedia("(max-width: 560px)").matches, false);
 
 // ── PRIVACY / ANALYTICS SETTINGS ───────────────────────────────
 const analyticsSettingsBtn = document.getElementById("analyticsSettingsBtn");
+const analyticsDialog = document.getElementById("analyticsDialog");
+const analyticsDialogStatus = document.getElementById("analyticsDialogStatus");
+const analyticsEnableBtn = document.getElementById("analyticsEnableBtn");
+const analyticsDisableBtn = document.getElementById("analyticsDisableBtn");
+const analyticsCloseBtn = document.getElementById("analyticsCloseBtn");
+
 function updateAnalyticsSettingsLabel() {
   if (!analyticsSettingsBtn || !window.__dscAnalytics) return;
   const consent = window.__dscAnalytics.getConsent();
-  analyticsSettingsBtn.textContent = consent === "granted"
+  const isOn = consent === "granted";
+  analyticsSettingsBtn.textContent = isOn
     ? "Privacy and analytics settings (analytics on)"
     : "Privacy and analytics settings (analytics off)";
+  if (analyticsDialogStatus) {
+    analyticsDialogStatus.textContent = isOn
+      ? "Current status: Enabled (Microsoft Clarity active)"
+      : "Current status: Disabled (default)";
+  }
+  if (analyticsEnableBtn) analyticsEnableBtn.disabled = isOn;
+  if (analyticsDisableBtn) analyticsDisableBtn.disabled = !isOn;
 }
 if (analyticsSettingsBtn && window.__dscAnalytics) {
   updateAnalyticsSettingsLabel();
   analyticsSettingsBtn.addEventListener("click", () => {
-    const current = window.__dscAnalytics.getConsent();
-    const next = current === "granted" ? "denied" : "granted";
-    window.__dscAnalytics.setConsent(next);
     updateAnalyticsSettingsLabel();
+    if (analyticsDialog && typeof analyticsDialog.showModal === "function") {
+      analyticsDialog.showModal();
+    }
   });
+  if (analyticsEnableBtn) {
+    analyticsEnableBtn.addEventListener("click", () => {
+      window.__dscAnalytics.setConsent("granted");
+      updateAnalyticsSettingsLabel();
+      if (analyticsDialog?.open) analyticsDialog.close();
+    });
+  }
+  if (analyticsDisableBtn) {
+    analyticsDisableBtn.addEventListener("click", () => {
+      window.__dscAnalytics.setConsent("denied");
+      updateAnalyticsSettingsLabel();
+      if (analyticsDialog?.open) analyticsDialog.close();
+    });
+  }
+  if (analyticsCloseBtn) {
+    analyticsCloseBtn.addEventListener("click", () => {
+      if (analyticsDialog?.open) analyticsDialog.close();
+    });
+  }
+  if (analyticsDialog) {
+    analyticsDialog.addEventListener("click", event => {
+      if (event.target === analyticsDialog) analyticsDialog.close();
+    });
+  }
 }
 </script>
 </body>
