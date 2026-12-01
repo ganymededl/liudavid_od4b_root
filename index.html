@@ -3094,7 +3094,54 @@ async function startTvStream() {
   tvPipFrame.hidden = true;
   tvPipVideo.hidden = false;
 
-  // Safari / native HLS support
+  // Prefer hls.js over MSE when supported — Chromium/Edge report native HLS support
+  // via canPlayType(), which stalls on Bloomberg's 10s segment boundaries during ABR switches.
+  try {
+    const Hls = await loadHlsLibrary();
+    if (Hls.isSupported()) {
+      destroyTvHls();
+      tvFatalRetries = 0;
+      const hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        capLevelToPlayerSize: true,
+        startLevel: -1,
+        maxBufferLength: 30,
+        maxMaxBufferLength: 60,
+        backBufferLength: 30,
+        liveSyncDurationCount: 3,
+        liveMaxLatencyDurationCount: 6,
+        nudgeMaxRetry: 8
+      });
+      tvHlsInstance = hls;
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        tvPipPlayOverlay.hidden = true;
+        tvPipVideo.play().catch(() => {});
+      });
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (!data.fatal) return;
+        tvFatalRetries += 1;
+        if (tvFatalRetries > 3) {
+          activateTvFallback();
+          return;
+        }
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          hls.startLoad();
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          hls.recoverMediaError();
+        } else {
+          activateTvFallback();
+        }
+      });
+      hls.loadSource(tvHlsUrl);
+      hls.attachMedia(tvPipVideo);
+      return;
+    }
+  } catch {
+    // Fall through to native HLS or Parsa TV iframe fallback
+  }
+
+  // Safari / native HLS fallback (when MSE/hls.js is unavailable)
   if (tvPipVideo.canPlayType("application/vnd.apple.mpegurl")) {
     tvPipVideo.src = tvHlsUrl;
     tvPipPlayOverlay.hidden = true;
@@ -3102,51 +3149,7 @@ async function startTvStream() {
     return;
   }
 
-  try {
-    const Hls = await loadHlsLibrary();
-    if (!Hls.isSupported()) {
-      activateTvFallback();
-      return;
-    }
-    destroyTvHls();
-    tvFatalRetries = 0;
-    const hls = new Hls({
-      enableWorker: true,
-      lowLatencyMode: false,
-      capLevelToPlayerSize: true,
-      startLevel: -1,
-      maxBufferLength: 30,
-      maxMaxBufferLength: 60,
-      backBufferLength: 30,
-      liveSyncDurationCount: 3,
-      liveMaxLatencyDurationCount: 6,
-      nudgeMaxRetry: 8
-    });
-    tvHlsInstance = hls;
-    hls.on(Hls.Events.MANIFEST_PARSED, () => {
-      tvPipPlayOverlay.hidden = true;
-      tvPipVideo.play().catch(() => {});
-    });
-    hls.on(Hls.Events.ERROR, (_event, data) => {
-      if (!data.fatal) return;
-      tvFatalRetries += 1;
-      if (tvFatalRetries > 3) {
-        activateTvFallback();
-        return;
-      }
-      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-        hls.startLoad();
-      } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-        hls.recoverMediaError();
-      } else {
-        activateTvFallback();
-      }
-    });
-    hls.loadSource(tvHlsUrl);
-    hls.attachMedia(tvPipVideo);
-  } catch {
-    activateTvFallback();
-  }
+  activateTvFallback();
 }
 
 tvPipVideo.addEventListener("playing", () => {
