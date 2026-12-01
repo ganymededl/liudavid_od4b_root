@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pocket Casts Starred · David Liu</title>
+  <meta name="description" content="Auto-synced list of David Shih Chun Liu's starred AI and technology podcast episodes from Pocket Casts.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pocket Casts Starred · David Liu">
+  <meta property="og:description" content="Auto-synced list of David Shih Chun Liu's starred AI and technology podcast episodes from Pocket Casts.">
+  <meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
+  <meta property="og:url" content="https://ganymededl.github.io/liudavid_od4b_root/pocketcasts-starred.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <style>
     :root {
       color-scheme: dark;
@@ -59,6 +67,25 @@
       margin: 28px auto 44px;
       position: relative;
       z-index: 1;
+    }
+    .back-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(11, 16, 32, 0.72);
+      color: var(--link);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .back-hub:hover {
+      background: rgba(0, 217, 255, 0.12);
+      color: var(--text);
     }
     .hero {
       border: 1px solid var(--line);
@@ -120,9 +147,8 @@
   </style>
 </head>
 <body>
-<div data-ph-last-updated style="position:fixed;top:8px;left:8px;z-index:2147483647;background:rgba(17,17,17,.74);color:#fff;font:600 11px/1.4 'Segoe UI',Arial,sans-serif;padding:4px 9px;border-radius:7px;pointer-events:none;letter-spacing:.01em;box-shadow:0 2px 8px rgba(0,0,0,.25)">Last updated: November 23, 2026</div>
-
   <main class="wrap">
+    <a class="back-hub" href="./">&larr; Back to hub</a>
     <section class="hero">
       <h1>David Liu’s Pocket Casts Starred episodes</h1>
       <div class="meta" id="meta">Loading…</div>
@@ -160,7 +186,7 @@
 
     async function init() {
       try {
-        const response = await fetch("data/pocketcasts-starred.json?ts=" + Date.now(), { cache: "no-store" });
+        const response = await fetch("data/pocketcasts-starred.json");
         if (!response.ok) throw new Error("HTTP " + response.status);
         const payload = await response.json();
         const count = Number.isFinite(payload.total) ? payload.total : 0;

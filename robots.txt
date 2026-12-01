@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ganymededl.github.io/liudavid_od4b_root/sitemap.xml
