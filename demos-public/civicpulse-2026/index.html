@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="CivicPulse 2026: an interactive isometric digital twin of a fictional civic and university district comparing manual siloed incident response with Copilot Cowork multi-agent dispatch.">
+<title>CivicPulse 2026: Live Civic &amp; Campus Agentic Dispatch Twin</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="CivicPulse 2026: Live Civic &amp; Campus Agentic Dispatch Twin">
+<meta property="og:description" content="Interactive isometric digital twin comparing manual siloed incident response with Copilot Cowork multi-agent dispatch across five December 2026 SLED and Higher Ed scenarios.">
+<meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
+<meta property="og:url" content="https://ganymededl.github.io/liudavid_od4b_root/demos-public/civicpulse-2026/index.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+:root{
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-d:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace;
+  --r:16px; --r-sm:10px; --top-offset:118px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#03060f; --text:#e9f3ff; --muted:#93a8c6; --faint:#6b7f9e;
+  --panel:rgba(9,16,33,.62); --panel-2:rgba(14,24,48,.72); --panel-solid:#0a1224;
+  --line:rgba(130,190,255,.14); --line-2:rgba(130,200,255,.30);
+  --chip:rgba(255,255,255,.05); --chip-2:rgba(255,255,255,.09);
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+  --cyan:#00d9ff; --emerald:#00ffa3; --amber:#f59e0b; --violet:#7b61ff; --red:#ff4d6d;
+  --a-fac:#00ffa3; --a-tra:#00d9ff; --a-pur:#9d8bff; --a-com:#ff8bd1; --a-fin:#ffd166;
+  --on-accent:#021018;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#e8eef6; --text:#0a1830; --muted:#41536f; --faint:#5c6d88;
+  --panel:rgba(255,255,255,.80); --panel-2:rgba(255,255,255,.92); --panel-solid:#ffffff;
+  --line:rgba(16,42,84,.13); --line-2:rgba(16,42,84,.28);
+  --chip:rgba(10,30,70,.05); --chip-2:rgba(10,30,70,.09);
+  --shadow:0 14px 36px rgba(20,40,80,.16);
+  --cyan:#00749e; --emerald:#007a55; --amber:#a14a06; --violet:#5236d4; --red:#be123c;
+  --a-fac:#007a55; --a-tra:#00749e; --a-pur:#5236d4; --a-com:#a3216b; --a-fin:#7a5200;
+  --on-accent:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--panel-solid);color:var(--text);padding:8px 12px;border-radius:8px;border:1px solid var(--line-2);text-decoration:none}
+.skip:focus{top:12px}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-radius:var(--r)}
+
+/* ---------- Top bar ---------- */
+.topbar{position:fixed;z-index:20;top:12px;inset-inline:12px;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-inline-end:auto}
+.logo{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:radial-gradient(120% 120% at 20% 10%,rgba(0,217,255,.35),rgba(123,97,255,.25) 55%,rgba(0,255,163,.15));border:1px solid var(--line-2)}
+.brand h1{margin:0;font-family:var(--font-d);font-size:17px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand h1 span{background:linear-gradient(90deg,var(--cyan),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.modeswitch{display:flex;padding:3px;border-radius:999px;background:var(--chip);border:1px solid var(--line);position:relative}
+.mode{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:8px;color:var(--muted);transition:background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.mode .dot{width:8px;height:8px;border-radius:50%}
+.mode[data-mode="manual"] .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.mode[data-mode="cowork"] .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.mode[aria-pressed="true"][data-mode="manual"]{background:linear-gradient(90deg,rgba(245,158,11,.28),rgba(255,77,109,.22));color:var(--text);box-shadow:inset 0 0 0 1px rgba(245,158,11,.45)}
+.mode[aria-pressed="true"][data-mode="cowork"]{background:linear-gradient(90deg,rgba(0,217,255,.26),rgba(123,97,255,.26),rgba(0,255,163,.2));color:var(--text);box-shadow:inset 0 0 0 1px rgba(0,217,255,.5),0 0 22px rgba(0,217,255,.18)}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seg{display:flex;border-radius:10px;background:var(--chip);border:1px solid var(--line);padding:2px}
+.seg button{border:0;background:transparent;padding:6px 9px;border-radius:8px;font-size:12px;color:var(--muted);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--chip-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.tgl{border:1px solid var(--line);background:var(--chip);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tgl[aria-pressed="true"]{color:var(--text);border-color:var(--line-2);background:var(--chip-2)}
+.tgl[aria-pressed="true"] .ind{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.tgl .ind{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.tgl.icon{padding:6px 8px}
+.tgl.accent{color:var(--text);border-color:rgba(123,97,255,.45);background:linear-gradient(90deg,rgba(0,217,255,.14),rgba(123,97,255,.18))}
+.tgl:hover,.seg button:hover,.mode:hover{color:var(--text)}
+
+/* ---------- Stage ---------- */
+.layout{position:fixed;inset:0}
+.stage{position:absolute;inset:0;overflow:hidden}
+#city{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#city:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:0}
+.banner{position:absolute;z-index:6;top:var(--top-offset);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 14px;max-width:min(680px,calc(100vw - 720px));min-width:340px}
+.banner .b-mode{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.banner .b-mode.manual{color:#1b0d00;background:var(--amber)}
+.banner .b-mode.cowork{color:var(--on-accent);background:linear-gradient(90deg,var(--cyan),var(--emerald))}
+html[data-theme="light"] .banner .b-mode.manual{color:#fff}
+.banner .b-title{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner .b-sub{font-size:11.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.banner .b-txt{min-width:0;flex:1}
+.prog{height:4px;border-radius:4px;background:var(--chip-2);overflow:hidden;margin-top:5px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--emerald));transition:width .4s}
+.banner.manual .prog i{background:linear-gradient(90deg,var(--amber),var(--red))}
+.hint{position:absolute;z-index:5;left:50%;bottom:168px;transform:translateX(-50%);padding:10px 16px;font-size:13px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hint .pulse{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(0,217,255,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,217,255,.55)}70%{box-shadow:0 0 0 12px rgba(0,217,255,0)}100%{box-shadow:0 0 0 0 rgba(0,217,255,0)}}
+.hint kbd,.kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line-2);background:var(--chip)}
+.tip{position:absolute;z-index:8;pointer-events:none;padding:7px 10px;font-size:12px;border-radius:10px;max-width:260px;transform:translate(14px,14px)}
+.tip strong{display:block;font-size:12.5px}
+.tip span{color:var(--muted)}
+.lmnav{position:absolute;z-index:5;bottom:130px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 720px)}
+.lmnav button{border:1px solid var(--line);background:var(--panel);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.lmnav button:hover,.lmnav button[aria-current="true"]{color:var(--text);border-color:var(--line-2)}
+.lmnav .sd{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.sd.open{background:var(--amber);box-shadow:0 0 7px var(--amber)}
+.sd.working{background:var(--violet);box-shadow:0 0 7px var(--violet)}
+.sd.resolved,.sd.ok{background:var(--emerald);box-shadow:0 0 7px var(--emerald)}
+.credit{position:absolute;z-index:4;bottom:132px;inset-inline-end:362px;font-size:10.5px;color:var(--faint);letter-spacing:.3px}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;z-index:10;top:var(--top-offset);inset-inline-start:12px;width:262px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:calc(100% - var(--top-offset) - 132px);overflow:auto;scrollbar-width:thin}
+.p-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 2px}
+.p-h h2{margin:0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.live-dot{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--emerald);font-weight:700;letter-spacing:.6px}
+.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.metric{padding:9px 11px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.m-label{font-size:11px;color:var(--muted);font-weight:600}
+.m-trend{font-size:10.5px;font-weight:700;font-family:var(--mono)}
+.m-val{font-family:var(--font-d);font-size:23px;font-weight:700;letter-spacing:-.3px;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.m-sub{font-size:10.5px;color:var(--faint);margin-top:2px;min-height:14px}
+.m-bar{height:4px;border-radius:4px;background:var(--chip-2);overflow:hidden;margin-top:6px}
+.m-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--cyan);transition:width .35s,background .35s}
+.tone-good{color:var(--emerald)} .tone-warn{color:var(--amber)} .tone-bad{color:var(--red)} .tone-info{color:var(--cyan)}
+.cmp{font-size:11px;padding:8px 10px;border-radius:10px;border:1px dashed var(--line-2);color:var(--muted)}
+.cmp strong{color:var(--text)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:10.5px;color:var(--muted);padding:4px 2px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+
+/* ---------- Feed ---------- */
+.feed{position:absolute;z-index:10;top:var(--top-offset);inset-inline-end:12px;width:338px;bottom:132px;display:flex;flex-direction:column;padding:12px 12px 8px}
+.roster{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.2px}
+.chip .sd{width:6px;height:6px}
+.chip.busy .sd{background:currentColor;box-shadow:0 0 7px currentColor}
+.ag-fac{color:var(--a-fac)} .ag-tra{color:var(--a-tra)} .ag-pur{color:var(--a-pur)} .ag-com{color:var(--a-com)} .ag-fin{color:var(--a-fin)}
+.ag-sys{color:var(--muted)} .ag-man{color:var(--amber)} .ag-gap{color:var(--red)}
+.feed-list{list-style:none;margin:0;padding:0 2px 0 0;overflow:auto;flex:1;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin}
+.fi{padding:8px 10px;border-radius:12px;background:var(--chip);border:1px solid var(--line);animation:fin .35s ease-out}
+.fi.sep{background:transparent;border-style:dashed;text-align:center;font-size:11px;color:var(--muted);padding:6px}
+.fi.gap{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.08)}
+.fi.manual{border-color:rgba(245,158,11,.3)}
+.fi.win{border-color:rgba(0,255,163,.45);background:rgba(0,255,163,.07)}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fi-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fi time{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.fi p{margin:5px 0 0;font-size:12px}
+.art-btn{margin-top:7px;width:100%;display:flex;align-items:center;gap:8px;text-align:start;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:linear-gradient(90deg,rgba(0,217,255,.08),rgba(123,97,255,.08));font-size:12px;font-weight:600}
+.art-btn span{flex:1;min-width:0}
+.art-btn em{font-style:normal;font-size:10.5px;color:var(--cyan);font-weight:700}
+.art-btn:hover{border-color:var(--cyan)}
+.feed-foot{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--faint);padding-top:7px}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:2px}
+
+/* ---------- Scenarios ---------- */
+.scenarios{position:absolute;z-index:10;bottom:12px;inset-inline:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px}
+.sc{border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 11px;text-align:start;display:flex;gap:10px;align-items:flex-start;min-height:88px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s,background .2s}
+.sc:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.sc[aria-pressed="true"]{border-color:var(--cyan);background:linear-gradient(160deg,rgba(0,217,255,.14),rgba(123,97,255,.1))}
+body.mode-manual .sc[aria-pressed="true"]{border-color:var(--amber);background:linear-gradient(160deg,rgba(245,158,11,.16),rgba(255,77,109,.08))}
+.sc .n{font-family:var(--mono);font-size:11px;width:22px;height:22px;flex:none;border-radius:7px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--muted)}
+.sc .t{font-weight:700;font-size:12.5px;line-height:1.25}
+.sc .d{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.sc .tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.sc .tags span{font-size:9.5px;padding:1px 6px;border-radius:999px;background:var(--chip-2);color:var(--muted)}
+
+/* ---------- Inspector ---------- */
+.inspector{position:absolute;z-index:12;top:var(--top-offset);inset-inline-start:286px;width:318px;padding:14px;max-height:calc(100% - var(--top-offset) - 140px);overflow:auto}
+.inspector[hidden]{display:none}
+.in-h{display:flex;gap:10px;align-items:flex-start}
+.in-h h2{margin:0;font-size:15px;font-family:var(--font-d)}
+.in-h p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.xbtn{margin-inline-start:auto;border:1px solid var(--line);background:var(--chip);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+.in-desc{font-size:12px;color:var(--muted);margin:10px 0}
+.in-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip-2)}
+.tele{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.tele div{padding:7px 9px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.tele dt{font-size:10px;color:var(--muted);font-weight:600}
+.tele dd{margin:2px 0 0;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.in-sec{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 0 6px}
+.in-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;font-size:12px}
+.in-empty{font-size:12px;color:var(--faint)}
+
+/* ---------- Dialogs ---------- */
+dialog{border:1px solid var(--line-2);border-radius:18px;padding:0;background:var(--panel-solid);color:var(--text);box-shadow:var(--shadow);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(2,6,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-theme="light"] dialog::backdrop{background:rgba(20,40,80,.35)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100vh - 42px)}
+.dlg-h{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.dlg-h h2{margin:0;font-size:18px;font-family:var(--font-d)}
+.dlg-h p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.dlg-b{padding:14px 18px;overflow:auto;font-size:13px}
+.dlg-f{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.dlg-f .note{margin-inline-end:auto;font-size:11px;color:var(--faint)}
+.btn{border:1px solid var(--line-2);background:var(--chip);padding:8px 14px;border-radius:10px;font-weight:600;font-size:12.5px}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--emerald));color:var(--on-accent);border-color:transparent}
+.doc{position:relative;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,var(--chip),transparent)}
+.doc::after{content:"FICTIONAL DEMO DATA";position:absolute;inset-inline-end:14px;top:12px;font-size:9.5px;letter-spacing:1.4px;color:var(--faint);font-weight:700}
+.doc .lead{font-size:13.5px;margin:0 0 12px}
+.doc h3{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.doc p{margin:6px 0}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:7px 9px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.kv div{padding:7px 10px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.kv dt{font-size:10.5px;color:var(--muted)}
+.kv dd{margin:1px 0 0;font-weight:600;font-size:12.5px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.pill.ok{color:var(--emerald)} .pill.warn{color:var(--amber)} .pill.bad{color:var(--red)} .pill.info{color:var(--cyan)} .pill.vi{color:var(--violet)}
+.checks{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:12.5px}
+.checks .bx{width:18px;height:18px;flex:none;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+.bx.done{background:var(--emerald);color:var(--on-accent)}
+.bx.human{border:2px solid var(--amber);color:var(--amber)}
+.lang{display:grid;gap:8px}
+.lang div{padding:9px 11px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.lang b{display:block;font-size:10.5px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.info-card{padding:11px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
+.info-card h3{margin:0 0 4px;font-size:13px}
+.info-card p{margin:0;font-size:12px;color:var(--muted)}
+.steps{counter-reset:st;list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:7px}
+.steps li{counter-increment:st;display:flex;gap:10px;font-size:12.5px}
+.steps li::before{content:counter(st);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff}
+.disclaimer{font-size:11.5px;color:var(--muted);border-inline-start:3px solid var(--amber);padding:6px 10px;margin-top:12px;background:var(--chip);border-radius:0 8px 8px 0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1280px){
+  .brand p{display:none}
+  .sc .tags{display:none}
+}
+@media (max-width:980px){
+  body{overflow:auto}
+  .topbar{position:sticky;top:0;inset-inline:0;margin:8px;border-radius:14px}
+  .layout{position:static;display:flex;flex-direction:column;gap:10px;padding:0 8px 16px}
+  .stage{position:relative;height:62vh;min-height:360px;border-radius:16px;border:1px solid var(--line)}
+  .banner{top:10px;min-width:0;max-width:calc(100% - 20px);width:calc(100% - 20px)}
+  .hint{bottom:56px;white-space:normal;max-width:calc(100% - 24px)}
+  .lmnav{bottom:10px;max-width:calc(100% - 16px)}
+  .credit{display:none}
+  .hud,.feed,.scenarios,.inspector{position:static;width:auto;max-height:none}
+  .hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud .p-h,.hud .cmp,.hud .legend{grid-column:1/-1}
+  .feed{height:440px}
+  .scenarios{grid-template-columns:1fr;order:-1}
+  .inspector{position:fixed;inset:auto 8px 8px 8px;max-height:70vh;z-index:30}
+}
+@media (max-width:560px){
+  .controls .seg button{padding:6px 7px}
+  .mode{padding:7px 10px;font-size:11.5px}
+  .hud{grid-template-columns:1fr}
+}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.topbar,.hud,.feed,.scenarios,.lmnav,.hint{display:none}}
+.sc .t,.sc .d{display:block}
+.sc-b{display:block;min-width:0}
+.hub-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap}
+.hub-pill:hover{color:var(--text);border-color:var(--line-2)}
+.updated-pill{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;padding:4px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+</style>
+</head>
+<body class="mode-cowork">
+<a class="skip" href="#scenarios">Skip to incident scenarios</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+</svg>
+
+<header class="topbar glass">
+  <div class="brand">
+    <a class="hub-pill" href="../index.html">&larr; Demos</a>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#00ffa3"/></linearGradient></defs><path d="M20 4 34 12v16L20 36 6 28V12z" fill="none" stroke="url(#lg1)" stroke-width="2.4"/><path d="M8 21h6l3-6 4 12 3-7 2 3h6" fill="none" stroke="url(#lg1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>CivicPulse <span>2026</span></h1>
+      <p>Live Civic &amp; Campus Agentic Dispatch Twin · Metro Civic &amp; State University District</p>
+    </div>
+  </div>
+  <div class="modeswitch" role="group" aria-label="Response mode">
+    <button type="button" class="mode" data-mode="manual" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Manual Siloed Response</button>
+    <button type="button" class="mode" data-mode="cowork" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Copilot Cowork Multi-Agent Dispatch</button>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Lighting">
+      <button type="button" data-light="midnight" aria-pressed="false">Midnight</button>
+      <button type="button" data-light="dusk" aria-pressed="true">Dusk</button>
+      <button type="button" data-light="daylight" aria-pressed="false">Daylight</button>
+    </div>
+    <button type="button" class="tgl" id="btnSnow" aria-pressed="true" title="December snowfall (S)"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg>Snow<span class="ind" aria-hidden="true"></span></button>
+    <button type="button" class="tgl" id="btnTour" aria-pressed="false" title="Cycle every scenario in both modes (A)"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Auto-Demo Tour<span class="ind" aria-hidden="true"></span></button>
+    <button type="button" class="tgl icon" id="btnSound" aria-pressed="false" aria-label="Dispatch chimes: muted" title="Dispatch chimes"><svg class="ico" aria-hidden="true"><use href="#i-mute"/></svg></button>
+    <button type="button" class="tgl icon" id="btnTheme" aria-label="Switch to light mode" title="Dark / Light (T)"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button type="button" class="tgl accent" id="btnInfo"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Built with Copilot Cowork</button>
+    <span class="updated-pill" data-ph-last-updated>Last updated: December 1, 2026</span>
+  </div>
+</header>
+<script>
+(() => {
+  const tb = document.querySelector(".topbar");
+  if (!tb) return;
+  const syncTopOffset = () => {
+    const b = tb.getBoundingClientRect().bottom;
+    if (b > 0) document.documentElement.style.setProperty("--top-offset", Math.ceil(b + 10) + "px");
+  };
+  syncTopOffset();
+  if ("ResizeObserver" in window) new ResizeObserver(syncTopOffset).observe(tb);
+  window.addEventListener("resize", syncTopOffset);
+})();
+</script>
+
+<main class="layout" id="main">
+  <section class="stage" id="stage" aria-label="Isometric digital twin of the Metro Civic and State University District">
+    <canvas id="city" tabindex="0" role="img" aria-roledescription="interactive map" aria-label="Isometric miniature city with six landmarks. Use Left and Right arrow keys to move between landmarks and Enter to inspect one."></canvas>
+    <div class="banner glass" id="banner" hidden>
+      <span class="b-mode cowork" id="bMode">Cowork</span>
+      <div class="b-txt">
+        <div class="b-title" id="bTitle">Scenario</div>
+        <div class="b-sub" id="bSub">--</div>
+        <div class="prog" aria-hidden="true"><i id="bProg"></i></div>
+      </div>
+    </div>
+    <div class="hint glass" id="hint"><span class="pulse" aria-hidden="true"></span><span>Trigger a December 2026 incident below, or press <kbd>1</kbd>–<kbd>5</kbd>. Toggle modes with <kbd>M</kbd>.</span></div>
+    <div class="tip glass" id="tip" hidden></div>
+    <div class="lmnav" id="lmnav" role="group" aria-label="Inspect a landmark"></div>
+    <div class="credit" aria-hidden="true">Fictional district · simulated telemetry · no real customer data</div>
+  </section>
+
+  <aside class="hud glass" aria-labelledby="hudTitle">
+    <div class="p-h"><h2 id="hudTitle">Live Impact Telemetry</h2><span class="live-dot">LIVE</span></div>
+    <div class="metric"><div class="m-top"><span class="m-label">Mean Response Time</span><span class="m-trend" id="tr-mrt"></span></div><div class="m-val" id="v-mrt">--</div><div class="m-bar" aria-hidden="true"><i id="b-mrt"></i></div><div class="m-sub" id="s-mrt">Awaiting incident</div></div>
+    <div class="metric"><div class="m-top"><span class="m-label">Agencies Synced</span><span class="m-trend" id="tr-ag"></span></div><div class="m-val" id="v-ag">6 / 6</div><div class="m-bar" aria-hidden="true"><i id="b-ag"></i></div><div class="m-sub" id="s-ag">All systems nominal</div></div>
+    <div class="metric"><div class="m-top"><span class="m-label">Citizen / Campus Satisfaction</span><span class="m-trend" id="tr-sat"></span></div><div class="m-val" id="v-sat">91%</div><div class="m-bar" aria-hidden="true"><i id="b-sat"></i></div><div class="m-sub" id="s-sat">Rolling pulse survey (simulated)</div></div>
+    <div class="metric"><div class="m-top"><span class="m-label">Purview Audit Coverage</span><span class="m-trend" id="tr-aud"></span></div><div class="m-val" id="v-aud">--</div><div class="m-bar" aria-hidden="true"><i id="b-aud"></i></div><div class="m-sub" id="s-aud">Actions with an audit record</div></div>
+    <div class="metric"><div class="m-top"><span class="m-label">Staff Hours Saved</span><span class="m-trend" id="tr-hrs"></span></div><div class="m-val" id="v-hrs">0.0 h</div><div class="m-bar" aria-hidden="true"><i id="b-hrs"></i></div><div class="m-sub" id="s-hrs">Session total (simulated)</div></div>
+    <div class="cmp" id="cmp">Run the same incident in both modes to see a side-by-side comparison.</div>
+    <div class="legend" aria-label="Map legend">
+      <span class="tone-warn"><i></i>Open alert</span>
+      <span class="tone-bad"><i></i>Stacked / audit gap</span>
+      <span style="color:var(--violet)"><i></i>Agent working</span>
+      <span class="tone-good"><i></i>Resolved</span>
+    </div>
+  </aside>
+
+  <aside class="feed glass" aria-labelledby="feedTitle">
+    <div class="p-h"><h2 id="feedTitle">Live Agent Feed</h2><span class="m-trend tone-info" id="feedCount">0 artifacts</span></div>
+    <div class="roster" id="roster" aria-label="Agent roster"></div>
+    <ol class="feed-list" id="feedList" aria-label="Agent activity, newest first"></ol>
+    <div class="feed-foot"><span>Artifacts open in a preview. Drafts need human approval.</span><button type="button" class="linkbtn" id="btnClear">Clear</button></div>
+  </aside>
+
+  <nav class="scenarios glass" id="scenarios" aria-label="December 2026 incident scenarios" tabindex="-1"></nav>
+
+  <section class="inspector glass" id="inspector" hidden aria-labelledby="inTitle">
+    <div class="in-h">
+      <div><h2 id="inTitle" tabindex="-1">Landmark</h2><p id="inTag">--</p></div>
+      <button type="button" class="xbtn" id="inClose" aria-label="Close landmark inspector"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="inBody"></div>
+  </section>
+</main>
+
+<dialog id="artModal" aria-labelledby="artTitle">
+  <div class="dlg">
+    <div class="dlg-h">
+      <div style="min-width:0"><h2 id="artTitle">Artifact</h2><p id="artSub">--</p><div class="meta" id="artMeta"></div></div>
+      <button type="button" class="xbtn" data-close aria-label="Close artifact preview"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dlg-b"><div class="doc" id="artBody"></div></div>
+    <div class="dlg-f"><span class="note" id="artNote">Generated by an agent in this simulation. Review before use.</span><button type="button" class="btn" id="artCopy"><span>Copy text</span></button><button type="button" class="btn primary" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<dialog id="infoModal" aria-labelledby="infoTitle">
+  <div class="dlg">
+    <div class="dlg-h">
+      <div><h2 id="infoTitle">Built with Copilot Cowork</h2><p>How this twin works, what the multi-agent pattern does, and what is simulated.</p></div>
+      <button type="button" class="xbtn" data-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dlg-b">
+      <p><strong>CivicPulse 2026</strong> was generated from a single prompt in Copilot Cowork: one self-contained HTML file with a hand-written isometric canvas engine, simulation loop, artifact generator, and accessible UI. It has no libraries, no network calls, and no real data.</p>
+      <h3 style="font-size:13px;margin:14px 0 4px">How multi-agent orchestration plays out in the simulation</h3>
+      <ol class="steps">
+        <li><span><strong>Signal intake.</strong> An incident (storm load, rail signal fault, records request, phishing alert, crowd surge) lands at the City Hall Emergency Operations Center.</span></li>
+        <li><span><strong>Plan and decompose.</strong> An orchestrator breaks the incident into parallel work items and routes each to a specialist agent.</span></li>
+        <li><span><strong>Parallel action with scoped access.</strong> Facilities, Transit, Purview Governance, Comms &amp; FOIA and FinOps agents work at the same time, each limited to the systems its role needs.</span></li>
+        <li><span><strong>Human in the loop.</strong> Public messages, load-shed actions, device isolation and financial changes are prepared as drafts or requests and wait for a named human approver.</span></li>
+        <li><span><strong>Governed by default.</strong> Every agent action writes an audit record and inherits sensitivity labels, so the Purview audit coverage meter stays at 100% in Cowork mode.</span></li>
+      </ol>
+      <div class="info-grid">
+        <div class="info-card"><h3 style="color:var(--amber)">Manual Siloed Response</h3><p>One email or ticket at a time, re-keyed status, phone trees and reply-all threads. Alerts stack up, response time climbs, and actions taken outside systems of record create audit gaps.</p></div>
+        <div class="info-card"><h3 style="color:var(--cyan)">Copilot Cowork Multi-Agent Dispatch</h3><p>Agent beams fan out in parallel from the EOC. Each agent returns a reviewable artifact such as an advisory draft, rider alert, load-shed plan, redaction checklist or audit receipt.</p></div>
+        <div class="info-card"><h3 style="color:var(--violet)">Governance controls to plan for</h3><p>Agent identity and least privilege, data loss prevention, sensitivity labels, retention, approval gates, audit search, and an owner for every agent.</p></div>
+      </div>
+      <h3 style="font-size:13px;margin:14px 0 4px">Keyboard</h3>
+      <div class="tw"><table><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><span class="kbd">1</span>–<span class="kbd">5</span></td><td>Trigger incident scenario</td></tr>
+        <tr><td><span class="kbd">M</span></td><td>Switch between Manual and Cowork</td></tr>
+        <tr><td><span class="kbd">L</span> / <span class="kbd">S</span> / <span class="kbd">T</span></td><td>Cycle lighting / snowfall / dark-light theme</td></tr>
+        <tr><td><span class="kbd">A</span></td><td>Auto-Demo Tour</td></tr>
+        <tr><td><span class="kbd">←</span> <span class="kbd">→</span> then <span class="kbd">Enter</span></td><td>On the map: move between landmarks and inspect</td></tr>
+        <tr><td><span class="kbd">Esc</span></td><td>Close a preview or the inspector</td></tr>
+      </tbody></table></div>
+      <p class="disclaimer">Illustrative concept. The Metro Civic &amp; State University District, its agencies, people, incident numbers and every metric are fictional and simulated. Timings and savings show a pattern and are not product performance claims. Copilot, agent and Purview feature availability differs between Commercial, GCC, GCC High and DoD clouds; confirm current availability and licensing for your tenant before planning a deployment.</p>
+    </div>
+    <div class="dlg-f"><span class="note">Single file · vanilla HTML5, CSS3 and ES2020 · zero dependencies</span><button type="button" class="btn primary" data-close>Explore the twin</button></div>
+  </div>
+</dialog>
+
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<script>
+(() => {
+'use strict';
+/* ================= Utilities ================= */
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function rng(seed){ let s = (seed >>> 0) || 1; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const HEXC = {};
+function hex(h){ if (HEXC[h]) return HEXC[h]; const s = h.replace('#',''); return (HEXC[h] = [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)]); }
+const mix = (a, b, t) => [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t];
+const css = (c, a) => 'rgba(' + clamp(c[0]|0,0,255) + ',' + clamp(c[1]|0,0,255) + ',' + clamp(c[2]|0,0,255) + ',' + (a === undefined ? 1 : a) + ')';
+const pad2 = n => (n < 10 ? '0' : '') + n;
+
+/* ================= Data: agents, landmarks ================= */
+const AG = {
+  fac: { name: 'Facilities Agent', cls: 'ag-fac', d: '#00ffa3', l: '#00875a' },
+  tra: { name: 'Transit Agent', cls: 'ag-tra', d: '#00d9ff', l: '#0083b0' },
+  pur: { name: 'Purview Governance Agent', cls: 'ag-pur', d: '#9d8bff', l: '#5236d4' },
+  com: { name: 'Comms & FOIA Agent', cls: 'ag-com', d: '#ff8bd1', l: '#b4236f' },
+  fin: { name: 'FinOps Agent', cls: 'ag-fin', d: '#ffd166', l: '#9a6700' }
+};
+const LM = {
+  hall:    { n:1, name:'City Hall & EOC', short:'City Hall', tag:'Central Command', c:[12,12.2], a:[12,12], top:124, rad:3.4, box:[9.9,9.9,4.2,4.6,112],
+             desc:'Seat of city government and the Emergency Operations Center (EOC). In Cowork mode the EOC orchestrator plans each incident and dispatches specialist agents from the mast on the dome.' },
+  univ:    { n:2, name:'Metro State University', short:'Metro State', tag:'Academic Quad & Research Lab', c:[3.4,3.4], a:[3.3,3.3], top:96, rad:3.7, box:[0.3,0.3,6.4,6.4,92],
+             desc:'A 21,000-student public university: Founders Hall clock tower, library, lecture halls and a research lab with an observatory dome around a central quad.' },
+  med:     { n:3, name:'Civic Medical Center', short:'Civic Medical', tag:'Hospital & Clinical Wing', c:[20.6,3.3], a:[19.7,2.5], top:136, rad:3.5, box:[18.2,0.6,5.4,6.1,118],
+             desc:'Level II trauma hospital with a rooftop helipad, a clinical wing and its own microgrid island. Protected as a critical load in every scenario.' },
+  transit: { n:4, name:'Metro Transit Central', short:'Transit Central', tag:'Elevated Rail & Bus Hub', c:[20.5,20.3], a:[20.5,20.1], top:56, rad:3.7, box:[17.8,17.0,5.8,6.6,40],
+             desc:'Interchange for the elevated Blue Line, eight bus routes and the university shuttle loop. Skybridge connects the bus hall to the rail platform.' },
+  grid:    { n:5, name:'Municipal Microgrid Substation', short:'Microgrid', tag:'Power & Energy Node', c:[3.5,20.6], a:[3.4,20.4], top:62, rad:3.5, box:[0.5,17.6,6.2,6.0,72],
+             desc:'Substation, 11 MWh battery bank, solar array and transmission tie. Can island the hospital, EOC and campus during grid stress.' },
+  vault:   { n:6, name:'Public Records & Purview Vault', short:'Purview Vault', tag:'Governance & Compliance Center', c:[20.6,11.7], a:[20.5,11.4], top:96, rad:3.3, box:[18.4,9.3,5.4,6.4,76],
+             desc:'Records, retention and compliance center. Every agent action in Cowork mode is written to the audit trail and governed by sensitivity and retention labels here.' }
+};
+const LM_IDS = ['hall','univ','med','transit','grid','vault'];
+
+/* ================= Artifacts: shared builders ================= */
+const pill = (p, t) => ({ p, t });
+function auditDef(sc, run){
+  const done = run.tasks.filter(t => t.td !== null || t.ag === 'pur');
+  const acts = run.tasks.reduce((s, t) => s + t.acts, 0);
+  let h = 0; const key = sc.id + run.tasks.length; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  const rid = 'AUD-' + sc.code + '-' + (h & 0xffff).toString(16).toUpperCase().padStart(4,'0');
+  const approvals = run.tasks.filter(t => t.art && t.art.blocks && t.art.blocks.some(b => b[0] === 'checks' && b[1].some(c => c[0] === 'human'))).length;
+  return {
+    kind: 'Purview Audit Receipt', title: 'Incident Record ' + rid, pills: [pill('ok','Sealed · 100% coverage'), pill('vi','Label: Confidential – Incident')],
+    lead: 'Every agent action in this incident was written to the audit trail under the acting agent\u2019s own identity, with the sensitivity label of the data it touched.',
+    blocks: [
+      ['kv', [['Incident', sc.title], ['Receipt ID', rid], ['Agent actions logged', String(acts)], ['Actions with audit record', acts + ' / ' + acts + ' (100%)'], ['Human approval gates', String(approvals)], ['Retention', 'Emergency operations · 7 years (sample schedule)']]],
+      ['h', 'Action trail'],
+      ['table', ['Time', 'Agent', 'Action', 'Landmark', 'Events'], done.map(t => [clock(sc, (t.td !== null ? t.td : run.t) * RATE.cowork), AG[t.ag].name, t.short, LM[t.lm].short, String(t.acts)]), [4]],
+      ['checks', [['done','Each agent acted under its own identity with only the permissions its role needs'], ['done','Artifacts inherited the sensitivity label of their source data'], ['done','Retention label applied to the full incident record'], ['done','Export package ready for the after-action review'], ['human','Records officer signs the after-action record']]]
+    ]
+  };
+}
+/* ================= Scenarios ================= */
+const RATE = { manual: 6, cowork: 1.5 }; // simulated minutes per real second
+const SC = [
+{ id:'storm', key:'1', code:'1214', title:'December Nor\u2019easter & Grid Peak', short:'Nor\u2019easter', date:'Mon 14 Dec 2026', start:5*60+40,
+  desc:'Heavy snow, feeder at 96% of peak, campus and hospital microgrid failover.', tags:['Energy','Facilities','Comms'], hours:46.5,
+  sig:'Weather service warning: 14\u201320 in. snow, gusts to 50 mph. Feeder 7 at 96% of rated peak.',
+  flavor:['Reply-all thread on the storm plan reaches 23 messages across 4 forks','Feeder readings re-keyed into 3 spreadsheets by hand'],
+  tasks:[
+   { lm:'grid', ag:'fac', acts:9, short:'Staged 3-stage load-shed plan', act:'Load-shed plan staged: 4.2 MW relief in three reversible stages, hospital and shelters protected.', man:'Utility dispatcher paged; operator copies feeder readings into a spreadsheet by hand.', audit:true, agy:['Municipal Utility'],
+     art:{ kind:'Microgrid Load-Shed Plan', title:'Load-Shed Plan LS-1214-A · Feeder 7 Peak', pills:[pill('warn','Draft · operator approval required')],
+       lead:'Feeder 7 is at 96% of rated peak with 14\u201320 in. of snow forecast. The plan protects every critical load and sheds 4.2 MW in three reversible stages.',
+       blocks:[['kv',[['Forecast peak','38.6 MW at 07:30'],['Rated capacity','40.2 MW'],['Relief target','4.2 MW'],['Battery reserve','68% state of charge · 11.4 MWh']]],
+        ['table',['Stage','Trigger','Action','Relief (MW)','Customer impact'],[['1','Load \u2265 94%','HVAC setback in 14 university and 9 municipal buildings','1.6','None'],['2','Load \u2265 97%','Discharge battery bank B to Feeder 7','1.8','None'],['3','Load \u2265 99%','Rotate non-critical commercial circuits C-12 and C-15 in 20-minute blocks','0.8','About 410 accounts']],[3]],
+        ['h','Protected loads (never shed)'],['p','Civic Medical Center, City Hall EOC, Transit Central traction power, warming centers at the Eastside and Riverside libraries, and 911 dispatch.'],
+        ['checks',[['done','Critical load list matched to the current continuity plan'],['done','Battery dispatch kept within inverter limits'],['human','Utility shift supervisor approves Stage 3 before it runs'],['human','Public Information Office approves the customer notice for rotating circuits']]]]}},
+   { lm:'med', ag:'fac', acts:6, short:'Verified hospital islanding readiness', act:'Clinical wing islanding verified; generator fuel at 92 h; ICU and OR circuits pinned critical.', man:'Hospital engineering reached by phone; status kept on a whiteboard.', audit:false, agy:['Civic Medical Center'],
+     art:{ kind:'Clinical Failover Readiness Check', title:'Civic Medical Center · Microgrid Islanding Readiness', pills:[pill('ok','Verified')],
+       lead:'Readiness confirmed for an unplanned transfer to island mode during the storm window.',
+       blocks:[['table',['System','Status','Detail'],[['Generators G1\u2013G3',pill('ok','Ready'),'Fuel for 92 h at projected load; next delivery booked for 15 Dec'],['Automatic transfer switches',pill('ok','Tested'),'Monthly test 30 Nov; all 6 switches within spec'],['ICU and OR circuits',pill('ok','Pinned critical'),'Excluded from every load-shed stage'],['Clinical wing heating',pill('warn','Watch'),'Boiler 2 in maintenance; Boilers 1 and 3 cover the forecast'],['Pharmacy cold chain',pill('ok','Ready'),'4 h UPS, generator-backed']]],
+        ['checks',[['done','Readiness pulled from building management and maintenance records'],['human','Hospital facilities director confirms overnight engineering staffing']]]]}},
+   { lm:'univ', ag:'fac', acts:7, short:'Scheduled campus curtailment', act:'Campus microgrid failover scheduled; heating setbacks in 14 non-critical buildings free 1.1 MW.', man:'Campus facilities emailed; the reply-all thread forks three ways.', audit:false, agy:['University Facilities'],
+     art:{ kind:'Campus Load Curtailment Schedule', title:'Metro State University · Storm Curtailment', pills:[pill('warn','Draft · provost approval required')],
+       lead:'Frees 1.1 MW for the municipal grid while residence halls, research cold storage and the warming center stay at full service.',
+       blocks:[['table',['Building','Action','Window','Relief (kW)'],[['Founders Hall','Setback to 60\u00b0F (16\u00b0C)','06:00\u201318:00','180'],['Lecture Hall East','Close; classes move online','All day','240'],['Student Center','Warming-center wing only','All day','160'],['Research Lab','Keep cold storage; idle compute cluster to 40%','06:00\u201322:00','310'],['Library','Close upper floors','10:00\u201320:00','210']],[3]],
+        ['p','Total relief: 1,100 kW. Residence halls and the \u221280\u00b0C freezer farm are excluded.'],
+        ['checks',[['done','Class moves matched to the registrar calendar'],['human','Provost office approves the online class switch'],['human','Research lab director confirms the cluster idle window']]]]}},
+   { lm:'hall', ag:'com', acts:5, short:'Drafted multilingual public advisory', act:'Public advisory drafted in English, Spanish and Simplified Chinese; queued for PIO approval.', man:'PIO writes the advisory from scratch; legal review happens over email.', audit:true, agy:['Public Information Office'],
+     art:{ kind:'Public Advisory Draft', title:'Winter Storm Advisory · Metro Civic District', pills:[pill('warn','Draft · PIO approval required'),pill('vi','Label: Public')],
+       lead:'For the city website, emergency alert channels and social accounts after Public Information Office approval.',
+       blocks:[['lang',[['English','en','A major winter storm will bring 14 to 20 inches of snow and gusts up to 50 mph through Tuesday noon. Stay off the roads if you can. Warming centers are open 24 hours at the Eastside and Riverside libraries and the Metro State Student Center. Report power outages to the Municipal Utility line or app.'],
+        ['Español','es','Una fuerte tormenta de invierno traerá entre 14 y 20 pulgadas de nieve y ráfagas de hasta 50 mph hasta el mediodía del martes. Evite conducir si puede. Los centros de calentamiento están abiertos las 24 horas en las bibliotecas Eastside y Riverside y en el Centro Estudiantil de Metro State.'],
+        ['中文（简体）','zh-Hans','强烈冬季风暴将带来14至20英寸降雪，阵风最高每小时50英里，持续至周二中午。请尽量避免驾车出行。Eastside和Riverside图书馆以及Metro State学生中心的取暖中心24小时开放。']]],
+        ['checks',[['done','Facts matched to the load-shed plan and transit snow-route plan'],['done','Plain-language check: grade 7 reading level'],['human','Spanish and Chinese versions reviewed by a qualified translator'],['human','PIO approves release']]]]}},
+   { lm:'transit', ag:'tra', acts:6, short:'Activated snow-route service', act:'Snow-route plan live: Blue Line every 6 min, four bus routes detoured, rider alert drafted.', man:'Transit desk updates the website by hand 70 minutes after first snowfall.', audit:true, agy:['Transit Operations'],
+     art:{ kind:'Rider Alert', title:'Snow Service Plan · Blue Line & Routes 4, 9, 12, 21', pills:[pill('warn','Draft · duty manager approval required')],
+       lead:'Service changes for the storm window, ready for signs, the transit app and SMS subscribers.',
+       blocks:[['table',['Service','Change','Effective'],[['Blue Line (elevated)','Every 6 min; switch heaters on','05:00 Mon'],['Route 4 Civic Loop','Detour via Center St (hill closed)','06:00 Mon'],['Route 9 Medical','Every 10 min; priority stop at Civic Medical','06:00 Mon'],['Routes 12 and 21','Snow routes; Elm and Park stops suspended','06:00 Mon']]],
+        ['lang',[['Signs and app (English)','en','SNOW SERVICE: Blue Line every 6 min. Routes 4, 12 and 21 on snow routes. Check your stop before you go.'],['Signs and app (Español)','es','SERVICIO POR NIEVE: Línea Azul cada 6 min. Rutas 4, 12 y 21 en rutas de nieve. Verifique su parada antes de salir.']]],
+        ['checks',[['done','Detours checked against the plow priority map'],['human','Transit duty manager approves publication']]]]}},
+   { lm:'hall', ag:'fin', acts:5, short:'Opened emergency cost center', act:'Cost center STORM-1214 opened; overtime and contractor spend tagged for reimbursement review.', man:'Overtime tracked on paper timesheets for later re-keying.', audit:false, agy:['Finance Office'],
+     art:{ kind:'Emergency Cost Tracker', title:'Cost Center STORM-1214 · Opening Ledger', pills:[pill('info','Live ledger'),pill('vi','Label: Confidential – Finance')],
+       lead:'Opened at EOC activation so storm costs are captured as they occur and stay ready for reimbursement review.',
+       blocks:[['table',['Category','Committed','Source','Evidence'],[['Overtime: Public Works (62 staff)','$118,400','Timekeeping export',pill('ok','Linked')],['Contract plowing (3 vendors)','$86,250','Purchase orders',pill('ok','Linked')],['Generator fuel','$21,900','Fuel card feed',pill('ok','Linked')],['Warming centers','$14,300','Facilities work orders',pill('ok','Linked')],['Total','$240,850','','']],[1]],
+        ['checks',[['done','Every line linked to a source document'],['human','Budget officer confirms the reimbursement category']]]]}},
+   { lm:'vault', ag:'pur', acts:3, short:'Sealed incident audit record', act:'Incident record sealed: every agent action logged, labels inherited, retention applied.', man:'Incident log rebuilt from personal inboxes after the storm.', audit:false, agy:['Records & Compliance'], art:'audit' }
+  ]},
+{ id:'rail', key:'2', code:'1208', title:'Elevated Rail Signal Bottleneck', short:'Rail signal', date:'Tue 8 Dec 2026', start:7*60+52,
+  desc:'Signal fault stalls the Blue Line at rush hour; reroute riders and alert them in four languages.', tags:['Transit','Comms','Facilities'], hours:31,
+  sig:'Signal fault at Interlocking 4: Blue Line stopped between Civic Center and University stations at peak.',
+  flavor:['Platform staff relay updates by radio; the website still shows \u201cGood service\u201d','Rider complaints on social media climb to 140 posts'],
+  tasks:[
+   { lm:'transit', ag:'tra', acts:8, short:'Launched bus bridge and short-turns', act:'Bus bridge live: 8 shuttles every 5 min between Civic Center and University; trains short-turn on track 2.', man:'Bus supervisor phones the garage for spare drivers one at a time.', audit:true, agy:['Transit Operations','Rail Control Center'],
+     art:{ kind:'Dynamic Reroute Plan', title:'Blue Line Signal Fault · Interlocking 4 Bus Bridge', pills:[pill('ok','Live'),pill('info','Transit Agent')],
+       lead:'A signal fault at Interlocking 4 stops trains between Civic Center and University stations. The bus bridge restores a 5-minute connection.',
+       blocks:[['kv',[['Fault detected','07:52'],['Trains affected','6 in service, 2 held'],['Riders affected','About 3,900 in the next hour'],['Estimated repair','09:40']]],
+        ['table',['Move','Detail','Status'],[['Bus bridge','8 shuttles, Civic Center \u2194 University, every 5 min',pill('ok','Live')],['Short-turn service','Trains turn back at Civic Center on track 2',pill('ok','Live')],['Signal priority','Green-wave timing on Center St for shuttles',pill('info','Requested')],['Step-free vans','2 paratransit vans on standby at University',pill('ok','Staged')]]],
+        ['checks',[['done','Shuttle and driver availability confirmed in the fleet system'],['human','Rail control center approves short-turn operation']]]]}},
+   { lm:'hall', ag:'com', acts:6, short:'Published multilingual rider alert', act:'Rider alert in English, Spanish, Chinese and Vietnamese queued for signs, app and SMS.', man:'Comms team drafts an English-only post; translations requested by email.', audit:true, agy:['Public Information Office'],
+     art:{ kind:'Rider Alert', title:'Blue Line Delay · Multilingual Rider Alert', pills:[pill('warn','Draft · duty manager approval required'),pill('vi','Label: Public')],
+       lead:'One message, four languages, five channels. Machine-drafted translations are held for a qualified reviewer before release.',
+       blocks:[['lang',[['English','en','Blue Line trains are not running between Civic Center and University because of a signal problem. Free shuttle buses leave every 5 minutes from the Civic Center bus bays. Allow 20 extra minutes. Need a step-free van? Ask any staff member.'],
+        ['Español','es','Los trenes de la Línea Azul no circulan entre Civic Center y University por un problema de señales. Autobuses gratuitos salen cada 5 minutos desde las bahías de autobuses de Civic Center. Calcule 20 minutos adicionales.'],
+        ['中文（简体）','zh-Hans','由于信号故障，蓝线列车暂停在Civic Center站与University站之间运行。免费接驳巴士每5分钟从Civic Center公交站发车。请预留额外20分钟。'],
+        ['Tiếng Việt','vi','Tàu Tuyến Xanh tạm ngưng giữa Civic Center và University do sự cố tín hiệu. Xe buýt đưa đón miễn phí chạy mỗi 5 phút từ bến xe buýt Civic Center.']]],
+        ['table',['Channel','Audience','Status'],[['Station signs','All Blue Line stations',pill('ok','Ready')],['Transit app push','Blue Line followers',pill('ok','Ready')],['SMS alerts','12,480 subscribers',pill('info','Queued')],['Website banner','Public',pill('ok','Ready')],['Campus app','Metro State students',pill('ok','Ready')]]],
+        ['checks',[['done','Times and stops matched to the live reroute plan'],['human','Qualified reviewer checks the Spanish, Chinese and Vietnamese text'],['human','Duty manager approves release']]]]}},
+   { lm:'univ', ag:'tra', acts:5, short:'Rerouted campus shuttle loop', act:'Campus loop rerouted to the bus-bridge stop; 9:00 exams shifted 30 min with registrar approval.', man:'Registrar learns of the outage from students arriving late to exams.', audit:false, agy:['University Transportation','Registrar'],
+     art:{ kind:'Campus Service Change', title:'Campus Loop Reroute & Exam Start Shift', pills:[pill('warn','Draft · registrar approval required')],
+       lead:'Connects the university to the bus bridge and protects students sitting morning finals.',
+       blocks:[['table',['Item','Change','Effective'],[['Campus Loop shuttle','Adds stop at University bus-bridge bay; every 6 min','08:05'],['Final exams starting 09:00','Start moved to 09:30 in 11 rooms','Today'],['Late-arrival policy','Transit delay accepted as excused','Today'],['Disability services','Step-free van pickup on request','08:05']]],
+        ['checks',[['done','Affected exam rooms pulled from the registrar schedule'],['human','Registrar approves the exam start shift'],['human','Student notice sent by the Dean of Students office']]]]}},
+   { lm:'grid', ag:'fac', acts:4, short:'Dispatched signal power crew', act:'Root cause found: signal UPS at 18% after a tripped feed breaker; crew dispatched with parts.', man:'Facilities ticket opened in the general queue; triage next morning.', audit:true, agy:['Signal Maintenance'],
+     art:{ kind:'Facilities Work Order', title:'WO-26-88412 · Interlocking 4 Signal Power', pills:[pill('bad','Priority 1'),pill('info','Facilities Agent')],
+       lead:'Power telemetry shows the signal cabinet running on battery after its utility feed breaker tripped at 07:49.',
+       blocks:[['kv',[['Asset','Signal UPS IL-4 (sample asset)'],['Finding','UPS battery at 18%; feed breaker tripped 07:49'],['Crew','Signal Maintenance Crew 2 · ETA 08:20'],['Parts','48 V battery string (3 in stock)']]],
+        ['checks',[['done','Breaker trip correlated with substation event log'],['done','Parts reserved at the north depot'],['human','Crew lead confirms lockout before work starts']]]]}},
+   { lm:'hall', ag:'fin', acts:3, short:'Pre-approved bus bridge overtime', act:'Contracted shuttle overtime pre-approved within delegated authority ($18,400 cap).', man:'Overtime approval waits for a signature from a manager in another meeting.', audit:false, agy:['Finance Office'],
+     art:{ kind:'Spend Authorization', title:'Bus Bridge Contract Overtime · Pre-approval', pills:[pill('ok','Within delegated limit')],
+       lead:'Spend request sized from the reroute plan and checked against delegated authority before the shuttles roll.',
+       blocks:[['kv',[['Requested cap','$18,400'],['Delegated authority','Transit deputy director, up to $25,000'],['Contract','Shuttle services agreement (sample)'],['Fund','Operating · Rail disruption reserve']]],
+        ['checks',[['done','Rate card applied to 8 vehicles for 2.5 h plus standby minimums'],['done','Budget line has available balance'],['human','Transit deputy director approves']]]]}},
+   { lm:'vault', ag:'pur', acts:3, short:'Sealed incident audit record', act:'Incident record sealed: reroute decisions, approvals and rider messages logged.', man:'No single record of who approved what; reconstructed for the board a week later.', audit:false, agy:['Records & Compliance'], art:'audit' }
+  ]},
+{ id:'foia', key:'3', code:'1210', title:'FOIA Public Records & Grant Crunch', short:'FOIA & grant', date:'Thu 10 Dec 2026', start:9*60+15,
+  desc:'Cross-agency discovery, redaction review and a grant report, all due next week.', tags:['Records','Purview','Finance'], hours:58,
+  sig:'Records request REQ-2026-4471 due Mon 14 Dec; state resilience grant report due Tue 15 Dec.',
+  flavor:['Custodians asked to forward their own email; 4 of 11 reply','Two analysts redact the same 40 pages twice'],
+  tasks:[
+   { lm:'vault', ag:'pur', acts:9, short:'Ran cross-agency discovery', act:'Discovery across mail, sites and chats: 2,184 items found, 312 responsive after de-duplication; legal hold applied.', man:'Custodians asked to search and forward their own email.', audit:true, agy:['Records & Compliance','City Attorney'],
+     art:{ kind:'Cross-Agency Discovery Summary', title:'Records Request REQ-2026-4471 · Discovery', pills:[pill('ok','Hold applied'),pill('vi','Label: Confidential – Legal')],
+       lead:'Scope: communications about the municipal microgrid procurement, January to November 2026, across 11 custodians in four agencies.',
+       blocks:[['kv',[['Request received','Mon 7 Dec 2026'],['Response due','Mon 14 Dec 2026'],['Custodians','11 across 4 agencies'],['Responsive set','312 items']]],
+        ['table',['Source','Found','After de-duplication','Responsive'],[['Mailboxes (11 custodians)','1,402','968','201'],['Team sites and document libraries','517','344','73'],['Chats and channel posts','265','198','38'],['Total','2,184','1,510','312']],[1,2,3]],
+        ['checks',[['done','Search query, scope and custodian list logged with the case'],['done','Legal hold placed on the responsive set'],['human','Records officer confirms the custodian list']]]]}},
+   { lm:'hall', ag:'com', acts:7, short:'Prepared FOIA redaction checklist', act:'Redaction checklist ready: 71 proposed redactions, each with its basis, for records officer review.', man:'Two analysts redact PDFs by hand and overlap on the same pages.', audit:false, agy:['Public Information Office'],
+     art:{ kind:'FOIA Redaction Checklist', title:'REQ-2026-4471 · Redaction Review', pills:[pill('warn','Human review required'),pill('vi','Label: Confidential – Legal')],
+       lead:'312 responsive items. The agent proposes redactions and cites the basis; a records officer decides every one.',
+       blocks:[['table',['Category','Items flagged','Proposed basis','Decision by'],[['Personal contact details','31','Personal privacy','Records officer'],['Bank and payment data','9','Personal financial information','Records officer'],['Legal advice','6','Attorney-client privilege','City Attorney'],['Grid asset security details','11','Critical infrastructure security','Utility security lead'],['Health information','14','Held for privacy review','Privacy office']],[1]],
+        ['p','Confirm every basis against your state public records statute before release.'],
+        ['checks',[['done','Duplicates and near-duplicates collapsed before review'],['done','Release package tracked against the 14 Dec deadline'],['human','Records officer approves each redaction'],['human','City Attorney reviews privileged items']]]]}},
+   { lm:'grid', ag:'fin', acts:6, short:'Reconciled resilience grant', act:'Grant drawdown reconciled: $2.38M of $3.1M spent; two invoices missing receipts flagged.', man:'Grant spreadsheet rebuilt from three finance exports.', audit:true, agy:['Finance & Grants','Municipal Utility'],
+     art:{ kind:'Grant Compliance Tracker', title:'State Resilience Grant SRG-26-019 · Quarterly Report', pills:[pill('warn','2 exceptions'),pill('info','FinOps Agent')],
+       lead:'Report due Tue 15 Dec 2026. Spend, milestones and evidence reconciled against the award budget.',
+       blocks:[['kv',[['Award','$3,100,000'],['Spent to date','$2,384,200 (76.9%)'],['Period','1 Jul \u2013 30 Nov 2026'],['Report due','Tue 15 Dec 2026']]],
+        ['table',['Milestone','Status','Evidence'],[['Battery bank B commissioning',pill('ok','Complete'),'Acceptance test linked'],['Solar canopy, Transit Central',pill('info','80%'),'Invoice 2 missing receipt'],['Hospital islanding controls',pill('ok','Complete'),'Commissioning report linked'],['Community resilience hubs',pill('warn','Delayed'),'Vendor change order pending']]],
+        ['checks',[['done','Every expense traced to a ledger entry'],['human','Grants manager resolves the two missing receipts'],['human','Finance director certifies the report']]]]}},
+   { lm:'univ', ag:'com', acts:4, short:'Routed university partner records', act:'University-held partner records routed to the campus records officer with the city deadline.', man:'University records office not told about the request until day 4.', audit:false, miss:true, agy:['University Records'],
+     art:{ kind:'Records Routing Memo', title:'University Partner Records · Routing', pills:[pill('info','Routed')],
+       lead:'The request also covers research partnership email held by Metro State University. University records follow the university\u2019s own records officer and policy.',
+       blocks:[['table',['Item','Detail'],[['Records holder','Metro State University, Office of Records'],['Scope','Microgrid research partnership email, Jan\u2013Nov 2026'],['City deadline','Mon 14 Dec 2026'],['Hand-off','Secure share with read-only access, expires 21 Dec']]],
+        ['checks',[['done','Only the request scope shared; no city records outside scope'],['human','University records officer accepts the hand-off']]]]}},
+   { lm:'med', ag:'pur', acts:4, short:'Held health information from release', act:'14 items containing health information held back pending privacy review.', man:'Health information found in a draft release during final proofreading.', audit:false, agy:['Civic Medical Privacy Office'],
+     art:{ kind:'Privacy Hold Notice', title:'Health Information Excluded From Release', pills:[pill('ok','Held'),pill('vi','Label: Highly Confidential')],
+       lead:'Sensitive information types detected in 14 responsive items. They are withheld from the release package until the privacy office decides.',
+       blocks:[['table',['Information type','Items','Action'],[['Patient names with diagnosis','6','Withheld'],['Medical record numbers','5','Withheld'],['Insurance member IDs','3','Withheld']],[1]],
+        ['checks',[['done','Items removed from the release package and logged'],['human','Privacy officer decides on partial release']]]]}},
+   { lm:'vault', ag:'pur', acts:3, short:'Sealed request audit record', act:'Request record sealed: searches, holds, redaction decisions and releases logged.', man:'Request log kept in a personal spreadsheet.', audit:false, agy:['Records & Compliance'], art:'audit' }
+  ]},
+{ id:'phish', key:'4', code:'1203', title:'Clinical Phishing & Shadow-AI Alert', short:'Phishing & shadow AI', date:'Thu 3 Dec 2026', start:14*60+6,
+  desc:'Fake EHR reset email and patient notes pasted into an unsanctioned AI site.', tags:['Security','Purview DLP','Clinical'], hours:27.5,
+  sig:'Credential-phishing email posing as the EHR vendor reaches 37 clinical staff; DLP alert on patient data pasted into an unsanctioned AI site.',
+  flavor:['Security team learns of the paste from a help desk call','The same lure lands in a second organization\u2019s mailboxes'],
+  tasks:[
+   { lm:'med', ag:'pur', acts:8, short:'Blocked patient data paste via DLP', act:'DLP blocked patient data pasted into an unsanctioned AI site on 3 devices; users shown the approved alternative.', man:'Help desk ticket; no record of what data left the device.', audit:false, agy:['Civic Medical IT Security','Privacy Office'],
+     art:{ kind:'Purview DLP Incident Summary', title:'DLP-26-3317 · Patient Data to Unsanctioned AI Site', pills:[pill('ok','Blocked'),pill('vi','Label: Highly Confidential – PHI')],
+       lead:'An endpoint data loss prevention policy stopped clinical notes from being pasted into a public generative AI site.',
+       blocks:[['kv',[['Policy','PHI: block paste to unsanctioned generative AI sites (sample policy)'],['Devices / users','3 / 3'],['Sensitive information','Patient names, medical record numbers, diagnosis codes'],['Action','Blocked, no override; policy tip shown']]],
+        ['table',['Time','Event'],[['14:02','First paste attempt blocked on CMC-WS-0219'],['14:04','Two more attempts blocked on two other devices'],['14:06','Alert raised to the security team'],['14:07','Users shown the approved Copilot option inside the tenant']]],
+        ['checks',[['done','Blocked content did not reach the external site'],['done','Activity recorded for investigation'],['human','Privacy officer decides whether a breach assessment is needed'],['human','Managers follow up with the 3 users']]]]}},
+   { lm:'med', ag:'pur', acts:7, short:'Contained 2 compromised endpoints', act:'Isolation request for 2 workstations approved by the on-call analyst; sessions revoked, passwords reset.', man:'Desk-side visit to unplug workstations after 2 hours.', audit:true, agy:['Security Operations'],
+     art:{ kind:'Endpoint Containment Request', title:'Isolate 2 Clinical Workstations', pills:[pill('ok','Approved by on-call analyst'),pill('info','Purview Governance Agent')],
+       lead:'Two devices interacted with the lure page. Isolation keeps each device connected only to the security service while it is investigated.',
+       blocks:[['table',['Device','Location','Finding','Status'],[['CMC-WS-0412','Nursing station 4B','Password entered on lure page',pill('ok','Isolated 14:19')],['CMC-WS-0577','Radiology reading room','Link clicked; no password entered',pill('ok','Isolated 14:21')]]],
+        ['kv',[['Sign-in sessions revoked','2 accounts'],['Password resets','2 (MFA re-registration required)'],['Lure messages removed','37 mailboxes'],['Sender domain','Blocked']]],
+        ['checks',[['done','Isolation requested, not executed, by the agent'],['human','On-call security analyst approved isolation'],['human','Clinical engineering confirms no patient-monitoring devices are affected']]]]}},
+   { lm:'hall', ag:'com', acts:4, short:'Drafted staff security notice', act:'Staff notice drafted for clinical and city staff with the report-phishing steps.', man:'All-staff email goes out the next morning.', audit:true, agy:['Public Information Office'],
+     art:{ kind:'Staff Security Notice Draft', title:'Phishing Alert: Fake EHR Password Reset', pills:[pill('warn','Draft · CISO approval required'),pill('vi','Label: General')],
+       lead:'Short, plain-language notice for clinical and city staff.',
+       blocks:[['lang',[['English','en','Today some staff received an email that looks like a password reset from our health records vendor. It is fake. Do not click the link. If you already did, call the Service Desk now. Use the Report button in Outlook for any suspicious email. Patient information goes only into approved tools; Copilot with your work account is approved.']]],
+        ['checks',[['done','Screenshot of the lure attached with links removed'],['human','CISO approves the notice'],['human','Nursing leadership forwards to shift huddles']]]]}},
+   { lm:'univ', ag:'pur', acts:5, short:'Flagged same lure at university', act:'Same lure found in 5 Metro State mailboxes; indicators shared with university IT security.', man:'University not alerted; same lure found there 3 days later.', audit:false, miss:true, agy:['University IT Security'],
+     art:{ kind:'Shared Threat Notice', title:'Same Lure Seen at Metro State University', pills:[pill('info','Indicators shared')],
+       lead:'The university runs its own tenant. The agent shared indicators only, so the university security team decides on action.',
+       blocks:[['table',['Indicator','Value'],[['Sender domain','ehr-support-portal[.]example'],['Subject','Action required: verify your EHR access'],['Lure URL','hxxps://ehr-verify[.]example/login'],['Mailboxes matched','5 (university count)']]],
+        ['checks',[['done','No university mailbox content accessed by the city agent'],['human','University IT security confirms removal']]]]}},
+   { lm:'hall', ag:'fin', acts:3, short:'Prepared cyber insurance notice', act:'Notice of circumstance prepared with the incident timeline; carrier deadline 72 h.', man:'Insurance deadline nearly missed; timeline rebuilt from memory.', audit:false, agy:['Risk & Insurance'],
+     art:{ kind:'Cyber Insurance Notice Prep', title:'Notice of Circumstance · Draft', pills:[pill('warn','Draft · counsel review required')],
+       lead:'Prepared early so the city meets the carrier\u2019s notice window with an accurate timeline.',
+       blocks:[['kv',[['Notice window','72 h from discovery'],['Discovery','Thu 3 Dec 2026, 14:06'],['Notice due','Sun 6 Dec 2026, 14:06'],['Attachments','Timeline, containment summary']]],
+        ['checks',[['done','Timeline generated from the audit trail'],['human','Risk manager and counsel approve submission']]]]}},
+   { lm:'vault', ag:'pur', acts:3, short:'Sealed security incident record', act:'Security incident record sealed with every alert, approval and containment step.', man:'Investigation notes split across 4 people\u2019s inboxes.', audit:false, agy:['Records & Compliance'], art:'audit' }
+  ]},
+{ id:'crowd', key:'5', code:'1219', title:'Winter Commencement Crowd Surge', short:'Commencement', date:'Sat 19 Dec 2026', start:9*60+30,
+  desc:'6,800 graduates and guests: transit headways, accessible routes, safety and parent comms.', tags:['Campus','Transit','Accessibility'], hours:34,
+  sig:'Arena gates open in 60 min: 6,800 graduates and guests expected; Transit Central platforms at 140% of normal.',
+  flavor:['Parents call the main campus line; 17-minute hold time','Accessible entrance changes posted only on paper signs'],
+  tasks:[
+   { lm:'transit', ag:'tra', acts:7, short:'Cut headways and staged shuttles', act:'Blue Line headways cut from 8 to 4 min; 6 extra shuttles staged at Transit Central.', man:'Extra trains requested by phone; approved after the crowd peak.', audit:true, agy:['Transit Operations'],
+     art:{ kind:'Event Service Plan', title:'Winter Commencement · Transit Surge Plan', pills:[pill('ok','Approved'),pill('info','Transit Agent')],
+       lead:'Sized from ticketed attendance and the 2025 ridership pattern for the same event (sample data).',
+       blocks:[['table',['Service','Normal','Event','Window'],[['Blue Line headway','8 min','4 min','08:30\u201314:00'],['Campus shuttles','4','10','08:30\u201315:00'],['Platform staff','2','6','08:30\u201314:00'],['Step-free vans','1','3','All day']]],
+        ['checks',[['done','Crew availability confirmed'],['human','Rail control center approves the headway change']]]]}},
+   { lm:'univ', ag:'fac', acts:6, short:'Published accessible route plan', act:'Three step-free routes checked; heated shelter opened; two elevators inspected.', man:'Elevator outage on the main route discovered by a guest using a wheelchair.', audit:false, agy:['University Facilities','Disability Services'],
+     art:{ kind:'Accessible Route Plan', title:'Step-Free Routes · Commencement Arena', pills:[pill('ok','Verified 08:10')],
+       lead:'Routes walked by facilities staff and checked against elevator status before the gates open.',
+       blocks:[['table',['Route','Path','Length','Check'],[['A','Transit Central skybridge \u2192 Quad \u2192 Arena east doors','0.4 mi',pill('ok','Elevator E2 working')],['B','Bus bays \u2192 Library ramp \u2192 Arena north doors','0.5 mi',pill('ok','Heated shelter open')],['C','Drop-off lot \u2192 Arena south doors','0.1 mi',pill('warn','Snow cleared 07:50; recheck 10:30')]]],
+        ['checks',[['done','Routes match the campus map in the event app'],['human','Disability services coordinator approves signage']]]]}},
+   { lm:'hall', ag:'com', acts:5, short:'Drafted parent and guest message', act:'Parent and guest message drafted in English and Spanish; Korean and Arabic sent to translators.', man:'Parents call the main campus line; long hold times.', audit:true, agy:['Public Information Office','University Communications'],
+     art:{ kind:'Parent & Guest Message Draft', title:'Getting to Winter Commencement', pills:[pill('warn','Draft · communications approval required'),pill('vi','Label: Public')],
+       lead:'For the event app, SMS and the commencement web page.',
+       blocks:[['lang',[['English','en','Welcome to Winter Commencement! Take the Blue Line to Transit Central: trains run every 4 minutes. Follow the skybridge to the Quad. Step-free Route A is heated and has a working elevator. Gates open at 10:30. Need help? Look for staff in green vests.'],
+        ['Español','es','¡Bienvenidos a la ceremonia de graduación de invierno! Tome la Línea Azul hasta Transit Central: los trenes pasan cada 4 minutos. Siga el puente peatonal hasta el Quad. La Ruta A sin escalones tiene calefacción y un ascensor en funcionamiento. Las puertas abren a las 10:30.']]],
+        ['p','Korean and Arabic versions are with qualified translators and will be released after review.'],
+        ['checks',[['done','Times match the transit surge plan'],['human','University communications approves release']]]]}},
+   { lm:'med', ag:'fac', acts:4, short:'Confirmed medical standby', act:'Two first-aid posts and EMS staging confirmed; Civic Medical ED notified of the event window.', man:'EMS staging decided on site when the crowd arrives.', audit:false, agy:['Civic Medical Center','EMS'],
+     art:{ kind:'Medical Standby Plan', title:'Commencement Medical Coverage', pills:[pill('ok','Confirmed')],
+       lead:'Coverage for a 3-hour indoor event in winter conditions.',
+       blocks:[['table',['Post','Location','Staffing'],[['First aid 1','Arena east concourse','2 EMTs'],['First aid 2','Quad heated shelter','1 nurse, 1 EMT'],['EMS staging','Drop-off lot, south','1 ambulance'],['Hospital','Civic Medical ED notified','08:30\u201315:00']]],
+        ['checks',[['done','Routes from posts to the ED cleared of snow'],['human','EMS supervisor confirms staffing']]]]}},
+   { lm:'hall', ag:'fin', acts:3, short:'Tracked event spend', act:'Event overtime and shuttle spend tracked against the commencement budget (86% committed).', man:'Event costs totalled at month end.', audit:false, agy:['Finance Office'],
+     art:{ kind:'Event Budget Tracker', title:'Winter Commencement · Budget', pills:[pill('ok','Within budget')],
+       lead:'Live view of event spend against the approved budget.',
+       blocks:[['table',['Line','Budget','Committed'],[['Transit overtime','$22,000','$19,600'],['Shuttle contract','$14,000','$12,250'],['Security and EMS','$18,500','$14,900'],['Total','$54,500','$46,750 (86%)']],[1,2]],
+        ['checks',[['done','Commitments linked to work orders'],['human','Event budget owner approves any overrun']]]]}},
+   { lm:'vault', ag:'pur', acts:3, short:'Sealed event audit record', act:'Event record sealed: service changes, approvals and public messages logged.', man:'No consolidated record of event decisions.', audit:false, agy:['Records & Compliance'], art:'audit' }
+  ]}
+];
+SC.forEach(sc => {
+  const set = new Set(['Emergency Management']);
+  sc.tasks.forEach(t => t.agy.forEach(a => set.add(a)));
+  sc.agencies = Array.from(set);
+});
+function clock(sc, simMin){ const m = Math.round(sc.start + simMin); return pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60); }
+/* ================= Renderer state ================= */
+const stage = $('stage'), cv = $('city'), ctx = cv.getContext('2d');
+const mqRM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mqMobile = window.matchMedia('(max-width:980px)');
+let RM = mqRM.matches;
+let VW = 800, VH = 600, DPR = 1, K = 1, OX = 0, OY = 0;
+const HW0 = 28, HH0 = 14, G = 24;
+let LIGHTING = 'dusk', LT = null, SNOWL = 0.6, snowAcc = 0.6, snowOn = true, snowFall = 0.45;
+let needRebuild = true, baseCv = null, blocks = [];
+const P = (gx, gy, z) => [OX + (gx - gy) * HW0 * K, OY + ((gx + gy) * HH0 - (z || 0)) * K];
+
+const LIGHTS = {
+  midnight:{ amb:.42, tint:[18,36,90], tm:.38, lit:.62, stars:1, sky:['#01030b','#050c22','#0b1938'], horizon:[30,80,170], hzA:.35, ground:'#0c1526', walk:'#131e35', lawn:'#0f2b2a', road:'#070c18', plaza:'#18243d', line:[143,211,255], lineA:.35, edge:[0,217,255], skyline:'#081430', win:'#0e1b31', dark:true, lamp:1, water:'#0a2e57' },
+  dusk:    { amb:.66, tint:[110,60,140], tm:.24, lit:.46, stars:.35, sky:['#0d0b29','#3b2557','#c8627a'], horizon:[255,150,120], hzA:.45, ground:'#272442', walk:'#36314f', lawn:'#26433f', road:'#171428', plaza:'#423b5c', line:[255,209,168], lineA:.32, edge:[255,159,181], skyline:'#2a1f46', win:'#262445', dark:true, lamp:.8, water:'#2b3f73' },
+  daylight:{ amb:1, tint:[255,255,255], tm:0, lit:0, stars:0, sky:['#5ea8ec','#b4d8fa','#eef6ff'], horizon:[255,255,255], hzA:.6, ground:'#d3dce7', walk:'#e9eef4', lawn:'#a2cd9f', road:'#5a6472', plaza:'#f2f4f7', line:[255,255,255], lineA:.85, edge:[110,130,160], skyline:'#b3c4d8', win:'#a9c6e3', dark:false, lamp:0, water:'#4f9fd6' }
+};
+LT = LIGHTS[LIGHTING];
+function lit(rgb, f){ const L = LT; const r = [rgb[0]*f*L.amb, rgb[1]*f*L.amb, rgb[2]*f*L.amb]; return L.tm ? mix(r, [L.tint[0]*f*.7, L.tint[1]*f*.7, L.tint[2]*f*.7], L.tm) : r; }
+const SNOWC = () => lit([236,243,253], 1.05);
+function pal(){ const d = root.getAttribute('data-theme') !== 'light' || LT.dark;
+  return d ? { cyan:'#00d9ff', em:'#00ffa3', amber:'#f59e0b', violet:'#7b61ff', red:'#ff4d6d', panel:'rgba(6,12,28,0.86)', text:'#e9f3ff', muted:'#9fb3cf', glow:true }
+           : { cyan:'#0089b8', em:'#00965f', amber:'#d97706', violet:'#5b3fe0', red:'#e11d48', panel:'rgba(255,255,255,0.94)', text:'#0a1830', muted:'#41536f', glow:false }; }
+let PAL = pal();
+const agColor = ag => PAL.glow ? AG[ag].d : AG[ag].l;
+
+/* ================= Primitives ================= */
+function quad(c, p, fill){ c.beginPath(); c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]); c.closePath(); c.fillStyle = fill; c.fill(); }
+function isoRect(c, x, y, z, w, d, fill){ quad(c, [P(x,y,z), P(x+w,y,z), P(x+w,y+d,z), P(x,y+d,z)], fill); }
+function topColor(b, snow){ let t = lit(b, 1.05); if (snow !== false && SNOWL > 0) t = mix(t, SNOWC(), SNOWL * .85); return t; }
+function box(c, x, y, z, w, d, h, base, o){
+  o = o || {}; const b = typeof base === 'string' ? hex(base) : base;
+  const t = [P(x,y,z+h), P(x+w,y,z+h), P(x+w,y+d,z+h), P(x,y+d,z+h)];
+  const L = [P(x,y+d,z), P(x+w,y+d,z), P(x+w,y+d,z+h), P(x,y+d,z+h)];
+  const R = [P(x+w,y,z), P(x+w,y+d,z), P(x+w,y+d,z+h), P(x+w,y,z+h)];
+  quad(c, L, css(lit(b, .82))); quad(c, R, css(lit(b, .6))); quad(c, t, css(topColor(b, o.snow)));
+  if (o.edge !== false && K > .35){
+    c.lineWidth = Math.max(.5, K * .7); c.strokeStyle = LT.dark ? 'rgba(200,230,255,0.10)' : 'rgba(25,45,80,0.20)';
+    c.beginPath(); c.moveTo(t[3][0], t[3][1]); c.lineTo(t[2][0], t[2][1]); c.lineTo(t[1][0], t[1][1]); c.moveTo(t[2][0], t[2][1]); c.lineTo(L[1][0], L[1][1]); c.stroke();
+  }
+}
+function facePts(side, x, y, w, d, a, b, z0, z1){
+  return side === 'L' ? [P(x+a*w, y+d, z0), P(x+b*w, y+d, z0), P(x+b*w, y+d, z1), P(x+a*w, y+d, z1)]
+                      : [P(x+w, y+a*d, z0), P(x+w, y+b*d, z0), P(x+w, y+b*d, z1), P(x+w, y+a*d, z1)];
+}
+const WARM = [255,206,122], COOL = [160,236,255], GLASS = hex('#9fc0de');
+function winFill(c, r, side, base, p, pg){
+  const f = side === 'L' ? .82 : .6;
+  if (LT.lit > 0 && r() < LT.lit){
+    const col = r() < .72 ? WARM : COOL; const k = .78 + r() * .22;
+    if (pg) quad(c, pg, css(col, .16));
+    quad(c, p, css([col[0]*k, col[1]*k, col[2]*k]));
+  } else if (!LT.dark){
+    quad(c, p, css(mix(lit(GLASS, f + .18), [255,255,255], r() * .25)));
+  } else {
+    quad(c, p, css(mix(lit(base, f * .7), hex(LT.win), .55)));
+  }
+}
+function windows(c, x, y, z, w, d, h, style, base, r, o){
+  if (!style || style === 'none') return; o = o || {};
+  const b = typeof base === 'string' ? hex(base) : base;
+  const fh = o.fh || 10, start = z + (o.base || 6), top = z + h - (o.top || 5);
+  const floors = Math.max(0, Math.floor((top - start) / fh));
+  for (const side of ['L','R']){
+    const len = side === 'L' ? w : d, cols = Math.max(1, Math.round(len * (o.dens || 3)));
+    if (style === 'slit'){
+      for (let i = 0; i < cols; i++){ const a = (i + .4) / cols, e = (i + .6) / cols;
+        const p = facePts(side, x, y, w, d, a, e, start, top);
+        quad(c, p, css(LT.dark ? [157,139,255] : [120,100,220], LT.dark ? .55 : .35)); }
+      continue;
+    }
+    if (style === 'col'){
+      for (let i = 0; i <= cols; i++){ const a = i / cols - .04, e = i / cols + .04;
+        quad(c, facePts(side, x, y, w, d, clamp(a,0,1), clamp(e,0,1), z + 2, z + h - 3), css(lit(b, (side === 'L' ? .82 : .6) * 1.16))); }
+    }
+    for (let j = 0; j < floors; j++){
+      const z0 = start + j * fh, z1 = z0 + fh * (o.wh || .58);
+      if (style === 'band'){
+        const segs = Math.max(1, Math.round(len * 1.2));
+        for (let i = 0; i < segs; i++){ const a = (i + .04) / segs, e = (i + .96) / segs;
+          winFill(c, r, side, b, facePts(side, x, y, w, d, a, e, z0, z1), null); }
+      } else {
+        const gap = style === 'col' ? .3 : (o.gap || .22);
+        for (let i = 0; i < cols; i++){ const a = (i + gap) / cols, e = (i + 1 - gap) / cols;
+          winFill(c, r, side, b, facePts(side, x, y, w, d, a, e, z0, z1), LT.lit > 0 ? facePts(side, x, y, w, d, a - .04/cols*3, e + .04/cols*3, z0 - 1.5, z1 + 1.5) : null); }
+      }
+    }
+  }
+}
+function cyl(c, cx, cy, z, r, h, col){
+  const b = hex(col), p0 = P(cx, cy, z), p1 = P(cx, cy, z + h), rx = r * HW0 * K * 1.4142, ry = rx / 2;
+  const g = c.createLinearGradient(p0[0] - rx, 0, p0[0] + rx, 0);
+  g.addColorStop(0, css(lit(b, .95))); g.addColorStop(.45, css(lit(b, .8))); g.addColorStop(1, css(lit(b, .5)));
+  c.beginPath(); c.moveTo(p0[0] - rx, p1[1]); c.lineTo(p0[0] - rx, p0[1]); c.ellipse(p0[0], p0[1], rx, ry, 0, Math.PI, 0, true); c.lineTo(p0[0] + rx, p1[1]); c.closePath(); c.fillStyle = g; c.fill();
+  c.beginPath(); c.ellipse(p1[0], p1[1], rx, ry, 0, 0, Math.PI * 2); c.fillStyle = css(topColor(b)); c.fill();
+}
+function dome(c, cx, cy, z, r, hd, col){
+  const b = hex(col), p = P(cx, cy, z), rx = r * HW0 * K * 1.4142, ry = rx / 2, H = hd * K;
+  const g = c.createRadialGradient(p[0] - rx * .35, p[1] - H * .75, 1, p[0], p[1] - H * .2, rx * 1.3);
+  g.addColorStop(0, css(mix(lit(b, 1.35), SNOWC(), SNOWL * .6))); g.addColorStop(.5, css(lit(b, .9))); g.addColorStop(1, css(lit(b, .45)));
+  c.beginPath(); c.ellipse(p[0], p[1], rx, H, 0, Math.PI, 0, false); c.ellipse(p[0], p[1], rx, ry, 0, 0, Math.PI, false); c.closePath(); c.fillStyle = g; c.fill();
+}
+function pyramid(c, x, y, z, w, d, ph, col){
+  const b = hex(col), ap = P(x + w/2, y + d/2, z + ph);
+  const s = SNOWL * .55;
+  quad(c, [P(x,y+d,z), P(x+w,y+d,z), ap], css(mix(lit(b, .9), SNOWC(), s)));
+  quad(c, [P(x+w,y,z), P(x+w,y+d,z), ap], css(mix(lit(b, .62), lit([236,243,253], .8), s)));
+}
+function faceRect(c, side, x, y, w, d, u0, u1, z0, z1, fill){
+  quad(c, side === 'L' ? [P(u0, y+d, z0), P(u1, y+d, z0), P(u1, y+d, z1), P(u0, y+d, z1)] : [P(x+w, u0, z0), P(x+w, u1, z0), P(x+w, u1, z1), P(x+w, u0, z1)], fill);
+}
+function line3(c, a, b, col, lw){ const p = P(a[0], a[1], a[2]), q = P(b[0], b[1], b[2]); c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+function glowDot(c, p, r, col, a){ const g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, css(col, a)); g.addColorStop(1, css(col, 0)); c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], r, 0, Math.PI * 2); c.fill(); }
+function tree(c, x, y, s){
+  s = s || 1; const b = P(x, y, 0), k = K * s;
+  c.fillStyle = css(lit([90,66,48], .8)); c.fillRect(b[0] - 1.2*k, b[1] - 7*k, 2.4*k, 7*k);
+  const green = [34,104,78];
+  for (let i = 0; i < 3; i++){
+    const ay = b[1] - (34 - i * 8) * k, by = b[1] - (14 - i * 5) * k - 4*k, wv = (6 + i * 2.6) * k;
+    const lft = css(mix(lit(green, .95), SNOWC(), SNOWL * (i === 0 ? .7 : .35))), rgt = css(mix(lit(green, .62), lit([236,243,253], .75), SNOWL * (i === 0 ? .55 : .25)));
+    quad(c, [[b[0], ay], [b[0] - wv, by], [b[0], by + wv * .32]], lft);
+    quad(c, [[b[0], ay], [b[0], by + wv * .32], [b[0] + wv, by]], rgt);
+  }
+}
+
+/* ================= Scene items ================= */
+let SEED = 1;
+function item(x, y, w, d, h, draw){ return { x, y, w, d, h, draw, seed: SEED++ }; }
+function roofKit(c, x, y, w, d, h, r, o){
+  if (o.kit !== false && w > .9 && d > .9){
+    const n = 1 + Math.floor(r() * 2);
+    for (let i = 0; i < n; i++){ const bx = x + .2 + r() * (w - .7), by = y + .2 + r() * (d - .7); box(c, bx, by, h, .35, .3, 4 + r() * 3, '#8d97a6', { edge:false }); }
+  }
+  if (o.crown){ const cx = x + w * .22, cy = y + d * .22; box(c, cx, cy, h, w * .56, d * .56, o.crown, o.col); windows(c, cx, cy, h, w * .56, d * .56, o.crown, 'band', o.col, r, { fh:9 }); }
+  if (o.spire){ const top = h + (o.crown || 0); box(c, x + w/2 - .06, y + d/2 - .06, top, .12, .12, o.spire, '#c9d4e0', { edge:false }); }
+}
+function B(x, y, w, d, h, col, style, o){
+  o = o || {}; o.col = col;
+  const extra = (o.crown || 0) + (o.spire || 0);
+  const it = item(x, y, w, d, h + extra, (c, r) => { box(c, x, y, 0, w, d, h, col); windows(c, x, y, 0, w, d, h, style, col, r, o); roofKit(c, x, y, w, d, h, r, o); });
+  if (o.beacon) it.beacon = [x + w/2, y + d/2, h + extra + 2];
+  return it;
+}
+const T = (x, y, s) => item(x - .3, y - .3, .6, .6, 36, c => tree(c, x, y, s));
+
+function cityHall(){
+  return item(9.9, 9.9, 4.2, 4.6, 112, (c, r) => {
+    const st = '#dcd6c8';
+    box(c, 11.2, 14, 0, 1.6, .5, 3, '#cbc3b2', { edge:false });
+    box(c, 10, 10, 0, 4, 4, 26, st);
+    windows(c, 10, 10, 0, 4, 4, 26, 'col', st, r, { dens:2.5, fh:11, base:5 });
+    box(c, 9.9, 9.9, 26, 4.2, 4.2, 3, '#ebe6da');
+    box(c, 10.8, 10.8, 29, 2.4, 2.4, 20, '#e6e1d5');
+    windows(c, 10.8, 10.8, 29, 2.4, 2.4, 20, 'grid', '#e6e1d5', r, { dens:2.6, fh:9, base:4 });
+    cyl(c, 12, 12, 49, .95, 8, '#d9d3c5');
+    dome(c, 12, 12, 57, 1.0, 26, '#4fb3a3');
+    cyl(c, 12, 12, 82, .2, 6, '#ebe6da');
+    const mc = LT.dark ? 'rgba(200,230,255,0.85)' : 'rgba(40,55,80,0.9)';
+    line3(c, [12,12,88], [12,12,112], mc, Math.max(1, 1.6*K));
+    line3(c, [11.75,12,102], [12.25,12,102], mc, Math.max(.8, 1.1*K));
+    line3(c, [12,11.8,96], [12,12.2,96], mc, Math.max(.8, 1.1*K));
+  });
+}
+function university(){
+  const its = [];
+  its.push(item(1, .3, 4, 1.2, 92, (c, r) => {
+    const br = '#a8573f';
+    box(c, 1, .3, 0, 4, 1.2, 34, br); windows(c, 1, .3, 0, 4, 1.2, 34, 'grid', br, r, { dens:2.4, fh:10 });
+    box(c, 2.6, .4, 34, .9, .9, 36, '#b9654b'); windows(c, 2.6, .4, 34, .9, .9, 30, 'grid', '#b9654b', r, { dens:1.2, fh:12 });
+    const cp = P(3.05, 1.3, 62); c.fillStyle = LT.dark ? 'rgba(255,236,190,0.95)' : '#f6f1e6'; c.beginPath(); c.ellipse(cp[0], cp[1], 5.5*K, 5.5*K, 0, 0, Math.PI*2); c.fill();
+    c.strokeStyle = '#3a2a20'; c.lineWidth = Math.max(.7, K); c.beginPath(); c.moveTo(cp[0], cp[1]); c.lineTo(cp[0], cp[1] - 4*K); c.moveTo(cp[0], cp[1]); c.lineTo(cp[0] + 3*K, cp[1] + 1*K); c.stroke();
+    pyramid(c, 2.6, .4, 70, .9, .9, 22, '#5d6f7f');
+  }));
+  its.push(B(.3, 1.9, 1.3, 3.6, 28, '#cfc6b4', 'col', { dens:2.2, fh:11 }));
+  its.push(item(5, .5, 1.7, 2.9, 72, (c, r) => {
+    const g = '#4f86b8'; box(c, 5, .5, 0, 1.7, 2.9, 56, g); windows(c, 5, .5, 0, 1.7, 2.9, 56, 'band', g, r, { fh:8 });
+    cyl(c, 5.85, 1.95, 56, .55, 4, '#c8d2dc'); dome(c, 5.85, 1.95, 60, .55, 13, '#d8e0e8');
+  }));
+  its.push(B(4.7, 4.3, 2, 2.2, 24, '#9c4f3a', 'band', { fh:9 }));
+  its.push(B(.4, 5.8, 2.6, .9, 18, '#c3a487', 'band', { fh:8, kit:false }));
+  [[1.9,1.9],[4.3,1.9],[1.9,4.3],[3.6,6.2],[4.3,4.1]].forEach(p => its.push(T(p[0], p[1], .9)));
+  return its;
+}
+function hospital(){
+  const its = [];
+  its.push(item(18.2, 1, 3, 3, 118, (c, r) => {
+    const w = '#e6edf2'; box(c, 18.2, 1, 0, 3, 3, 118, w); windows(c, 18.2, 1, 0, 3, 3, 118, 'band', w, r, { fh:9 });
+    const red = LT.dark ? [255,92,110] : [214,48,64];
+    faceRect(c, 'L', 18.2, 1, 3, 3, 19.55, 19.85, 92, 110, css(red)); faceRect(c, 'L', 18.2, 1, 3, 3, 19.2, 20.2, 99.5, 102.5, css(red));
+    if (LT.dark){ glowDot(c, P(19.7, 4, 101), 22*K, red, .25); }
+    const hp = P(19.7, 2.5, 118), rx = 1.05 * HW0 * K * 1.4142;
+    c.fillStyle = css(lit([70,78,90], 1)); c.beginPath(); c.ellipse(hp[0], hp[1], rx, rx/2, 0, 0, Math.PI*2); c.fill();
+    c.strokeStyle = LT.dark ? '#ffd166' : '#f1c40f'; c.lineWidth = Math.max(.8, 1.3*K); c.beginPath(); c.ellipse(hp[0], hp[1], rx*.82, rx*.41, 0, 0, Math.PI*2); c.stroke();
+    const hc = css([240,244,248]);
+    isoRect(c, 19.35, 2.15, 118.2, .14, .7, hc); isoRect(c, 19.91, 2.15, 118.2, .14, .7, hc); isoRect(c, 19.49, 2.43, 118.2, .42, .14, hc);
+  }));
+  its.push(B(21.6, .6, 2, 4.6, 40, '#7fbcb8', 'band', { fh:9 }));
+  its.push(item(18.2, 4.5, 3, 2.1, 22, (c, r) => {
+    box(c, 18.2, 4.5, 0, 3, 1.5, 16, '#dfe6ec'); windows(c, 18.2, 4.5, 0, 3, 1.5, 16, 'band', '#dfe6ec', r, { fh:8 });
+    box(c, 18.4, 6.0, 0, .08, .08, 12, '#9aa6b4', { edge:false }); box(c, 20.9, 6.0, 0, .08, .08, 12, '#9aa6b4', { edge:false });
+    box(c, 18.2, 5.9, 12, 3, .7, 2, '#d64550');
+  }));
+  its.push(T(22.4, 6.0), T(23.4, 6.2), T(17.6, .9, .8), T(17.6, 3.6, .8));
+  return its;
+}
+function vault(){
+  const its = [];
+  its.push(item(18.6, 9.4, 3.8, 3.8, 76, (c, r) => {
+    const v = '#3b2f70'; box(c, 18.6, 9.4, 0, 3.8, 3.8, 68, v); windows(c, 18.6, 9.4, 0, 3.8, 3.8, 68, 'slit', v, r, { dens:2, base:8, top:8 });
+    box(c, 18.9, 9.7, 68, 3.2, 3.2, 6, '#4d3f92');
+    const gl = LT.dark ? 'rgba(157,139,255,0.8)' : 'rgba(82,54,212,0.7)'; c.lineWidth = Math.max(.8, 1.2*K); c.strokeStyle = gl;
+    const a = P(18.9, 12.9, 74), b = P(22.1, 12.9, 74), d2 = P(22.1, 9.7, 74); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d2[0], d2[1]); c.stroke();
+    faceRect(c, 'L', 18.6, 9.4, 3.8, 3.8, 20.1, 20.9, 0, 12, css(LT.dark ? [20,14,48] : [60,48,110]));
+  }));
+  its.push(B(18.6, 13.8, 2.2, 1.6, 20, '#4b4f68', 'band', { fh:8 }));
+  its.push(B(22.9, 9.6, .9, 3.4, 30, '#544a86', 'band', { fh:9, kit:false }));
+  its.push(T(17.7, 9.2, .85), T(17.7, 10.8, .85), T(17.7, 12.4, .85), T(23.4, 14.4), T(22.2, 15.2), T(17.7, 15.3, .8));
+  return its;
+}
+function substation(){
+  const its = [];
+  [0.9, 2.2, 3.5].forEach(x => its.push(item(x, 17.9, .9, .9, 24, (c) => {
+    box(c, x, 17.9, 0, .9, .9, 14, '#7d8796');
+    for (let i = 1; i < 4; i++) faceRect(c, 'L', x, 17.9, .9, .9, x + i * .22 - .03, x + i * .22 + .03, 2, 12, css(lit([60,66,78], .9)));
+    cyl(c, x + .25, 18.35, 14, .07, 8, '#c9b98f'); cyl(c, x + .65, 18.35, 14, .07, 8, '#c9b98f');
+  })));
+  its.push(B(5, 17.8, 1.5, 1.6, 18, '#a6b0bd', 'band', { fh:8 }));
+  [[0.8,19.8],[0.8,21.0],[3.6,19.8],[3.6,21.0]].forEach(p => its.push(item(p[0], p[1], 2.3, .8, 11, (c, r) => {
+    box(c, p[0], p[1], 0, 2.3, .8, 11, '#2f8f86');
+    for (let i = 1; i < 5; i++) faceRect(c, 'L', p[0], p[1], 2.3, .8, p[0] + i * .46 - .01, p[0] + i * .46 + .01, 1, 10, css(lit([20,70,66], 1)));
+    for (let i = 0; i < 4; i++){ const q = P(p[0] + .25 + i * .55, p[1] + .8, 8); c.fillStyle = r() < .85 ? '#33ff9e' : '#ffb020'; c.fillRect(q[0] - .9*K, q[1] - .9*K, 1.8*K, 1.8*K); }
+  })));
+  its.push(item(5.3, 21.2, .7, .7, 74, (c) => {
+    const col = LT.dark ? 'rgba(170,190,215,0.75)' : 'rgba(80,95,120,0.85)', lw = Math.max(.6, .9*K), cx = 5.65, cy = 21.55;
+    const legs = [[-.32,-.32],[.32,-.32],[.32,.32],[-.32,.32]];
+    legs.forEach(l => line3(c, [cx + l[0], cy + l[1], 0], [cx + l[0] * .25, cy + l[1] * .25, 64], col, lw));
+    for (let z = 10; z < 64; z += 12){ const f0 = 1 - z / 64 * .75, f1 = 1 - (z + 12) / 64 * .75;
+      line3(c, [cx - .32*f0, cy + .32*f0, z], [cx + .32*f1, cy + .32*f1, z + 12], col, lw*.7); line3(c, [cx + .32*f0, cy - .32*f0, z], [cx + .32*f1, cy + .32*f1, z + 12], col, lw*.7); }
+    line3(c, [cx - .7, cy, 58], [cx + .7, cy, 58], col, lw * 1.2); line3(c, [cx, cy - .7, 66], [cx, cy + .7, 66], col, lw * 1.2);
+    line3(c, [cx, cy, 64], [cx, cy, 74], col, lw);
+  }));
+  return its;
+}
+function transitHub(){
+  const its = [];
+  its.push(item(20.1, 17.05, .8, 1.65, 33, (c, r) => { box(c, 20.1, 17.05, 22, .8, 1.65, 10, '#8ab4d4'); windows(c, 20.1, 17.05, 22, .8, 1.65, 10, 'band', '#8ab4d4', r, { fh:10, base:2, top:2 }); }));
+  its.push(item(18, 18.7, 5, 2.9, 28, (c, r) => {
+    const s = '#a9bccc'; box(c, 18, 18.7, 0, 5, 2.9, 22, s); windows(c, 18, 18.7, 0, 5, 2.9, 22, 'band', s, r, { fh:8, base:4 });
+    box(c, 18.2, 18.9, 22, 4.6, 2.5, 3, '#7fcde6');
+    const rib = LT.dark ? 'rgba(0,217,255,0.55)' : 'rgba(30,60,90,0.35)';
+    for (let i = 0; i <= 6; i++) line3(c, [18.2 + i * 4.6/6, 18.9, 25], [18.2 + i * 4.6/6, 21.4, 25], rib, Math.max(.6, .8*K));
+    if (LT.dark){ c.strokeStyle = 'rgba(0,217,255,0.75)'; c.lineWidth = Math.max(1, 1.4*K); const a = P(18, 21.6, 21), b = P(23, 21.6, 21); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  }));
+  its.push(item(17.9, 21.8, 5.6, .5, 12, (c) => {
+    for (let i = 0; i < 4; i++) box(c, 18.1 + i * 1.7, 22.0, 0, .08, .08, 10, '#9aa6b4', { edge:false });
+    box(c, 17.9, 21.8, 10, 5.6, .5, 1.5, '#d0d8e0');
+  }));
+  its.push(item(18.2, 22.6, 1.6, .55, 10, (c) => { box(c, 18.2, 22.6, 0, 1.6, .55, 9, '#f2b134'); faceRect(c, 'L', 18.2, 22.6, 1.6, .55, 18.3, 19.7, 4.5, 7.5, css(lit([40,50,70], 1))); }));
+  its.push(item(20.4, 22.6, 1.6, .55, 10, (c) => { box(c, 20.4, 22.6, 0, 1.6, .55, 9, '#f2b134'); faceRect(c, 'L', 20.4, 22.6, 1.6, .55, 20.5, 21.9, 4.5, 7.5, css(lit([40,50,70], 1))); }));
+  its.push(T(23.4, 18.1, .85), T(17.5, 18.4, .8), T(23.5, 20.9, .8));
+  return its;
+}
+function buildBlocks(){
+  SEED = 1;
+  const defs = [
+    { k:'univ', r:[0,0,7,7], items: university() },
+    { k:'down', r:[8,0,8,7], items: [B(8.4,.4,2.2,2.2,150,'#3e6a96','grid',{ spire:26, beacon:1 }), B(11,.6,2,1.8,118,'#5a7189','band',{ fh:9 }), B(13.4,.3,2.3,2.3,150,'#2f5d86','grid',{ crown:22, spire:18, beacon:1 }), B(8.5,3.6,2,2.6,86,'#6f7f92','grid'), B(11.1,3.3,1.9,1.9,64,'#8592a3','band'), B(13.4,3.6,2.2,2.4,108,'#47729c','grid'), B(11,5.6,2,1.1,26,'#a4adb8','band',{ kit:false })] },
+    { k:'med', r:[17,0,7,7], items: hospital() },
+    { k:'res', r:[0,8,7,8], items: [B(.5,8.4,2.2,1.6,36,'#b7a48f','grid'), B(3.3,8.4,1.6,2.4,48,'#8e9bb0','grid'), B(5.2,8.4,1.4,1.4,28,'#c29b7a','grid'), B(.5,10.4,2.4,1.4,24,'#c7b59a','grid'), B(4,11.4,2.6,1.8,40,'#a3b0bf','band'), B(4.2,13.8,2.4,1.8,30,'#b49a86','grid'), T(1,12.9), T(2.3,13.2), T(1.5,14.5), T(2.9,14.7), T(.9,15.4,.8)] },
+    { k:'hall', r:[8,8,8,8], items: [cityHall(), B(8.3,8.3,1.7,1.7,92,'#3f6d99','grid',{ beacon:1 }), B(14.2,8.3,1.5,1.5,70,'#71859e','band'), B(8.3,14.2,1.4,1.4,38,'#9aa4b2','grid'), B(14.6,14.4,1.1,1.1,24,'#b8a58f','grid',{ kit:false }), T(9.3,10.9,.85), T(9.3,12.6,.85), T(14.8,11,.85), T(14.8,12.7,.85)] },
+    { k:'vault', r:[17,8,7,8], items: vault() },
+    { k:'grid', r:[0,17,7,7], items: substation() },
+    { k:'south', r:[8,17,8,7], items: [B(8.4,17.4,2.4,2.2,62,'#7d8aa0','grid'), B(11.3,17.5,2,2,44,'#b08f74','grid'), B(13.6,17.4,2,2.2,78,'#4f7aa3','band'), B(8.6,20.6,2,2.6,34,'#c2a585','grid'), B(11.2,20.6,2.4,2.6,26,'#9aa7b6','band'), B(14,20.8,1.6,2.4,50,'#6d84a0','grid'), T(10.6,23.5,.8), T(13.9,23.6,.8)] },
+    { k:'transit', r:[17,17,7,7], items: transitHub() }
+  ];
+  blocks = defs.map(d => ({ k:d.k, key:(d.r[0] + d.r[2]/2) + (d.r[1] + d.r[3]/2), items:isoSort(d.items), sprite:null }));
+  beacons = []; blocks.forEach(b => b.items.forEach(i => { if (i.beacon) beacons.push(i.beacon); }));
+}
+let beacons = [];
+function isoSort(items){
+  const n = items.length, adj = items.map(() => []), indeg = new Array(n).fill(0), e = 1e-6;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){
+    const A = items[i], Bb = items[j];
+    const aB = (A.x + A.w <= Bb.x + e) || (A.y + A.d <= Bb.y + e), bB = (Bb.x + Bb.w <= A.x + e) || (Bb.y + Bb.d <= A.y + e);
+    if (aB && !bB){ adj[i].push(j); indeg[j]++; } else if (bB && !aB){ adj[j].push(i); indeg[i]++; }
+  }
+  const out = [], used = new Array(n).fill(false);
+  for (let k = 0; k < n; k++){
+    let best = -1, bk = Infinity;
+    for (let i = 0; i < n; i++) if (!used[i] && indeg[i] === 0){ const kk = items[i].x + items[i].w/2 + items[i].y + items[i].d/2; if (kk < bk){ bk = kk; best = i; } }
+    if (best < 0){ for (let i = 0; i < n; i++) if (!used[i]){ best = i; break; } }
+    used[best] = true; out.push(items[best]); adj[best].forEach(j => indeg[j]--);
+  }
+  return out;
+}
+function makeCanvas(w, h){ const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+function renderBlock(bl){
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  bl.items.forEach(it => { [[it.x,it.y],[it.x+it.w,it.y],[it.x,it.y+it.d],[it.x+it.w,it.y+it.d]].forEach(q => { [0, it.h + 24].forEach(z => { const p = P(q[0], q[1], z); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); }); });
+  x0 -= 14; y0 -= 14; x1 += 14; y1 += 14;
+  const oc = makeCanvas((x1 - x0) * DPR, (y1 - y0) * DPR), c = oc.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, -x0 * DPR, -y0 * DPR);
+  bl.items.forEach(it => it.draw(c, rng(it.seed * 7919)));
+  bl.sprite = { cv: oc, x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+/* ================= Base layer: sky + ground ================= */
+function fit(){
+  const mobile = mqMobile.matches; let L, R, Tp, Bt;
+  if (!mobile){ L = 292; R = VW - 366; Tp = 146; Bt = VH - 172; if (R - L < 420){ L = 16; R = VW - 16; } }
+  else { L = 8; R = VW - 8; Tp = 70; Bt = VH - 52; }
+  const mapW = 48 * HW0 + 24, top = 168, bottom = 48 * HH0 + 24, mapH = top + bottom;
+  K = Math.max(.18, Math.min((R - L) / mapW, (Bt - Tp) / mapH));
+  OX = (L + R) / 2; OY = Tp + top * K + Math.max(0, ((Bt - Tp) - mapH * K) / 2);
+}
+function drawSky(c){
+  const g = c.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, LT.sky[0]); g.addColorStop(.55, LT.sky[1]); g.addColorStop(1, LT.sky[2]);
+  c.fillStyle = g; c.fillRect(0, 0, VW, VH);
+  if (LT.stars > 0){ const r = rng(42); for (let i = 0; i < 260; i++){ const x = r() * VW, y = r() * VH * .62, s = r() * 1.3 + .4, a = (.25 + r() * .75) * LT.stars; c.fillStyle = 'rgba(220,235,255,' + a.toFixed(3) + ')'; c.fillRect(x, y, s, s); } }
+  if (LIGHTING === 'midnight'){ const m = [VW * .82, VH * .16]; glowDot(c, m, 110, [160,200,255], .16); c.fillStyle = '#e9f1ff'; c.beginPath(); c.arc(m[0], m[1], 15, 0, Math.PI * 2); c.fill(); c.fillStyle = 'rgba(160,180,215,0.35)'; c.beginPath(); c.arc(m[0] - 4, m[1] - 3, 3.2, 0, Math.PI * 2); c.arc(m[0] + 5, m[1] + 4, 2.2, 0, Math.PI * 2); c.fill(); }
+  else if (LIGHTING === 'dusk'){ glowDot(c, [VW * .2, OY + 120 * K], Math.max(VW, VH) * .55, [255,140,110], .32); glowDot(c, [VW * .2, OY + 120 * K], 60, [255,220,170], .7); }
+  else { glowDot(c, [VW * .14, VH * .08], Math.max(VW, VH) * .45, [255,250,225], .6); }
+  const hy = OY + 170 * K, hg = c.createLinearGradient(0, hy - 260 * K, 0, hy + 120 * K);
+  hg.addColorStop(0, css(LT.horizon, 0)); hg.addColorStop(.7, css(LT.horizon, LT.hzA)); hg.addColorStop(1, css(LT.horizon, 0)); c.fillStyle = hg; c.fillRect(0, hy - 260 * K, VW, 380 * K);
+  const r = rng(9), base = OY + 230 * K, sk = hex(LT.skyline);
+  for (let layer = 0; layer < 2; layer++){
+    let x = -20; const col = layer ? mix(sk, [0,0,0], LT.dark ? .25 : -.05) : sk, a = layer ? .95 : .55;
+    while (x < VW + 20){ const w = (18 + r() * 46) * K * (layer ? 1 : 1.3), h = (40 + r() * (layer ? 120 : 190)) * K;
+      c.fillStyle = css(col, a); c.fillRect(x, base - h - layer * 30 * K, w, h + 400 * K);
+      if (LT.dark && layer){ for (let wy = base - h + 6 * K; wy < base; wy += 7 * K) for (let wx = x + 3 * K; wx < x + w - 3 * K; wx += 6 * K) if (r() < .14 * LT.lit * 2){ c.fillStyle = 'rgba(255,214,150,' + (.35 + r() * .4).toFixed(2) + ')'; c.fillRect(wx, wy - layer * 30 * K, 1.6 * K + .4, 2 * K + .4); } }
+      x += w + r() * 10 * K; }
+  }
+  if (LT.dark) glowDot(c, [OX, OY + 340 * K], 760 * K, [0,140,255], LIGHTING === 'midnight' ? .14 : .08);
+  glowDot(c, [OX, OY + 720 * K], 720 * K, [0,0,0], LT.dark ? .45 : .14);
+}
+const BR = [[0,0,7,7],[8,0,8,7],[17,0,7,7],[0,8,7,8],[8,8,8,8],[17,8,7,8],[0,17,7,7],[8,17,8,7],[17,17,7,7]];
+function drawGround(c){
+  const th = 18, gc = hex(LT.ground);
+  quad(c, [P(0,24,0), P(24,24,0), P(24,24,-th), P(0,24,-th)], css(mix(gc, [0,0,0], .35)));
+  quad(c, [P(24,0,0), P(24,24,0), P(24,24,-th), P(24,0,-th)], css(mix(gc, [0,0,0], .55)));
+  const road = css(mix(hex(LT.road), SNOWC(), SNOWL * .16)); isoRect(c, 0, 0, 0, 24, 24, road);
+  const walk = css(mix(hex(LT.walk), SNOWC(), SNOWL * .55)), curb = css(mix(mix(hex(LT.walk), [255,255,255], .25), SNOWC(), SNOWL * .4));
+  BR.forEach(b => { isoRect(c, b[0] + .06, b[1] + .06, 0, b[2] - .12, b[3] - .12, curb); isoRect(c, b[0] + .12, b[1] + .12, 0, b[2] - .24, b[3] - .24, walk); });
+  const lawn = css(mix(hex(LT.lawn), SNOWC(), SNOWL * .78));
+  [[1.7,1.7,3,3],[.6,12.2,2.8,3.3],[17.3,.3,.6,6.3],[10.6,23.0,3.6,.7],[23.1,17.3,.7,4.2],[17.3,8.4,.7,7.3],[.4,7.0,6.4,.0]].forEach(l => { if (l[3] > 0) isoRect(c, l[0], l[1], 0, l[2], l[3], lawn); });
+  c.strokeStyle = walk; c.lineWidth = Math.max(1, 2.2 * K);
+  [[[1.7,1.7],[4.7,4.7]],[[4.7,1.7],[1.7,4.7]]].forEach(s => { const a = P(s[0][0], s[0][1]), b = P(s[1][0], s[1][1]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); });
+  const qc = P(3.2, 3.2); c.beginPath(); c.ellipse(qc[0], qc[1], .75 * HW0 * K * 1.41, .75 * HH0 * K * 1.41, 0, 0, Math.PI * 2); c.stroke();
+  const plaza = css(mix(hex(LT.plaza), SNOWC(), SNOWL * .45)); isoRect(c, 8.5, 8.5, 0, 7, 7, plaza);
+  c.strokeStyle = LT.dark ? 'rgba(0,217,255,0.10)' : 'rgba(30,60,100,0.10)'; c.lineWidth = Math.max(.6, K);
+  for (let rr = 4.4; rr <= 6.6; rr += 1.1){ const q = [P(12 - rr/2 - .5, 12 - rr/2 - .5), P(12 + rr/2 + .5, 12 - rr/2 - .5), P(12 + rr/2 + .5, 12 + rr/2 + .5), P(12 - rr/2 - .5, 12 + rr/2 + .5)]; c.beginPath(); q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke(); }
+  isoRect(c, 10, 14.6, 0, 4, .75, css(mix(hex(LT.water), [225,238,250], SNOWL * .45)));
+  if (LT.dark){ for (let i = 0; i < 6; i++) glowDot(c, P(10.4 + i * .65, 15, 0), 6 * K, [120,220,255], .35); }
+  isoRect(c, .4, 17.4, 0, 6.2, 6.2, css(mix(lit([92,98,110], 1), SNOWC(), SNOWL * .5)));
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 6; i++){ const x = .7 + i * .7, y = 22.2 + row * .7;
+    quad(c, [P(x, y, 5), P(x + .62, y, 5), P(x + .62, y + .48, 1), P(x, y + .48, 1)], css(mix(LT.dark ? [24,52,104] : [36,72,140], [255,255,255], SNOWL * .25)));
+    c.strokeStyle = LT.dark ? 'rgba(120,180,255,0.35)' : 'rgba(255,255,255,0.45)'; c.lineWidth = .6; const a = P(x + .31, y, 5), b = P(x + .31, y + .48, 1); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  const fc = LT.dark ? 'rgba(170,190,220,0.5)' : 'rgba(70,85,110,0.55)'; c.strokeStyle = fc; c.lineWidth = Math.max(.6, .8 * K);
+  const fp = [[.4,17.4],[6.6,17.4],[6.6,23.6],[.4,23.6],[.4,17.4]]; c.beginPath(); fp.forEach((q, i) => { const p = P(q[0], q[1], 7); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.stroke();
+  for (let i = 0; i < 4; i++){ for (let t = 0; t <= 1.001; t += 1/12){ const a = fp[i], b = fp[i + 1], x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t), p = P(x, y, 0), q = P(x, y, 7); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } }
+  c.strokeStyle = css(LT.line, LT.lineA * .9); c.lineWidth = Math.max(.6, .9 * K);
+  for (let i = 0; i < 7; i++){ const a = P(17.7 + i * .85, 22.15), b = P(17.7 + i * .85 + .3, 23.5); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  const la = LT.lineA * (1 - SNOWL * .45); c.strokeStyle = css(LT.line, la); c.lineWidth = Math.max(.6, 1.1 * K);
+  [7.5, 16.5].forEach(rc => {
+    for (let s = 0; s < 24; s += 1){ if ((s >= 6.5 && s <= 8.5) || (s >= 15.5 && s <= 17.5)) continue;
+      let a = P(rc, s + .3), b = P(rc, s + .75); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+      a = P(s + .3, rc); b = P(s + .75, rc); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  });
+  const cw = css(LT.line, LT.lineA * (1 - SNOWL * .3) * .9);
+  [7, 16].forEach(ix => [7, 16].forEach(iy => {
+    for (let k = 0; k < 5; k++){ const u = .12 + k * .18;
+      isoRect(c, ix + u, iy - .5, 0, .09, .38, cw); isoRect(c, ix + u, iy + 1.12, 0, .09, .38, cw);
+      isoRect(c, ix - .5, iy + u, 0, .38, .09, cw); isoRect(c, ix + 1.12, iy + u, 0, .38, .09, cw); }
+  }));
+  const pole = LT.dark ? 'rgba(150,170,200,0.55)' : 'rgba(70,85,110,0.6)';
+  const lamps = []; [7, 8, 16, 17].forEach(rc => { for (let s = 1; s < 24; s += 2.5){ if (s > 6.4 && s < 8.6 || s > 15.4 && s < 17.6) continue; lamps.push([rc + (rc % 1 ? 0 : (rc === 7 || rc === 16 ? -.08 : .08)), s]); lamps.push([s, rc + (rc === 7 || rc === 16 ? -.08 : .08)]); } });
+  lamps.forEach(l => { const p = P(l[0], l[1], 0), q = P(l[0], l[1], 12); if (LT.lamp) glowDot(c, p, 16 * K, [255,200,120], .16 * LT.lamp); c.strokeStyle = pole; c.lineWidth = Math.max(.5, .7 * K); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); if (LT.lamp){ glowDot(c, q, 6 * K, [255,214,150], .8 * LT.lamp); } });
+  c.strokeStyle = css(LT.edge, LT.dark ? .5 : .65); c.lineWidth = Math.max(1, 1.3 * K);
+  const e = [P(0,0), P(24,0), P(24,24), P(0,24)]; c.beginPath(); e.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke();
+  if (LT.dark){ c.strokeStyle = css(LT.edge, .18); c.lineWidth = Math.max(3, 5 * K); c.stroke(); }
+}
+function rebuild(){
+  const r = stage.getBoundingClientRect();
+  VW = Math.max(300, Math.round(r.width)); VH = Math.max(300, Math.round(r.height));
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  LT = LIGHTS[LIGHTING]; PAL = pal(); fit();
+  baseCv = makeCanvas(VW * DPR, VH * DPR); const c = baseCv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawSky(c); drawGround(c);
+  blocks.forEach(renderBlock);
+  initSnow(); needRebuild = false;
+}
+
+/* ================= Traffic, rail, train ================= */
+const vehicles = [];
+function initVehicles(){
+  const r = rng(77), roads = [{ ax:'y', c:7.5 }, { ax:'y', c:16.5 }, { ax:'x', c:7.5 }, { ax:'x', c:16.5 }];
+  const cars = ['#d64550','#3a7bd5','#e8eef3','#5b6b7f','#f0b429','#2bb3a3'];
+  for (let i = 0; i < 20; i++){ const rd = roads[i % 4], dir = r() < .5 ? 1 : -1, t = r();
+    vehicles.push({ ax:rd.ax, c:rd.c + (dir > 0 ? .22 : -.22), dir, s:r() * 26 - 1, v:.9 + r() * .7, type: t < .18 ? 'bus' : t < .5 ? 'shuttle' : 'car', col: t < .18 ? '#f2b134' : t < .5 ? '#e9f1f7' : cars[i % cars.length], bridge:false }); }
+  for (let i = 0; i < 6; i++) vehicles.push({ ax:'x', c:16.5 + (i % 2 ? .22 : -.22), dir: i % 2 ? 1 : -1, s:i * 4.2, v:1.2, type:'bus', col:'#00b8d9', bridge:true });
+}
+const train = { x: 4, state:'run', dwell:0, done:false, v:2.4 };
+let flow = 1, flowT = 1, bridgeOn = 0, stall = false;
+function updateTraffic(dt){
+  flow = lerp(flow, flowT, 1 - Math.exp(-dt * 1.5));
+  if (RM) return;
+  vehicles.forEach(v => { if (v.bridge && bridgeOn < .5) return; v.s += v.dir * v.v * dt * flow * (v.bridge ? 1.3 : 1); if (v.s > 25) v.s = -1; if (v.s < -1) v.s = 25; });
+  if (train.state === 'dwell'){ train.dwell -= dt; if (train.dwell <= 0) train.state = 'run'; }
+  else {
+    let nx = train.x + train.v * dt;
+    if (stall && train.x < 9.8 && nx >= 9.6) nx = Math.max(train.x, 9.6);
+    if (!train.done && train.x < 23.2 && nx >= 23.2){ nx = 23.2; train.state = 'dwell'; train.dwell = 2.2; train.done = true; }
+    train.x = nx; if (train.x > 31){ train.x = -6; train.done = false; }
+  }
+}
+function drawVehicle(c, v){
+  const gx = v.ax === 'x' ? v.s : v.c, gy = v.ax === 'x' ? v.c : v.s;
+  if (gx < .3 || gx > 23.7 || gy < .3 || gy > 23.7) return;
+  const len = v.type === 'bus' ? .95 : .55, wid = v.type === 'bus' ? .34 : .28, h = v.type === 'bus' ? 9 : v.type === 'shuttle' ? 7 : 5;
+  const w = v.ax === 'x' ? len : wid, d = v.ax === 'x' ? wid : len, x = gx - w / 2, y = gy - d / 2;
+  box(c, x, y, 0, w, d, h, v.col, { snow:false, edge:false });
+  if (v.type !== 'car') faceRect(c, v.ax === 'x' ? 'L' : 'R', x, y, w, d, (v.ax === 'x' ? x : y) + .05, (v.ax === 'x' ? x + w : y + d) - .05, h * .5, h * .78, css(LT.dark ? [190,240,255] : [40,55,75], LT.dark ? .85 : .7));
+  if (v.bridge) isoRect(c, x, y, h + .2, w, d, PAL.glow ? 'rgba(0,217,255,0.9)' : 'rgba(0,137,184,0.9)');
+  if (LT.dark){ const fx = v.ax === 'x' ? gx + v.dir * len / 2 : gx, fy = v.ax === 'y' ? gy + v.dir * len / 2 : gy;
+    glowDot(c, P(fx + (v.ax === 'x' ? v.dir * .35 : 0), fy + (v.ax === 'y' ? v.dir * .35 : 0), 0), 13 * K, [255,236,190], .22);
+    const hp = P(fx, fy, 2.5); c.fillStyle = '#fff6d8'; c.fillRect(hp[0] - 1.2 * K, hp[1] - 1.2 * K, 2.4 * K, 2.4 * K); }
+}
+function drawRailSeg(c, i){
+  const st = i >= 18 && i <= 22;
+  if (i % 2 === 0) box(c, i + .38, 16.38, 0, .24, .24, 32, '#8b96a6', { snow:false, edge:false });
+  box(c, i, st ? 16.0 : 16.2, 32, 1, st ? 1.0 : .6, 4, '#aab4c2', { edge:false });
+  if (st){ isoRect(c, i, 16.9, 36.05, 1, .06, PAL.glow ? 'rgba(255,209,102,0.9)' : 'rgba(217,119,6,0.9)'); }
+  const rc = LT.dark ? 'rgba(0,217,255,0.55)' : 'rgba(70,80,95,0.8)';
+  line3(c, [i, 16.4, 36.2], [i + 1, 16.4, 36.2], rc, Math.max(.6, .8 * K)); line3(c, [i, 16.6, 36.2], [i + 1, 16.6, 36.2], rc, Math.max(.6, .8 * K));
+  if (i === 10){ const on = stall ? (Math.sin(TT * 8) > 0 || RM) : true, col = stall ? [255,77,109] : [0,255,163]; box(c, 10.1, 16.05, 36, .08, .08, 9, '#5b6573', { edge:false, snow:false }); const p = P(10.14, 16.09, 45); if (on){ glowDot(c, p, 9 * K, col, .7); c.fillStyle = css(col); c.beginPath(); c.arc(p[0], p[1], 1.8 * K + .5, 0, Math.PI * 2); c.fill(); } }
+}
+function drawCanopy(c, i){
+  if (i % 2 === 0){ line3(c, [i + .1, 16.1, 36], [i + .1, 16.1, 50], LT.dark ? 'rgba(170,190,215,0.6)' : 'rgba(80,95,120,0.7)', Math.max(.6, .9 * K)); line3(c, [i + .1, 16.9, 36], [i + .1, 16.9, 50], LT.dark ? 'rgba(170,190,215,0.6)' : 'rgba(80,95,120,0.7)', Math.max(.6, .9 * K)); }
+  box(c, i, 16.0, 50, 1, 1, 1.4, '#d3dde7', { edge:false });
+}
+function drawCar(c, x0, x1, first){
+  const a = Math.max(0, x0), b = Math.min(24, x1); if (b - a < .05) return;
+  box(c, a, 16.27, 37, b - a, .46, 11, '#e9eef3', { snow:false, edge:false });
+  faceRect(c, 'L', a, 16.27, b - a, .46, a + .05, b - .05, 41.5, 45.5, css(LT.dark ? [190,243,255] : [45,60,80], LT.dark ? .9 : .8));
+  faceRect(c, 'L', a, 16.27, b - a, .46, a, b, 39.2, 40.2, PAL.glow ? 'rgba(0,217,255,0.95)' : 'rgba(0,137,184,0.95)');
+  if (first && x1 <= 24 && LT.dark){ const p = P(x1, 16.5, 40); glowDot(c, p, 12 * K, [255,246,216], .55); }
+}
+
+/* ================= Per-frame scene ================= */
+let TT = 0;
+function drawScene(c){
+  const D = [];
+  blocks.forEach(b => D.push({ k:b.key, t:0, o:b }));
+  for (let i = 0; i < 24; i++){ D.push({ k:i + 17, t:1, o:i }); if (i >= 18 && i <= 22) D.push({ k:i + 17.9, t:2, o:i }); }
+  vehicles.forEach(v => { if (v.bridge && bridgeOn < .5) return; const gx = v.ax === 'x' ? v.s : v.c, gy = v.ax === 'x' ? v.c : v.s; D.push({ k:gx + gy, t:3, o:v }); });
+  for (let j = 0; j < 3; j++){ const x1 = train.x - j * 1.62, x0 = x1 - 1.5; D.push({ k:(x0 + x1) / 2 + 16.5 + .05, t:4, o:[x0, x1, j === 0] }); }
+  D.sort((a, b) => a.k - b.k);
+  for (const d of D){
+    if (d.t === 0){ const s = d.o.sprite; if (s) c.drawImage(s.cv, s.x, s.y, s.w, s.h); }
+    else if (d.t === 1) drawRailSeg(c, d.o); else if (d.t === 2) drawCanopy(c, d.o);
+    else if (d.t === 3) drawVehicle(c, d.o); else drawCar(c, d.o[0], d.o[1], d.o[2]);
+  }
+}
+
+/* ================= Snow ================= */
+let flakes = [];
+function initSnow(){ const r = rng(5), n = Math.round(clamp(VW * VH / 2600, 120, 620)); flakes = []; for (let i = 0; i < n; i++) flakes.push({ x:r() * VW, y:r() * VH, z:.3 + r() * .7, ph:r() * 6.28, on:r() }); }
+function drawSnow(c, dt){
+  if (snowFall < .02) return;
+  const storm = run && run.sc.id === 'storm' && !run.done ? 1 : 0, wind = 18 + storm * 70;
+  c.fillStyle = LT.dark ? '#ffffff' : '#ffffff';
+  for (const f of flakes){
+    if (f.on > snowFall) continue;
+    if (!RM){ f.y += (22 + 52 * f.z) * dt * (1 + storm * .8); f.x += (wind * f.z + Math.sin(TT * 1.3 + f.ph) * 9) * dt; if (f.y > VH + 4){ f.y = -4; f.x = Math.random() * VW; } if (f.x > VW + 4) f.x = -4; }
+    const s = (1 + f.z * 1.8) * (storm ? 1.15 : 1);
+    c.globalAlpha = (.35 + f.z * .6) * (LT.dark ? 1 : .95);
+    if (!LT.dark){ c.fillStyle = 'rgba(70,95,130,0.35)'; c.fillRect(f.x + .6, f.y + .6, s, s); c.fillStyle = '#ffffff'; }
+    c.fillRect(f.x, f.y, s, s);
+  }
+  c.globalAlpha = 1;
+}
+/* ================= Simulation ================= */
+let MODE = 'cowork', run = null, hoursTotal = 0, hoursDisp = 0, satDisp = 91, crowd = 0, crowdT = 0;
+const results = {}; const artifacts = []; let artSeq = 0;
+let hoverLm = null, focusLm = null, selLm = null;
+const floats = [];
+function at(t, fn){ const ev = run.ev; let i = ev.length; while (i > run.evi && ev[i - 1].t > t) i--; ev.splice(i, 0, { t, fn }); }
+function nowClock(){ return run ? clock(run.sc, (run.done ? run.doneT : run.t) * RATE[run.mode]) : '--:--'; }
+function pathTo(lm){
+  const a = [12, 12.2], b = LM[lm].c;
+  if (lm === 'hall') return [a, [12, 16.5], [13.6, 16.5], [13.6, 13.2], [12.6, 12.6]];
+  const rx = b[0] > 12 ? 16.5 : 7.5, ry = b[1] > 12 ? 16.5 : 7.5;
+  return [a, [12, ry], [rx, ry], [rx, b[1]], b];
+}
+function startScenario(id, opts){
+  opts = opts || {};
+  const sc = SC.find(s => s.id === id); if (!sc) return;
+  if (!opts.tour) stopTour();
+  if (opts.mode && opts.mode !== MODE) setModeUI(opts.mode);
+  const mode = MODE;
+  run = { sc, mode, t:0, speed: opts.tour && mode === 'manual' ? 1.8 : 1, tasks: sc.tasks.map((d, i) => Object.assign({}, d, { i, state:'open', stack:0, tb:null, ta:null, td:null, artObj:null })),
+    ev:[], evi:0, synced:new Set(['Emergency Management']), acts:0, aud:0, hours:0, done:false, doneT:0, packet:null, stackT:2.4, stackFeed:{}, gaps:0, gapFlash:0 };
+  const R = run, n = R.tasks.length;
+  $('hint').hidden = true; $('banner').hidden = false;
+  document.querySelectorAll('.sc').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sc === id)));
+  if (sc.id === 'storm' && !snowOn) setSnow(true);
+  feedSep(sc.title + ' · ' + (mode === 'manual' ? 'Manual Siloed Response' : 'Copilot Cowork Multi-Agent Dispatch'));
+  feed({ who:'sys', text: sc.sig });
+  chime('alert');
+  if (mode === 'cowork'){
+    const audit = R.tasks.find(t => t.art === 'audit');
+    const agents = new Set(R.tasks.map(t => t.ag)).size;
+    at(.6, () => feed({ who:'orch', text:'Plan ready: ' + n + ' work items routed to ' + agents + ' specialist agents in parallel. Approval gates set for public messages, spend and device actions.' }));
+    R.tasks.forEach((t, k) => {
+      const tb = 1.0 + k * .2, ta = tb + .85, dur = 1.5 + ((k * .53) % 1.4);
+      at(tb, () => { t.state = 'travel'; t.tb = R.t; chime('dispatch'); });
+      at(ta, () => { t.state = 'working'; t.ta = R.t; t.agy.forEach(a => R.synced.add(a)); });
+      if (t !== audit) at(ta + dur, () => {
+        completeCowork(t);
+        if (R.tasks.every(x => x === audit || x.td !== null)) at(R.t + .7, () => { if (audit) completeCowork(audit); finish(); });
+      });
+    });
+  } else {
+    at(.5, () => feed({ who:'man', text:'Duty officer starts the phone tree and opens a shared inbox thread. Requests go out one at a time.' }));
+    let cur = 1.2;
+    R.tasks.forEach((t, k) => {
+      const send = cur, arrive = send + 1.6, done = arrive + 1.7 + (k % 3) * .35;
+      at(send, () => { t.state = 'travel'; t.tb = R.t; R.packet = { t, t0:R.t, t1:R.t + 1.6, path:pathTo(t.lm), k:k + 1 }; feed({ who:'man', text:'Email ' + (k + 1) + ' of ' + n + ' sent to ' + t.agy[0] + '. Waiting for a reply.' }); chime('thud'); });
+      at(arrive, () => { t.state = 'working'; t.ta = R.t; R.packet = null; if (!t.miss) t.agy.forEach(a => R.synced.add(a)); });
+      at(done, () => completeManual(t));
+      cur = done + .25;
+    });
+    sc.flavor.forEach((f, i) => at(cur * (i ? .72 : .38), () => feed({ who:'man', text:f })));
+    at(cur + .2, finish);
+  }
+  announce(sc.title + ' triggered in ' + (mode === 'manual' ? 'Manual Siloed' : 'Copilot Cowork') + ' mode.');
+  updateCmp();
+}
+function completeCowork(t){
+  const R = run; t.state = 'done'; t.td = R.t; R.acts += t.acts; R.aud += t.acts;
+  const total = R.tasks.reduce((s, x) => s + x.acts, 0), h = R.sc.hours * t.acts / total; R.hours += h; hoursTotal += h;
+  const a = addArtifact(t);
+  feed({ who:t.ag, text:t.act, art:a });
+  floats.push({ text: a.def.kind, lm:t.lm, col:agColor(t.ag), t0:TT, dur:2.4 });
+  chime('resolve');
+}
+function completeManual(t){
+  const R = run; t.state = 'done'; t.td = R.t; R.acts += 1; R.aud += t.audit ? 1 : 0;
+  feed({ who:'man', text: LM[t.lm].short + ': ' + t.man });
+  if (!t.audit){ R.gaps++; R.gapFlash = 2.2; feed({ who:'gap', text:'No audit record: the action at ' + LM[t.lm].name + ' happened by phone, paper or personal inbox.' }); floats.push({ text:'AUDIT GAP', lm:t.lm, col:PAL.red, t0:TT, dur:2.6 }); chime('gap'); }
+}
+function finish(){
+  const R = run; if (R.done) return; R.done = true; R.doneT = R.t;
+  const m = metr(), res = { mrt:m.mrt, aud:m.aud === null ? 0 : m.aud, sync:m.sync, tot:m.tot, sat:satTarget(m), hours:R.hours };
+  (results[R.sc.id] = results[R.sc.id] || {})[R.mode] = res;
+  if (R.mode === 'cowork'){
+    feed({ who:'win', text:'All ' + R.tasks.length + ' work items resolved in ' + fmtMin(R.t * RATE.cowork) + ' (simulated). ' + R.acts + ' agent actions, 100% with an audit record. ' + R.hours.toFixed(1) + ' staff hours saved.' });
+  } else {
+    const missed = R.sc.agencies.filter(a => !R.synced.has(a));
+    feed({ who:'man', text:'Manual response closed after ' + fmtMin(R.t * RATE.manual) + ' (simulated). Audit coverage ' + res.aud + '%.' + (missed.length ? ' Never looped in: ' + missed.join(', ') + '.' : '') });
+  }
+  announce(R.sc.title + ' complete. Mean response ' + fmtMin(m.mrt) + ', audit coverage ' + res.aud + ' percent.');
+  updateCmp();
+}
+function metr(){
+  if (!run) return null; const rate = RATE[run.mode], ts = run.tasks;
+  const mrt = ts.reduce((s, t) => s + (t.td !== null ? t.td : run.t) * rate, 0) / ts.length;
+  return { mrt, aud: run.acts ? Math.round(run.aud / run.acts * 100) : null, sync: run.synced.size, tot: run.sc.agencies.length };
+}
+function satTarget(m){
+  if (!run || (run.done && run.t - run.doneT > 14)) return 91;
+  if (run.mode === 'manual'){ const st = run.tasks.reduce((s, t) => s + (t.td === null ? t.stack : 0), 0); return clamp(91 - m.mrt * .17 - st * 1.1 - run.gaps * 2.2, 48, 91); }
+  const open = run.tasks.filter(t => t.td === null).length; return run.done ? 95 : 91 - open * .9;
+}
+const fmtMin = v => v < 10 ? v.toFixed(1) + ' min' : Math.round(v) + ' min';
+function lmState(id){
+  if (!run) return { s:'ok' };
+  const ts = run.tasks.filter(t => t.lm === id); if (!ts.length) return { s:'ok' };
+  if (run.done && run.t - run.doneT > 10) return { s:'ok' };
+  const gap = run.mode === 'manual' && ts.some(t => t.td !== null && !t.audit);
+  if (ts.every(t => t.td !== null)) return { s:'resolved', gap, ts };
+  const stack = Math.max.apply(null, ts.map(t => t.td === null ? t.stack : 0));
+  if (ts.some(t => t.state === 'working')) return { s:'working', stack, gap, ts };
+  return { s:'open', stack, gap, ts };
+}
+function stateLabel(st){ return st.s === 'ok' ? 'Nominal' : st.s === 'open' ? (st.stack >= 3 ? 'Alerts stacking' : 'Alert open') : st.s === 'working' ? (run && run.mode === 'manual' ? 'Manual handling' : 'Agent working') : (st.gap ? 'Resolved with audit gap' : 'Resolved'); }
+function stateColor(st){ if (st.s === 'open') return st.stack >= 3 ? PAL.red : PAL.amber; if (st.s === 'working') return run && run.mode === 'manual' ? PAL.amber : PAL.violet; if (st.s === 'resolved') return st.gap ? PAL.red : PAL.em; return PAL.cyan; }
+function taskDoneLm(lm){ if (!run) return false; const ts = run.tasks.filter(t => t.lm === lm); return ts.length > 0 && ts.every(t => t.td !== null); }
+const inRun = id => !!run && run.sc.id === id && !(run.done && run.t - run.doneT > 10);
+let ST = {};
+
+function update(dt){
+  TT += dt;
+  if (run){
+    const ds = dt * run.speed; run.t += ds;
+    while (run.evi < run.ev.length && run.ev[run.evi].t <= run.t){ const e = run.ev[run.evi++]; e.fn(); }
+    if (run.mode === 'manual' && !run.done){ run.stackT -= ds; if (run.stackT <= 0){ run.stackT = 2.4; run.tasks.forEach(t => { if (t.state === 'open'){ t.stack = Math.min(5, t.stack + 1); if (t.stack === 3 && !run.stackFeed[t.lm]){ run.stackFeed[t.lm] = 1; feed({ who:'gap', text:'Duplicate tickets stacking at ' + LM[t.lm].name + ': 3 escalations, no owner yet.' }); chime('thud'); } } }); } }
+    if (run.gapFlash > 0) run.gapFlash -= dt;
+  }
+  const tr = run ? run.tasks.find(t => t.lm === 'transit') : null;
+  stall = inRun('rail') && !!tr && tr.td === null && !(run.mode === 'cowork' && tr.state === 'working');
+  bridgeOn = inRun('rail') && tr && (tr.td !== null || (run.mode === 'cowork' && tr.state === 'working')) ? 1 : 0;
+  flowT = (inRun('rail') || inRun('crowd')) && tr && tr.td === null ? .3 : 1;
+  crowdT = inRun('crowd') ? (run.mode === 'cowork' ? (taskDoneLm('transit') && taskDoneLm('univ') ? .35 : 1) : (run.done ? .5 : 1)) : 0;
+  crowd = lerp(crowd, crowdT, 1 - Math.exp(-dt * .8));
+  const storm = inRun('storm') && !run.done;
+  const sfT = snowOn ? (storm ? 1 : .45) : 0; snowFall = RM ? sfT : lerp(snowFall, sfT, 1 - Math.exp(-dt * 1.2));
+  const saT = snowOn ? (storm ? 1 : .6) : 0; snowAcc = RM ? saT : (snowAcc < saT ? Math.min(saT, snowAcc + dt * .06) : Math.max(saT, snowAcc - dt * .06));
+  const nl = Math.round(snowAcc * 5) / 5; if (nl !== SNOWL){ SNOWL = nl; needRebuild = true; }
+  updateTraffic(dt);
+  const m = metr(); satDisp = lerp(satDisp, satTarget(m), 1 - Math.exp(-dt * 1.3)); hoursDisp = lerp(hoursDisp, hoursTotal, 1 - Math.exp(-dt * 2.5)); if (Math.abs(hoursDisp - hoursTotal) < .05) hoursDisp = hoursTotal;
+  LM_IDS.forEach(id => { ST[id] = lmState(id); });
+  if (tour.on && run && run.done && run.t - run.doneT > 3.5) tourStep();
+  uiTick(dt, m);
+}
+
+/* ================= Overlay drawing ================= */
+const FONT = '600 11px "Segoe UI", system-ui, -apple-system, sans-serif';
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
+function pillAt(c, x, y, text, fg, border, align){
+  c.font = FONT; const w = c.measureText(text).width + 14, h = 19, x0 = align === 'c' ? x - w / 2 : x;
+  rr(c, x0, y - h / 2, w, h, 9.5); c.fillStyle = PAL.panel; c.fill(); c.lineWidth = 1; c.strokeStyle = border; c.stroke();
+  c.fillStyle = fg; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(text, x0 + 7, y + .5); return w;
+}
+const anchor = id => P(LM[id].a[0], LM[id].a[1], LM[id].top);
+const EOC = () => P(12, 12, 112);
+function curve(a, b){ const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a, [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 30 - d * .28], b]; }
+function qpt(q, t){ const u = 1 - t; return [u*u*q[0][0] + 2*u*t*q[1][0] + t*t*q[2][0], u*u*q[0][1] + 2*u*t*q[1][1] + t*t*q[2][1]]; }
+function strokeCurve(c, q, t0, t1, col, w, a){ c.strokeStyle = css(hex(col), a); c.lineWidth = w; c.beginPath(); const N = 30; for (let i = 0; i <= N; i++){ const p = qpt(q, t0 + (t1 - t0) * i / N); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke(); }
+function groundFx(c){
+  c.save(); if (PAL.glow) c.globalCompositeOperation = 'lighter';
+  LM_IDS.forEach(id => {
+    const st = ST[id]; if (!st || st.s === 'ok') return;
+    const L = LM[id], p = P(L.c[0], L.c[1], 0), rx = L.rad * HW0 * K * 1.41, ry = rx / 2, col = hex(stateColor(st));
+    if (st.s === 'resolved'){ const fade = run.done ? clamp(1 - (run.t - run.doneT - 7) / 3, 0, 1) : 1; c.fillStyle = css(col, .10 * fade); c.beginPath(); c.ellipse(p[0], p[1], rx, ry, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = css(col, .7 * fade); c.lineWidth = 1.6; c.stroke(); return; }
+    const n = st.s === 'open' ? 1 + Math.min(st.stack || 0, 4) : 1;
+    for (let i = 0; i < n; i++){
+      const ph = RM ? .5 : ((TT * (st.s === 'open' ? .6 : .35) + i / n) % 1), s = .55 + ph * .6;
+      c.strokeStyle = css(col, (1 - ph) * .85); c.lineWidth = st.s === 'working' ? 2.2 : 1.8; c.beginPath(); c.ellipse(p[0], p[1], rx * s, ry * s, 0, 0, Math.PI * 2); c.stroke();
+    }
+    if (st.s === 'working'){ c.setLineDash([6, 6]); c.lineDashOffset = RM ? 0 : -TT * 30; c.strokeStyle = css(col, .9); c.lineWidth = 2; c.beginPath(); c.ellipse(p[0], p[1], rx * .9, ry * .9, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); }
+    c.fillStyle = css(col, st.stack >= 3 ? .14 : .08); c.beginPath(); c.ellipse(p[0], p[1], rx * .9, ry * .9, 0, 0, Math.PI * 2); c.fill();
+  });
+  c.restore();
+  if (crowd > .02){
+    const r = rng(311), n = Math.round(170 * crowd), cols = [[30,50,110],[240,190,60],[235,240,248],[120,40,60]];
+    for (let i = 0; i < n; i++){
+      const zone = r(); let x, y;
+      if (zone < .55){ x = 1.8 + r() * 2.8; y = 1.8 + r() * 2.8; } else if (zone < .8){ x = 17.6 + r() * 5.8; y = 21.62 + r() * .5; } else { x = 16.85 + r() * .25; y = 17.2 + r() * 6.5; }
+      const j = RM ? 0 : Math.sin(TT * 1.7 + i) * .04; const p = P(x + j, y - j, 0), cc = cols[i % 4];
+      c.fillStyle = css(LT.dark ? mix(cc, [255,255,255], .2) : cc); c.fillRect(p[0] - 1.1 * K, p[1] - 3.2 * K, 2.2 * K, 3.2 * K);
+    }
+  }
+}
+function overlay(c){
+  const glow = PAL.glow;
+  [hoverLm, focusLm, selLm].filter((v, i, a) => v && a.indexOf(v) === i).forEach(id => {
+    const b = LM[id].box, x = b[0], y = b[1], w = b[2], d = b[3], h = b[4];
+    c.save(); c.setLineDash([5, 4]); c.strokeStyle = css(hex(PAL.cyan), .9); c.lineWidth = 1.4;
+    const pts = [[x,y+d,0],[x+w,y+d,0],[x+w,y,0]]; c.beginPath(); pts.forEach((q, i) => { const p = P(q[0], q[1], q[2]); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.stroke();
+    const top = [P(x,y,h), P(x+w,y,h), P(x+w,y+d,h), P(x,y+d,h)]; c.beginPath(); top.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke();
+    [[x,y+d],[x+w,y+d],[x+w,y]].forEach(q => { const a = P(q[0], q[1], 0), e = P(q[0], q[1], h); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(e[0], e[1]); c.stroke(); });
+    c.restore();
+  });
+  if (LT.dark) beacons.forEach((b, i) => { if (RM || Math.sin(TT * 3 + i) > .2){ const p = P(b[0], b[1], b[2]); glowDot(c, p, 8 * K + 2, [255,60,80], .7); } });
+  const vp = P(20.5, 11.4, 80), vs = ST.vault, purBusy = run && run.tasks.some(t => t.ag === 'pur' && (t.state === 'working' || t.state === 'travel'));
+  c.save(); const hr = 2.0 * HW0 * K, rot = RM ? 0 : TT * .35, vcol = run && run.gapFlash > 0 && Math.sin(TT * 14) > 0 ? hex(PAL.red) : hex(PAL.violet);
+  c.strokeStyle = css(vcol, purBusy || (run && run.gapFlash > 0) ? .95 : .45); c.lineWidth = purBusy ? 2 : 1.3; c.beginPath();
+  for (let i = 0; i <= 6; i++){ const an = rot + i * Math.PI / 3, px = vp[0] + Math.cos(an) * hr, py = vp[1] + Math.sin(an) * hr * .5; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); c.restore();
+  if (run){
+    c.save(); if (glow) c.globalCompositeOperation = 'lighter';
+    if (run.mode === 'cowork'){
+      const o = EOC();
+      run.tasks.forEach(t => {
+        if (t.tb === null) return; const col = agColor(t.ag);
+        if (t.lm === 'hall'){ const p = anchor('hall'), rr2 = 24 + t.i * 4, fade = t.td !== null ? clamp(1 - (run.t - t.td) / 1.5, 0, 1) : 1; if (fade <= 0) return; c.strokeStyle = css(hex(col), .85 * fade); c.lineWidth = 2; c.beginPath(); c.ellipse(p[0], p[1] + 4, rr2, rr2 * .45, 0, 0, Math.PI * 2); c.stroke(); if (!RM){ const an = TT * 2 + t.i; glowDot(c, [p[0] + Math.cos(an) * rr2, p[1] + 4 + Math.sin(an) * rr2 * .45], 7, hex(col), .95 * fade); } return; }
+        const q = curve(o, anchor(t.lm)), pr = t.ta === null ? clamp((run.t - t.tb) / .85, 0, 1) : 1, fade = t.td !== null ? clamp(1 - (run.t - t.td) / 1.5, 0, 1) : 1;
+        if (fade <= 0) return;
+        strokeCurve(c, q, 0, pr, col, 7, .16 * fade); strokeCurve(c, q, 0, pr, col, 2, .95 * fade);
+        if (pr < 1){ glowDot(c, qpt(q, pr), 11, hex(col), .95); }
+        else if (t.td === null && !RM){ for (let k = 0; k < 3; k++){ glowDot(c, qpt(q, (TT * .7 + k / 3) % 1), 6, hex(col), .9); } }
+      });
+      if (run.sc.id === 'foia' && !run.done) ['hall','univ','med','grid'].forEach((src, si) => { const tk = run.tasks.find(t => t.lm === src); if (!tk || tk.state !== 'working') return; const q = curve(anchor(src), anchor('vault')); for (let k = 0; k < 4; k++){ const p = qpt(q, RM ? k / 4 : (TT * .45 + k / 4 + si * .13) % 1); c.fillStyle = css(hex(agColor('com')), .9); c.fillRect(p[0] - 3, p[1] - 4, 6, 8); } });
+    } else if (run.packet){
+      const pk = run.packet, pr = clamp((run.t - pk.t0) / (pk.t1 - pk.t0), 0, 1), pts = pk.path; let tot = 0; const seg = [];
+      for (let i = 1; i < pts.length; i++){ const l = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); seg.push(l); tot += l; }
+      const posAt = f => { let dist = f * tot; for (let i = 0; i < seg.length; i++){ if (dist <= seg[i] || i === seg.length - 1){ const u = seg[i] ? clamp(dist / seg[i], 0, 1) : 1; return P(lerp(pts[i][0], pts[i+1][0], u), lerp(pts[i][1], pts[i+1][1], u), 6); } dist -= seg[i]; } return P(pts[0][0], pts[0][1], 6); };
+      for (let k = 1; k <= 6; k++){ const f = pr - k * .03; if (f > 0){ const p = posAt(f); c.fillStyle = css(hex(PAL.amber), .5 - k * .07); c.beginPath(); c.arc(p[0], p[1], 2.2, 0, Math.PI * 2); c.fill(); } }
+      const p = posAt(pr); glowDot(c, p, 16, hex(PAL.amber), .5);
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = PAL.amber; c.fillRect(p[0] - 7, p[1] - 5, 14, 10); c.strokeStyle = glow ? '#1b0d00' : '#ffffff'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(p[0] - 7, p[1] - 5); c.lineTo(p[0], p[1] + 1); c.lineTo(p[0] + 7, p[1] - 5); c.stroke();
+      pillAt(c, p[0] + 12, p[1] - 12, 'Email ' + pk.k + ' of ' + run.tasks.length, PAL.amber, css(hex(PAL.amber), .6));
+    }
+    if (inRun('phish')){
+      const med = run.tasks.find(t => t.lm === 'med' && t.i === 1) || run.tasks.find(t => t.lm === 'med');
+      if (med && med.td === null){ ['univ','hall'].forEach((dst, k) => { const q = curve(anchor('med'), anchor(dst)); c.setLineDash([4, 6]); strokeCurve(c, q, 0, 1, PAL.red, 1.6, .7); c.setLineDash([]); if (!RM) glowDot(c, qpt(q, (TT * .5 + k * .5) % 1), 8, hex(PAL.red), .9); }); }
+      else if (med && run.mode === 'cowork'){ const p = P(20.2, 3.0, 40), rx = 3.4 * HW0 * K, fade = clamp((run.t - med.td) / .8, 0, 1); const g = c.createRadialGradient(p[0], p[1] - 30 * K, 10, p[0], p[1], rx); g.addColorStop(0, css(hex(PAL.violet), 0)); g.addColorStop(.8, css(hex(PAL.violet), .12 * fade)); g.addColorStop(1, css(hex(PAL.violet), .35 * fade)); c.fillStyle = g; c.beginPath(); c.ellipse(p[0], p[1], rx, rx * .95, 0, Math.PI, 0); c.ellipse(p[0], p[1], rx, rx * .5, 0, 0, Math.PI); c.fill(); }
+    }
+    c.restore();
+  }
+  const mobile = mqMobile.matches, showLabels = K >= .5 && !mobile;
+  LM_IDS.forEach(id => {
+    const L = LM[id], st = ST[id] || { s:'ok' }, p = anchor(id), col = stateColor(st), r = clamp(K * 14, 9, 13), hot = id === hoverLm || id === focusLm || id === selLm;
+    const roof = P(L.a[0], L.a[1], L.top - 12); c.strokeStyle = css(hex(col), .55); c.lineWidth = 1; c.beginPath(); c.moveTo(roof[0], roof[1]); c.lineTo(p[0], p[1] + r); c.stroke();
+    if (st.s === 'open' || st.s === 'working'){ c.save(); if (glow) c.globalCompositeOperation = 'lighter'; const ph = RM ? .4 : (TT * .9) % 1; c.strokeStyle = css(hex(col), (1 - ph) * .9); c.lineWidth = 2; c.beginPath(); c.arc(p[0], p[1], r + 3 + ph * 16, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    if (glow) glowDot(c, p, r * 2.4, hex(col), hot ? .45 : .22);
+    c.beginPath(); c.arc(p[0], p[1], r + (hot ? 2 : 0), 0, Math.PI * 2); c.fillStyle = PAL.panel; c.fill(); c.lineWidth = 2; c.strokeStyle = col; c.stroke();
+    c.fillStyle = st.s === 'ok' ? PAL.text : col; c.font = '700 ' + Math.round(r * 1.05) + 'px "Segoe UI", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(st.s === 'resolved' && !st.gap ? '\u2713' : String(L.n), p[0], p[1] + .5);
+    if (st.stack >= 2 && run && run.mode === 'manual'){ const bx = p[0] + r * .9, by = p[1] - r * .9; c.beginPath(); c.arc(bx, by, 8, 0, Math.PI * 2); c.fillStyle = PAL.red; c.fill(); c.fillStyle = '#fff'; c.font = '700 9px "Segoe UI", system-ui, sans-serif'; c.fillText('\u00d7' + st.stack, bx, by + .5); }
+    if (st.gap){ const bx = p[0] - r * .9, by = p[1] - r * .9; c.beginPath(); c.arc(bx, by, 7, 0, Math.PI * 2); c.fillStyle = PAL.red; c.fill(); c.fillStyle = '#fff'; c.font = '800 10px "Segoe UI", system-ui, sans-serif'; c.fillText('!', bx, by + .5); }
+    if (showLabels || hot){
+      pillAt(c, p[0] + r + 6, p[1], L.short, PAL.text, hot ? PAL.cyan : css(hex(col), .45));
+      if (st.s !== 'ok' && run){
+        const wk = (st.ts || []).find(t => t.td === null);
+        let txt = stateLabel(st), fg = col;
+        if (wk && run.mode === 'cowork' && (wk.state === 'working' || wk.state === 'travel')){ txt = AG[wk.ag].name; fg = agColor(wk.ag); }
+        else if (wk && run.mode === 'manual'){ txt = wk.state === 'working' ? 'Handling by phone' : wk.state === 'travel' ? 'Email in transit' : 'Waiting in queue'; }
+        pillAt(c, p[0] + r + 6, p[1] + 22, txt, fg, css(hex(fg), .5));
+      }
+    }
+  });
+  for (let i = floats.length - 1; i >= 0; i--){
+    const f = floats[i], age = (TT - f.t0) / f.dur; if (age >= 1){ floats.splice(i, 1); continue; }
+    const p = anchor(f.lm), y = p[1] - 30 - age * 34; c.globalAlpha = age < .15 ? age / .15 : 1 - Math.max(0, age - .6) / .4;
+    pillAt(c, p[0], y, f.text, f.col, f.col, 'c'); c.globalAlpha = 1;
+  }
+}
+function draw(dt){
+  const c = ctx; c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (baseCv) c.drawImage(baseCv, 0, 0, VW, VH);
+  groundFx(c); drawScene(c); overlay(c); drawSnow(c, dt);
+}
+function hitTest(x, y){
+  let best = null, bk = -1;
+  for (const id of LM_IDS){ const p = anchor(id); if (Math.hypot(x - p[0], y - p[1]) < 18) return id; }
+  for (const id of LM_IDS){
+    const b = LM[id].box, bx = b[0], by = b[1], w = b[2], d = b[3], h = b[4];
+    const poly = [P(bx,by,h), P(bx+w,by,h), P(bx+w,by,0), P(bx+w,by+d,0), P(bx,by+d,0), P(bx,by+d,h)];
+    let inside = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){ const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside; }
+    if (inside){ const k = bx + by + w + d; if (k > bk){ bk = k; best = id; } }
+  }
+  return best;
+}
+/* ================= UI: feed & artifacts ================= */
+const feedList = $('feedList'), liveEl = $('live');
+const WHO = { orch:{ n:'EOC Orchestrator', c:'ag-tra' }, man:{ n:'Manual desk', c:'ag-man' }, gap:{ n:'Audit gap', c:'ag-gap' }, sys:{ n:'Incident signal', c:'ag-sys' }, win:{ n:'Outcome', c:'ag-fac' } };
+function announce(t){ liveEl.textContent = ''; window.setTimeout(() => { liveEl.textContent = t; }, 30); }
+function feedSep(text){ const li = document.createElement('li'); li.className = 'fi sep'; li.textContent = text; feedList.prepend(li); trimFeed(); }
+function trimFeed(){ while (feedList.children.length > 90) feedList.lastElementChild.remove(); }
+function feed(o){
+  const li = document.createElement('li'), who = AG[o.who] ? { n:AG[o.who].name, c:AG[o.who].cls } : WHO[o.who];
+  li.className = 'fi' + (o.who === 'gap' ? ' gap' : o.who === 'man' ? ' manual' : o.who === 'win' ? ' win' : '');
+  let h = '<div class="fi-h"><span class="chip ' + who.c + '">' + esc(who.n) + '</span><time>' + esc(nowClock()) + '</time></div><p>' + esc(o.text) + '</p>';
+  if (o.art) h += '<button type="button" class="art-btn" data-art="' + o.art.id + '"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>' + esc(o.art.def.title) + '</span><em>Open<span class="sr-only"> ' + esc(o.art.def.kind) + '</span></em></button>';
+  li.innerHTML = h; feedList.prepend(li); trimFeed();
+}
+function addArtifact(t){
+  const def = t.art === 'audit' ? auditDef(run.sc, run) : t.art;
+  const a = { id:'a' + (++artSeq), def, ag:t.ag, lm:t.lm, sc:run.sc, time:nowClock() };
+  artifacts.push(a); t.artObj = a; $('feedCount').textContent = artifacts.length + (artifacts.length === 1 ? ' artifact' : ' artifacts'); return a;
+}
+function cell(x){ return x && typeof x === 'object' ? '<span class="pill ' + x.p + '">' + esc(x.t) + '</span>' : esc(x); }
+function renderDef(def){
+  let h = def.lead ? '<p class="lead">' + esc(def.lead) + '</p>' : '';
+  def.blocks.forEach(b => {
+    const t = b[0], v = b[1];
+    if (t === 'h') h += '<h3>' + esc(v) + '</h3>';
+    else if (t === 'p') h += '<p>' + esc(v) + '</p>';
+    else if (t === 'kv') h += '<dl class="kv">' + v.map(q => '<div><dt>' + esc(q[0]) + '</dt><dd>' + esc(q[1]) + '</dd></div>').join('') + '</dl>';
+    else if (t === 'table'){ const num = b[3] || []; h += '<div class="tw"><table><thead><tr>' + v.map((x, i) => '<th scope="col"' + (num.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' + b[2].map(row => '<tr>' + row.map((x, i) => '<td' + (num.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + cell(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
+    else if (t === 'checks') h += '<ul class="checks">' + v.map(q => '<li><span class="bx ' + (q[0] === 'done' ? 'done' : 'human') + '" aria-hidden="true">' + (q[0] === 'done' ? '\u2713' : '!') + '</span><span>' + (q[0] === 'done' ? '<span class="sr-only">Completed: </span>' : '<strong>Human approval:</strong> ') + esc(q[1]) + '</span></li>').join('') + '</ul>';
+    else if (t === 'lang') h += '<div class="lang">' + v.map(q => '<div lang="' + esc(q[1]) + '"><b lang="en">' + esc(q[0]) + '</b>' + esc(q[2]) + '</div>').join('') + '</div>';
+  });
+  return h;
+}
+function defText(a){
+  const d = a.def, out = [d.kind.toUpperCase(), d.title, LM[a.lm].name + ' · ' + a.sc.date + ' ' + a.time + ' · ' + AG[a.ag].name, 'FICTIONAL DEMO DATA', ''];
+  if (d.lead) out.push(d.lead, '');
+  d.blocks.forEach(b => {
+    const t = b[0], v = b[1], txt = x => x && typeof x === 'object' ? x.t : String(x);
+    if (t === 'h') out.push('', v.toUpperCase());
+    else if (t === 'p') out.push(v);
+    else if (t === 'kv') v.forEach(q => out.push(q[0] + ': ' + q[1]));
+    else if (t === 'table'){ out.push(v.join(' | ')); b[2].forEach(r => out.push(r.map(txt).join(' | '))); }
+    else if (t === 'checks') v.forEach(q => out.push((q[0] === 'done' ? '[x] ' : '[ ] Human approval: ') + q[1]));
+    else if (t === 'lang') v.forEach(q => out.push(q[0] + ': ' + q[2]));
+  });
+  return out.join('\n');
+}
+const artModal = $('artModal'), infoModal = $('infoModal'); let openerEl = null, curArt = null;
+function openArtifact(id){
+  const a = artifacts.find(x => x.id === id); if (!a) return; curArt = a; openerEl = document.activeElement;
+  $('artTitle').textContent = a.def.title;
+  $('artSub').textContent = a.def.kind + ' · ' + LM[a.lm].name + ' · ' + a.sc.date + ', ' + a.time;
+  $('artMeta').innerHTML = '<span class="chip ' + AG[a.ag].cls + '">' + esc(AG[a.ag].name) + '</span>' + (a.def.pills || []).map(p => '<span class="pill ' + p.p + '">' + esc(p.t) + '</span>').join('');
+  $('artBody').innerHTML = renderDef(a.def);
+  $('artCopy').firstElementChild.textContent = 'Copy text';
+  showDlg(artModal);
+}
+function showDlg(d){ if (typeof d.showModal === 'function'){ if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+function closeDlg(d){ if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+[artModal, infoModal].forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d || (e.target.closest && e.target.closest('[data-close]'))) closeDlg(d); });
+  d.addEventListener('close', () => { if (openerEl && document.body.contains(openerEl) && typeof openerEl.focus === 'function') openerEl.focus(); openerEl = null; });
+});
+$('artCopy').addEventListener('click', () => {
+  if (!curArt) return; const text = defText(curArt), lab = $('artCopy').firstElementChild;
+  const ok = () => { lab.textContent = 'Copied'; announce('Artifact text copied.'); }, fail = () => { lab.textContent = 'Copy unavailable'; };
+  const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; artModal.appendChild(ta); ta.select(); const r = document.execCommand && document.execCommand('copy'); ta.remove(); r ? ok() : fail(); } catch (e) { fail(); } };
+  try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
+});
+feedList.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-art]'); if (b) openArtifact(b.dataset.art); });
+$('btnClear').addEventListener('click', () => { feedList.innerHTML = ''; announce('Feed cleared. Artifacts remain available from each landmark inspector.'); });
+$('btnInfo').addEventListener('click', () => { openerEl = document.activeElement; showDlg(infoModal); });
+
+/* ================= UI: inspector ================= */
+const ins = $('inspector'), inBody = $('inBody');
+const fmtN = n => Math.round(n).toLocaleString('en-US'), jit = n => Math.round(Math.random() * n);
+const TEL = {
+  hall:[['EOC level', () => run && !run.done ? 'Level 2 · Partial' : 'Level 4 · Monitoring'], ['Open work items', () => run && !run.done ? String(run.tasks.filter(t => t.td === null).length) : '0'], ['Staff on shift', () => String(44 + jit(4))], ['Agents active', () => String(run && run.mode === 'cowork' ? run.tasks.filter(t => t.state === 'working' || t.state === 'travel').length : 0)]],
+  univ:[['People on campus', () => fmtN(inRun('crowd') ? 9600 + jit(400) : 4100 + jit(200))], ['Campus load', () => inRun('storm') ? (taskDoneLm('univ') ? '5.7 MW (curtailed)' : '6.8 MW') : (5.9 + Math.random() * .3).toFixed(1) + ' MW'], ['Shuttle headway', () => (inRun('rail') || inRun('crowd')) ? (taskDoneLm('univ') ? '6 min' : '14 min') : '7 min'], ['Safety calls / h', () => String(inRun('crowd') ? 9 + jit(4) : 2 + jit(2))]],
+  med:[['Bed occupancy', () => (86 + jit(3)) + '%'], ['ED wait', () => ((inRun('storm') || inRun('crowd')) ? 41 + jit(6) : 28 + jit(5)) + ' min'], ['Generator fuel', () => '92 h'], ['Endpoints isolated', () => inRun('phish') && run.tasks[1].td !== null ? '2' : '0']],
+  transit:[['Rail headway', () => inRun('rail') ? (taskDoneLm('transit') || bridgeOn ? 'Bus bridge · 5 min' : 'Suspended') : inRun('crowd') ? (taskDoneLm('transit') ? '4 min' : '8 min') : '6 min'], ['Riders / h', () => fmtN(inRun('crowd') ? 7400 + jit(300) : inRun('rail') ? 3900 + jit(200) : 2600 + jit(200))], ['On-time', () => ((inRun('rail') || inRun('crowd')) && !taskDoneLm('transit') ? 61 + jit(5) : 93 + jit(3)) + '%'], ['Bus bridge', () => bridgeOn ? '8 shuttles live' : 'Standby']],
+  grid:[['Feeder 7 load', () => inRun('storm') ? (taskDoneLm('grid') ? '91%' : '96%') : (68 + jit(4)) + '%'], ['Battery charge', () => inRun('storm') ? (taskDoneLm('grid') ? '61%' : '68%') : '82%'], ['Solar output', () => LIGHTING === 'daylight' ? (inRun('storm') ? '0.3 MW' : '1.8 MW') : '0.0 MW'], ['Islanded sites', () => inRun('storm') && taskDoneLm('med') ? '1 ready' : '0']],
+  vault:[['Audit events (24 h)', () => fmtN(18240 + (run ? run.acts : 0) + jit(30))], ['DLP policies', () => '38 active'], ['Records on hold', () => inRun('foia') && run.tasks[0].td !== null ? '312' : '0'], ['Labeled items', () => '97.4%']]
+};
+let insArtCount = -1;
+function openInspector(id, focus){
+  selLm = id; const L = LM[id];
+  $('inTitle').textContent = L.n + '. ' + L.name; $('inTag').textContent = L.tag;
+  const rel = SC.filter(s => s.tasks.some(t => t.lm === id));
+  inBody.innerHTML = '<p class="in-desc">' + esc(L.desc) + '</p><span class="in-status" id="inStatus"></span><dl class="tele" id="inTele"></dl>' +
+    '<div class="in-sec">Agents on site</div><ul class="in-list" id="inAgents"></ul><div class="in-sec">Artifacts from here</div><div id="inArts"></div>' +
+    '<div class="in-sec">Trigger a related scenario</div><div class="in-list">' + rel.map(s => '<button type="button" class="btn" data-sc="' + s.id + '">' + s.key + '. ' + esc(s.title) + '</button>').join('') + '</div>';
+  insArtCount = -1; ins.hidden = false; refreshInspector(); markNav();
+  if (focus) $('inTitle').focus();
+}
+function closeInspector(){ const had = selLm; ins.hidden = true; selLm = null; markNav(); if (had){ const nb = document.querySelector('#lmnav [data-lm="' + had + '"]'); if (nb && ins.contains(document.activeElement)) nb.focus(); } }
+function refreshInspector(){
+  if (!selLm) return; const st = ST[selLm] || lmState(selLm), col = stateColor(st);
+  const s = $('inStatus'); s.innerHTML = '<span class="sd ' + (st.s === 'ok' ? 'ok' : st.s) + '" aria-hidden="true" style="background:' + col + ';box-shadow:0 0 7px ' + col + '"></span>' + esc(stateLabel(st));
+  $('inTele').innerHTML = TEL[selLm].map(q => '<div><dt>' + esc(q[0]) + '</dt><dd>' + esc(q[1]()) + '</dd></div>').join('');
+  const ts = run ? run.tasks.filter(t => t.lm === selLm) : [];
+  $('inAgents').innerHTML = ts.length ? ts.map(t => {
+    const who = run.mode === 'cowork' ? AG[t.ag] : { name:'Manual desk', cls:'ag-man' };
+    const state = t.td !== null ? 'Done' : t.state === 'working' ? (run.mode === 'cowork' ? 'Working' : 'Handling') : t.state === 'travel' ? (run.mode === 'cowork' ? 'Dispatching' : 'Email in transit') : 'Queued';
+    return '<li><span class="chip ' + who.cls + '">' + esc(who.name) + ' · ' + state + '</span><div style="margin-top:4px">' + esc(run.mode === 'cowork' ? t.act : t.man) + '</div></li>'; }).join('') : '<li class="in-empty">No active work at this landmark.</li>';
+  const arts = artifacts.filter(a => a.lm === selLm);
+  if (arts.length !== insArtCount){ insArtCount = arts.length;
+    $('inArts').innerHTML = arts.length ? arts.slice(-6).reverse().map(a => '<button type="button" class="art-btn" data-art="' + a.id + '"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>' + esc(a.def.title) + '</span><em>Open</em></button>').join('') : '<p class="in-empty">Run a scenario in Cowork mode to generate artifacts here.</p>'; }
+}
+$('inClose').addEventListener('click', closeInspector);
+inBody.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-art]'); if (a){ openArtifact(a.dataset.art); return; } const s = e.target.closest && e.target.closest('[data-sc]'); if (s) startScenario(s.dataset.sc); });
+
+/* ================= UI: nav, scenarios, roster ================= */
+const lmnav = $('lmnav');
+lmnav.innerHTML = LM_IDS.map(id => '<button type="button" data-lm="' + id + '"><span class="sd ok" aria-hidden="true"></span>' + esc(LM[id].short) + '</button>').join('');
+lmnav.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-lm]'); if (b) openInspector(b.dataset.lm, true); });
+function markNav(){ lmnav.querySelectorAll('[data-lm]').forEach(b => b.setAttribute('aria-current', String(b.dataset.lm === selLm))); }
+const scNav = $('scenarios');
+scNav.innerHTML = SC.map(s => '<button type="button" class="sc" data-sc="' + s.id + '" aria-pressed="false" aria-keyshortcuts="' + s.key + '"><span class="n" aria-hidden="true">' + s.key + '</span><span class="sc-b"><span class="t">' + esc(s.title) + '</span><span class="d">' + esc(s.desc) + '</span><span class="tags" aria-hidden="true">' + s.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</span></span></button>').join('');
+scNav.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sc]'); if (b) startScenario(b.dataset.sc); });
+const roster = $('roster');
+roster.innerHTML = Object.keys(AG).map(k => '<span class="chip ' + AG[k].cls + '" data-ag="' + k + '"><span class="sd" aria-hidden="true"></span>' + esc(AG[k].name) + '</span>').join('');
+
+/* ================= UI: HUD & banner ================= */
+const els = {}; ['v-mrt','b-mrt','s-mrt','tr-mrt','v-ag','b-ag','s-ag','tr-ag','v-sat','b-sat','s-sat','tr-sat','v-aud','b-aud','s-aud','tr-aud','v-hrs','b-hrs','s-hrs','tr-hrs','bMode','bTitle','bSub','bProg','banner','cmp'].forEach(id => { els[id] = $(id); });
+const setT = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+const setW = (el, v) => { const s = clamp(v, 0, 100).toFixed(1) + '%'; if (el.style.width !== s) el.style.width = s; };
+const setC = (el, v) => { if (el.className !== v) el.className = v; };
+const toneCol = t => t === 'good' ? 'var(--emerald)' : t === 'warn' ? 'var(--amber)' : t === 'bad' ? 'var(--red)' : 'var(--cyan)';
+let uiAcc = 1, insAcc = 0;
+function uiTick(dt, m){
+  uiAcc += dt; insAcc += dt;
+  if (insAcc > 1){ insAcc = 0; if (selLm) refreshInspector(); }
+  if (uiAcc < .1) return; uiAcc = 0;
+  const manual = run && run.mode === 'manual';
+  if (!m){ setT(els['v-mrt'], '--'); setT(els['s-mrt'], 'Awaiting incident'); setW(els['b-mrt'], 0); setT(els['tr-mrt'], ''); }
+  else { const tone = manual ? (m.mrt > 45 ? 'bad' : 'warn') : 'good'; setT(els['v-mrt'], fmtMin(m.mrt)); setC(els['v-mrt'], 'm-val tone-' + tone); setW(els['b-mrt'], m.mrt / 140 * 100); els['b-mrt'].style.background = toneCol(tone);
+    setT(els['s-mrt'], manual ? 'Sequential hand-offs · simulated' : 'Parallel agent dispatch · simulated');
+    const o = results[run.sc.id] && results[run.sc.id][manual ? 'cowork' : 'manual'];
+    setT(els['tr-mrt'], o && run.done ? (manual ? '\u25b2 ' + (m.mrt / Math.max(.1, o.mrt)).toFixed(0) + '\u00d7 slower' : '\u25bc ' + (o.mrt / Math.max(.1, m.mrt)).toFixed(0) + '\u00d7 faster') : (run.done ? '' : manual ? '\u25b2 climbing' : '\u25bc parallel')); setC(els['tr-mrt'], 'm-trend tone-' + tone); }
+  if (!m){ setT(els['v-ag'], '6 / 6'); setT(els['s-ag'], 'All landmarks online'); setW(els['b-ag'], 100); els['b-ag'].style.background = toneCol('info'); setT(els['tr-ag'], ''); setC(els['v-ag'], 'm-val'); }
+  else { const f = m.sync / m.tot, tone = f >= 1 ? 'good' : manual ? 'warn' : 'info'; setT(els['v-ag'], m.sync + ' / ' + m.tot); setC(els['v-ag'], 'm-val tone-' + tone); setW(els['b-ag'], f * 100); els['b-ag'].style.background = toneCol(tone);
+    setT(els['s-ag'], run.done && f < 1 ? (m.tot - m.sync) + ' never looped in' : 'Agencies with a shared picture'); setT(els['tr-ag'], f >= 1 ? 'synced' : 'syncing'); setC(els['tr-ag'], 'm-trend tone-' + tone); }
+  const sv = Math.round(satDisp), stone = sv >= 88 ? 'good' : sv >= 75 ? 'warn' : 'bad', dlt = sv - 91;
+  setT(els['v-sat'], sv + '%'); setC(els['v-sat'], 'm-val tone-' + stone); setW(els['b-sat'], (sv - 40) / 60 * 100); els['b-sat'].style.background = toneCol(stone);
+  setT(els['tr-sat'], dlt === 0 ? '' : (dlt > 0 ? '\u25b2 +' : '\u25bc ') + dlt + ' pts'); setC(els['tr-sat'], 'm-trend tone-' + stone);
+  if (!m || m.aud === null){ setT(els['v-aud'], '--'); setC(els['v-aud'], 'm-val'); setW(els['b-aud'], 0); setT(els['s-aud'], run ? 'Waiting for first completed action' : 'Actions with an audit record'); setT(els['tr-aud'], ''); }
+  else { const tone = m.aud >= 100 ? 'good' : m.aud >= 70 ? 'warn' : 'bad'; setT(els['v-aud'], m.aud + '%'); setC(els['v-aud'], 'm-val tone-' + tone); setW(els['b-aud'], m.aud); els['b-aud'].style.background = toneCol(tone);
+    setT(els['s-aud'], run.aud + ' / ' + run.acts + ' actions recorded'); setT(els['tr-aud'], run.gaps ? run.gaps + ' gap' + (run.gaps > 1 ? 's' : '') : 'complete'); setC(els['tr-aud'], 'm-trend tone-' + tone); }
+  setT(els['v-hrs'], hoursDisp.toFixed(1) + ' h'); setC(els['v-hrs'], 'm-val' + (hoursTotal > 0 ? ' tone-good' : '')); setW(els['b-hrs'], hoursDisp / 200 * 100); els['b-hrs'].style.background = toneCol('good');
+  setT(els['s-hrs'], !run ? 'Session total · simulated' : manual ? 'Manual baseline: 0 h saved' : '+' + run.hours.toFixed(1) + ' h this incident'); setT(els['tr-hrs'], hoursTotal > 0 ? 'session' : ''); setC(els['tr-hrs'], 'm-trend tone-good');
+  if (run){
+    const d = run.tasks.filter(t => t.td !== null).length, n = run.tasks.length;
+    setT(els.bMode, manual ? 'Manual' : 'Cowork'); setC(els.bMode, 'b-mode ' + (manual ? 'manual' : 'cowork')); setC(els.banner, 'banner glass' + (manual ? ' manual' : ''));
+    setT(els.bTitle, run.sc.title); setT(els.bSub, run.sc.date + ' · ' + nowClock() + ' · ' + d + '/' + n + ' work items resolved' + (run.done ? ' · complete' : ''));
+    setW(els.bProg, d / n * 100);
+  }
+  roster.querySelectorAll('[data-ag]').forEach(ch => { const busy = !!run && run.mode === 'cowork' && run.tasks.some(t => t.ag === ch.dataset.ag && (t.state === 'working' || t.state === 'travel')); ch.classList.toggle('busy', busy); });
+  lmnav.querySelectorAll('[data-lm]').forEach(b => { const st = ST[b.dataset.lm] || { s:'ok' }, cls = 'sd ' + (st.s === 'ok' ? 'ok' : st.s), dot = b.firstElementChild; if (dot.className !== cls) dot.className = cls; const lab = 'Inspect ' + LM[b.dataset.lm].name + ', ' + stateLabel(st); if (b.getAttribute('aria-label') !== lab) b.setAttribute('aria-label', lab); });
+}
+function updateCmp(){
+  const el = els.cmp; if (!run){ el.textContent = 'Run the same incident in both modes to see a side-by-side comparison.'; return; }
+  const r = results[run.sc.id] || {}, other = run.mode === 'manual' ? 'Copilot Cowork' : 'Manual';
+  if (r.manual && r.cowork){ const x = r.manual.mrt / Math.max(.1, r.cowork.mrt);
+    el.innerHTML = '<strong>' + esc(run.sc.short) + ' comparison:</strong> mean response ' + esc(fmtMin(r.manual.mrt)) + ' \u2192 <strong>' + esc(fmtMin(r.cowork.mrt)) + '</strong> (' + x.toFixed(0) + '\u00d7 faster) · audit ' + r.manual.aud + '% \u2192 <strong>' + r.cowork.aud + '%</strong> · agencies ' + r.manual.sync + '/' + r.manual.tot + ' \u2192 <strong>' + r.cowork.sync + '/' + r.cowork.tot + '</strong> · ' + r.cowork.hours.toFixed(1) + ' staff hours saved.'; }
+  else el.innerHTML = 'Now press <span class="kbd">M</span> or switch to <strong>' + other + '</strong> to rerun <strong>' + esc(run.sc.short) + '</strong> and compare.';
+}
+
+/* ================= Controls ================= */
+function setModeUI(m){
+  MODE = m; document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  document.body.classList.toggle('mode-manual', m === 'manual'); document.body.classList.toggle('mode-cowork', m === 'cowork');
+}
+function setMode(m, user){
+  if (m === MODE) return; if (user) stopTour(); setModeUI(m);
+  if (run) startScenario(run.sc.id, { tour: !user }); else announce((m === 'manual' ? 'Manual Siloed Response' : 'Copilot Cowork Multi-Agent Dispatch') + ' mode selected.');
+}
+document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode, true)));
+function setLighting(l){ LIGHTING = l; LT = LIGHTS[l]; PAL = pal(); document.querySelectorAll('[data-light]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === l))); needRebuild = true; }
+document.querySelectorAll('[data-light]').forEach(b => b.addEventListener('click', () => { setLighting(b.dataset.light); announce(b.textContent + ' lighting.'); }));
+function setSnow(on){ snowOn = on; $('btnSnow').setAttribute('aria-pressed', String(on)); }
+$('btnSnow').addEventListener('click', () => { setSnow(!snowOn); announce('December snowfall ' + (snowOn ? 'on' : 'off') + '.'); });
+function setTheme(t, withLight){
+  root.setAttribute('data-theme', t); const b = $('btnTheme');
+  b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); b.querySelector('use').setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
+  if (withLight) setLighting(t === 'light' ? 'daylight' : 'dusk'); else PAL = pal();
+}
+$('btnTheme').addEventListener('click', () => { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); announce((root.getAttribute('data-theme') === 'dark' ? 'Dark' : 'Light') + ' mode.'); });
+let AC = null, soundOn = false, lastChime = 0;
+function chime(kind){
+  if (!soundOn) return; const now = performance.now(); if (now - lastChime < 70) return; lastChime = now;
+  try {
+    if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); }
+    if (AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime, notes = { dispatch:[[659,0],[988,.07]], resolve:[[784,0],[1175,.09],[1568,.18]], alert:[[523,0],[523,.2]], thud:[[196,0]], gap:[[330,0],[247,.13]], on:[[880,0],[1320,.08]] }[kind] || [[660,0]];
+    const type = kind === 'thud' || kind === 'gap' ? 'triangle' : 'sine', peak = kind === 'thud' ? .08 : .05;
+    notes.forEach(q => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = q[0]; g.gain.setValueAtTime(.0001, t0 + q[1]); g.gain.exponentialRampToValueAtTime(peak, t0 + q[1] + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + q[1] + (kind === 'resolve' ? .55 : .32)); o.connect(g); g.connect(AC.destination); o.start(t0 + q[1]); o.stop(t0 + q[1] + .6); });
+  } catch (e) { soundOn = false; }
+}
+$('btnSound').addEventListener('click', () => { soundOn = !soundOn; const b = $('btnSound'); b.setAttribute('aria-pressed', String(soundOn)); b.setAttribute('aria-label', 'Dispatch chimes: ' + (soundOn ? 'on' : 'muted')); b.querySelector('use').setAttribute('href', soundOn ? '#i-sound' : '#i-mute'); if (soundOn) chime('on'); announce('Dispatch chimes ' + (soundOn ? 'on' : 'muted') + '.'); });
+const tour = { on:false, i:0 }; const TOUR = SC.reduce((a, s) => a.concat([[s.id, 'manual'], [s.id, 'cowork']]), []);
+function tourStep(){ const s = TOUR[tour.i % TOUR.length]; tour.i++; startScenario(s[0], { mode:s[1], tour:true }); }
+function setTour(on){ tour.on = on; $('btnTour').setAttribute('aria-pressed', String(on)); if (on){ tour.i = 0; tourStep(); announce('Auto-demo tour started. It cycles every scenario in Manual and Cowork mode.'); } }
+function stopTour(){ if (tour.on){ setTour(false); announce('Auto-demo tour stopped.'); } }
+$('btnTour').addEventListener('click', () => { if (tour.on) stopTour(); else setTour(true); });
+
+/* ================= Keyboard & pointer ================= */
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (document.querySelector('dialog[open]')) return;
+  const tg = e.target, tag = tg && tg.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)) return;
+  const k = e.key;
+  if (k === 'Escape'){ if (!ins.hidden){ closeInspector(); e.preventDefault(); } return; }
+  if (k >= '1' && k <= '5'){ startScenario(SC[+k - 1].id); e.preventDefault(); return; }
+  const l = k.toLowerCase();
+  if (l === 'm') setMode(MODE === 'manual' ? 'cowork' : 'manual', true);
+  else if (l === 'l'){ const o = ['midnight','dusk','daylight']; setLighting(o[(o.indexOf(LIGHTING) + 1) % 3]); announce(LIGHTING + ' lighting.'); }
+  else if (l === 's'){ setSnow(!snowOn); announce('December snowfall ' + (snowOn ? 'on' : 'off') + '.'); }
+  else if (l === 't') $('btnTheme').click();
+  else if (l === 'a') $('btnTour').click();
+});
+cv.addEventListener('keydown', e => {
+  const k = e.key, i = LM_IDS.indexOf(focusLm);
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowUp'){
+    const nx = (i < 0 ? 0 : i + ((k === 'ArrowRight' || k === 'ArrowDown') ? 1 : -1) + LM_IDS.length) % LM_IDS.length; focusLm = LM_IDS[nx];
+    const st = ST[focusLm] || { s:'ok' }; announce(LM[focusLm].n + '. ' + LM[focusLm].name + ', ' + stateLabel(st) + '. Press Enter to inspect.'); e.preventDefault();
+  } else if ((k === 'Enter' || k === ' ') && focusLm){ openInspector(focusLm, true); e.preventDefault(); }
+});
+cv.addEventListener('focus', () => { if (!focusLm){ focusLm = 'hall'; announce('City Hall & EOC selected. Use arrow keys to move between landmarks, Enter to inspect.'); } });
+cv.addEventListener('blur', () => { focusLm = null; });
+const tip = $('tip');
+function ptr(e){ const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener('pointermove', e => {
+  const p = ptr(e), id = hitTest(p[0], p[1]); hoverLm = id; cv.style.cursor = id ? 'pointer' : 'default';
+  if (id && e.pointerType !== 'touch'){ const st = ST[id] || { s:'ok' }; tip.innerHTML = '<strong>' + LM[id].n + '. ' + esc(LM[id].name) + '</strong><span>' + esc(LM[id].tag) + ' · ' + esc(stateLabel(st)) + ' · click to inspect</span>'; tip.hidden = false; tip.style.left = p[0] + 'px'; tip.style.top = p[1] + 'px'; }
+  else tip.hidden = true;
+});
+cv.addEventListener('pointerleave', () => { hoverLm = null; tip.hidden = true; });
+cv.addEventListener('click', e => { const p = ptr(e), id = hitTest(p[0], p[1]); if (id) openInspector(id, false); });
+
+/* ================= Boot ================= */
+mqRM.addEventListener ? mqRM.addEventListener('change', e => { RM = e.matches; root.classList.toggle('rm', RM); }) : mqRM.addListener(e => { RM = e.matches; root.classList.toggle('rm', RM); });
+root.classList.toggle('rm', RM);
+if (window.matchMedia('(prefers-color-scheme: light)').matches) setTheme('light', true); else setTheme('dark', false);
+buildBlocks(); initVehicles();
+if (window.ResizeObserver) new ResizeObserver(() => { needRebuild = true; }).observe(stage); else window.addEventListener('resize', () => { needRebuild = true; });
+window.addEventListener('resize', () => { needRebuild = true; });
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (needRebuild) rebuild();
+  update(dt); draw(dt);
+  window.requestAnimationFrame(frame);
+}
+rebuild(); LM_IDS.forEach(id => { ST[id] = lmState(id); });
+window.requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
