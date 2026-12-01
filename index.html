@@ -123,13 +123,13 @@
     --t1:       #f4f4f8;
     --t2:       #b8c0cc;
     --t3:       #8d97a8;
-    --glass:    rgba(6,6,9,0.78);
-    --card:     rgba(255,255,255,0.05);
-    --cardh:    rgba(255,255,255,0.09);
-    --tile:     rgba(10,10,16,0.72);
-    --tileh:    rgba(10,10,16,0.86);
-    --border:   rgba(255,255,255,0.10);
-    --border2:  rgba(0,217,255,0.28);
+    --glass:    rgba(6,6,9,0.60);
+    --card:     rgba(255,255,255,0.06);
+    --cardh:    rgba(255,255,255,0.11);
+    --tile:     rgba(10,10,18,0.66);
+    --tileh:    rgba(10,10,18,0.82);
+    --border:   rgba(255,255,255,0.11);
+    --border2:  rgba(0,217,255,0.30);
     --ownerDim: rgba(244,244,248,0.78);
     --navBorder: rgba(255,255,255,0.10);
   }
@@ -140,13 +140,13 @@
     --c1:       #006680;
     --c2:       #007a52;
     --t1:       #0a0a14;
-    --t2:       #3d4454;
-    --t3:       #4f586b;
-    --glass:    rgba(240,242,248,0.90);
-    --card:     rgba(255,255,255,0.86);
-    --cardh:    rgba(255,255,255,0.96);
-    --tile:     rgba(255,255,255,0.88);
-    --tileh:    rgba(255,255,255,0.98);
+    --t2:       #262e3d;
+    --t3:       #475063;
+    --glass:    rgba(244,246,252,0.72);
+    --card:     rgba(255,255,255,0.76);
+    --cardh:    rgba(255,255,255,0.92);
+    --tile:     rgba(255,255,255,0.78);
+    --tileh:    rgba(255,255,255,0.94);
     --border:   rgba(10,10,20,0.12);
     --border2:  rgba(0,102,128,0.38);
     --ownerDim: rgba(10,10,20,0.78);
@@ -223,10 +223,10 @@
     height: 100vh;
     border: 0;
     z-index: 0;
-    opacity: .40;
+    opacity: .68;
     pointer-events: none;
   }
-  [data-light="true"] .noir-backdrop { opacity: .20; }
+  [data-light="true"] .noir-backdrop { opacity: .44; }
   .backdrop-bar {
     padding: 4px 32px 6px;
     display: flex;
@@ -291,18 +291,18 @@
     z-index: 1;
     pointer-events: none;
     background: linear-gradient(180deg,
-      rgba(6,6,9,0.70) 0%,
-      rgba(6,6,9,0.22) 24%,
-      rgba(6,6,9,0.18) 64%,
-      rgba(6,6,9,0.85) 100%
+      rgba(6,6,9,0.34) 0%,
+      rgba(6,6,9,0.06) 24%,
+      rgba(6,6,9,0.06) 72%,
+      rgba(6,6,9,0.58) 100%
     );
   }
   [data-light="true"] .vignette {
     background: linear-gradient(180deg,
-      rgba(240,242,248,0.62) 0%,
-      rgba(240,242,248,0.28) 24%,
-      rgba(240,242,248,0.24) 64%,
-      rgba(240,242,248,0.86) 100%
+      rgba(240,242,248,0.34) 0%,
+      rgba(240,242,248,0.10) 24%,
+      rgba(240,242,248,0.10) 72%,
+      rgba(240,242,248,0.58) 100%
     );
   }
   .quote-drift {
@@ -342,6 +342,19 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+  }
+
+  /* ── Top Updated Strip ─────────────────────────────── */
+  .ph-updated-bar {
+    padding: 4px 24px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--navBorder);
+    color: var(--t2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   /* ── Nav ────────────────────────────────────────────── */
@@ -584,20 +597,11 @@
   /* ── Hero ───────────────────────────────────────────── */
   .hero {
     position: relative;
-    margin: 14px 16px 6px;
-    padding: 32px 24px 24px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, rgba(6,6,9,0.68), rgba(6,6,9,0.42));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 0.5px solid var(--border);
+    padding: 36px 32px 24px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
-  }
-  [data-light="true"] .hero {
-    background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(240,242,248,0.68));
   }
   .hero-ownerline {
     font-size: 13px;
@@ -605,6 +609,10 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--t2);
+    text-shadow: 0 1px 10px rgba(6,6,9,0.75);
+  }
+  [data-light="true"] .hero-ownerline {
+    text-shadow: 0 1px 10px rgba(244,246,252,0.95), 0 0 20px rgba(244,246,252,0.85);
   }
   .hero-title {
     font-size: clamp(28px, 4.2vw, 46px);
@@ -613,10 +621,10 @@
     letter-spacing: -0.02em;
     max-width: 900px;
     text-wrap: balance;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.42);
+    text-shadow: 0 2px 18px rgba(6,6,9,0.82), 0 1px 3px rgba(6,6,9,0.88);
   }
   [data-light="true"] .hero-title {
-    text-shadow: none;
+    text-shadow: 0 1px 14px rgba(244,246,252,0.96), 0 0 28px rgba(244,246,252,0.90);
   }
 
   .hero-rule {
@@ -631,6 +639,10 @@
     font-weight: 400;
     max-width: 660px;
     line-height: 1.55;
+    text-shadow: 0 1px 12px rgba(6,6,9,0.78);
+  }
+  [data-light="true"] .tagline {
+    text-shadow: 0 1px 12px rgba(244,246,252,0.96), 0 0 22px rgba(244,246,252,0.88);
   }
   .pathways {
     display: grid;
@@ -696,14 +708,14 @@
     content: "";
     position: absolute;
     inset: 6px 16px;
-    background: rgba(6,6,9,0.38);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
+    background: rgba(6,6,9,0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 22px;
     z-index: 0;
   }
   [data-light="true"] .libraries-wrap::before {
-    background: rgba(255,255,255,0.55);
+    background: rgba(244,246,252,0.34);
   }
   .libraries-wrap > * { position: relative; z-index: 1; }
   .libraries {
@@ -1532,7 +1544,8 @@
   }
 
   @media (max-width: 560px) {
-    .hero { margin: 10px 12px 6px; padding: 24px 18px 20px; }
+    .ph-updated-bar { padding: 4px 14px; }
+    .hero { padding: 24px 18px 20px; }
     .pathways { grid-template-columns: 1fr; }
     .resource-controls-wrap { padding: 2px 16px 12px; }
     .start-wrap,
@@ -1560,6 +1573,7 @@
   <div class="quote-drift" id="quoteDrift" aria-hidden="true"></div>
 
   <div class="content">
+    <div class="ph-updated-bar" data-ph-last-updated>Last updated: December 1, 2026</div>
     <!-- NAV -->
     <nav class="nav" aria-label="Primary">
       <a class="nav-left nav-brand" href="./">
@@ -1691,7 +1705,6 @@
 
     <footer class="footer">
       <span class="footer-text" id="backgroundCredit">Background artwork controls · Optional Microsoft Clarity behavioral analytics</span>
-      <span class="footer-updated" data-ph-last-updated>Last updated: December 1, 2026</span>
       <button class="tv-launcher" id="tvLauncher" type="button" aria-controls="tvPip" aria-expanded="false" hidden>
         <span class="tv-live-dot" aria-hidden="true"></span>
         Watch Bloomberg
