@@ -1217,10 +1217,8 @@
     gap: 12px;
     min-height: 48px;
     padding: 8px 8px 8px 14px;
-    background: var(--glass);
+    background: var(--bg2);
     border-bottom: 0.5px solid var(--border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
   }
   .tv-pip-link {
     min-width: 0;
@@ -1262,12 +1260,54 @@
     cursor: pointer;
   }
   .tv-pip-close:hover { background: var(--cardh); border-color: var(--border2); }
+  .tv-pip-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .tv-pip-video,
   .tv-pip-frame {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--bg);
+    height: 100%;
+    background: #000;
     border: 0;
+  }
+  .tv-pip-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: radial-gradient(circle at 50% 45%, rgba(0,217,255,0.14), rgba(6,6,9,0.88) 72%);
+    color: #f4f4f8;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+  .tv-pip-overlay[hidden] { display: none; }
+  .tv-pip-play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(0,217,255,0.2);
+    border: 1px solid rgba(0,217,255,0.55);
+    color: #fff;
+    transition: transform 0.16s, background 0.16s;
+  }
+  .tv-pip-overlay:hover .tv-pip-play-btn {
+    transform: scale(1.06);
+    background: rgba(0,217,255,0.34);
+  }
+  .tv-pip-status {
+    font-size: 12px;
+    color: rgba(244,244,248,0.82);
+    letter-spacing: 0.02em;
   }
   .tv-launcher {
     display: inline-flex;
@@ -1465,7 +1505,7 @@
     <div class="tv-pip-bar">
       <a class="tv-pip-link" href="https://www.parsatv.com/name=Bloomberg" target="_blank" rel="noopener">
         <span class="tv-pip-title"><span class="tv-live-dot" aria-hidden="true"></span>Bloomberg Live</span>
-        <span class="tv-pip-source">via Parsa TV</span>
+        <span class="tv-pip-source" id="tvPipSource">Direct HLS · open on Parsa TV ↗</span>
       </a>
       <button class="tv-pip-close" id="tvPipClose" type="button" aria-label="Minimize Bloomberg live player" title="Minimize">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -1473,16 +1513,33 @@
         </svg>
       </button>
     </div>
-    <iframe
-      class="tv-pip-frame"
-      id="tvPipFrame"
-      title="Bloomberg Live"
-      data-src="https://www.parsatv.com/embed.php?name=Bloomberg&amp;auto=false"
-      loading="lazy"
-      sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-forms allow-top-navigation-by-user-activation"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen">
-    </iframe>
+    <div class="tv-pip-stage">
+      <video
+        class="tv-pip-video"
+        id="tvPipVideo"
+        controls
+        playsinline
+        preload="none"
+        data-hls-src="https://liveproduseast.global.ssl.fastly.net/us/index.m3u8">
+      </video>
+      <button class="tv-pip-overlay" id="tvPipPlayOverlay" type="button" aria-label="Play Bloomberg Live">
+        <span class="tv-pip-play-btn" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M5 3.5 L15 9 L5 14.5 Z"/></svg>
+        </span>
+        <span class="tv-pip-status" id="tvPipStatus">Click to play Bloomberg Live</span>
+      </button>
+      <iframe
+        class="tv-pip-frame"
+        id="tvPipFrame"
+        title="Bloomberg Live"
+        data-src="https://www.parsatv.com/embed.php?name=Bloomberg&amp;auto=false"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-forms allow-top-navigation-by-user-activation"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        hidden>
+      </iframe>
+    </div>
   </aside>
 </div>
 
@@ -2520,13 +2577,14 @@ let artworkIndex = 0;
 let artworkReady = false, artworkTimer = null, artworkTimerStarted = 0;
 let artworkRemaining = CONFIG.artworkBackground.rotateSecs * 1000, artworkLoadTimer = null;
 const failedArtworks = new Set();
+var tvPlaying = false;
 function syncArtworkBackground() {
   const frame = document.getElementById("noirBackdrop");
   if (!frame?.contentWindow) return;
   frame.contentWindow.postMessage({
     type: "artwork-settings",
     theme: document.getElementById("app").getAttribute("data-light") === "true" ? "light" : "dark",
-    paused: artworkPaused === true || matchMedia("(prefers-reduced-motion: reduce)").matches,
+    paused: artworkPaused === true || tvPlaying === true || matchMedia("(prefers-reduced-motion: reduce)").matches,
     hidden: photosActive === true || document.hidden
   }, location.origin);
 }
@@ -2537,7 +2595,7 @@ function updateArtworkCredit() {
     : "Background artwork controls · " + item.name + " (" + item.credit + ") · Optional Microsoft Clarity behavioral analytics";
 }
 function syncArtworkTimer() {
-  const held = artworkPaused || photosActive || document.hidden || motionPreference.matches || !artworkReady;
+  const held = artworkPaused || tvPlaying || photosActive || document.hidden || motionPreference.matches || !artworkReady;
   if (held && artworkTimer !== null) {
     artworkRemaining = Math.max(0, artworkRemaining - (performance.now() - artworkTimerStarted));
     clearTimeout(artworkTimer);
@@ -2973,10 +3031,131 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
 
 // ── LIVE TV PICTURE-IN-PICTURE ──────────────────────────────
 const tvPip = document.getElementById("tvPip");
+const tvPipVideo = document.getElementById("tvPipVideo");
+const tvPipPlayOverlay = document.getElementById("tvPipPlayOverlay");
+const tvPipStatus = document.getElementById("tvPipStatus");
+const tvPipSource = document.getElementById("tvPipSource");
 const tvPipFrame = document.getElementById("tvPipFrame");
 const tvPipClose = document.getElementById("tvPipClose");
 const tvLauncher = document.getElementById("tvLauncher");
 const tvPipPrefKey = "dsc-tv-pip-open";
+const tvHlsUrl = tvPipVideo.dataset.hlsSrc;
+const tvHlsLibUrl = "https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js";
+let tvHlsInstance = null;
+let tvHlsLibPromise = null;
+let tvUsingFallback = false;
+let tvFatalRetries = 0;
+
+function setTvPlayingState(playing) {
+  if (tvPlaying === playing) return;
+  tvPlaying = playing;
+  syncArtworkBackground();
+  syncArtworkTimer();
+}
+
+function loadHlsLibrary() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (tvHlsLibPromise) return tvHlsLibPromise;
+  tvHlsLibPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = tvHlsLibUrl;
+    s.async = true;
+    s.onload = () => (window.Hls ? resolve(window.Hls) : reject(new Error("Hls unavailable")));
+    s.onerror = () => reject(new Error("Failed to load hls.js"));
+    document.head.appendChild(s);
+  });
+  return tvHlsLibPromise;
+}
+
+function destroyTvHls() {
+  if (tvHlsInstance) {
+    try { tvHlsInstance.destroy(); } catch {}
+    tvHlsInstance = null;
+  }
+  tvPipVideo.pause();
+  tvPipVideo.removeAttribute("src");
+  tvPipVideo.load();
+  setTvPlayingState(false);
+}
+
+function activateTvFallback() {
+  tvUsingFallback = true;
+  destroyTvHls();
+  tvPipVideo.hidden = true;
+  tvPipPlayOverlay.hidden = true;
+  tvPipFrame.hidden = false;
+  tvPipSource.textContent = "via Parsa TV (fallback) ↗";
+  if (!tvPipFrame.hasAttribute("src")) tvPipFrame.src = tvPipFrame.dataset.src;
+}
+
+async function startTvStream() {
+  if (tvUsingFallback) return;
+  tvPipStatus.textContent = "Connecting to Bloomberg Live…";
+  tvPipFrame.hidden = true;
+  tvPipVideo.hidden = false;
+
+  // Safari / native HLS support
+  if (tvPipVideo.canPlayType("application/vnd.apple.mpegurl")) {
+    tvPipVideo.src = tvHlsUrl;
+    tvPipPlayOverlay.hidden = true;
+    try { await tvPipVideo.play(); } catch {}
+    return;
+  }
+
+  try {
+    const Hls = await loadHlsLibrary();
+    if (!Hls.isSupported()) {
+      activateTvFallback();
+      return;
+    }
+    destroyTvHls();
+    tvFatalRetries = 0;
+    const hls = new Hls({
+      enableWorker: true,
+      lowLatencyMode: false,
+      capLevelToPlayerSize: true,
+      startLevel: -1,
+      maxBufferLength: 30,
+      maxMaxBufferLength: 60,
+      backBufferLength: 30,
+      liveSyncDurationCount: 3,
+      liveMaxLatencyDurationCount: 6,
+      nudgeMaxRetry: 8
+    });
+    tvHlsInstance = hls;
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      tvPipPlayOverlay.hidden = true;
+      tvPipVideo.play().catch(() => {});
+    });
+    hls.on(Hls.Events.ERROR, (_event, data) => {
+      if (!data.fatal) return;
+      tvFatalRetries += 1;
+      if (tvFatalRetries > 3) {
+        activateTvFallback();
+        return;
+      }
+      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+        hls.startLoad();
+      } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+        hls.recoverMediaError();
+      } else {
+        activateTvFallback();
+      }
+    });
+    hls.loadSource(tvHlsUrl);
+    hls.attachMedia(tvPipVideo);
+  } catch {
+    activateTvFallback();
+  }
+}
+
+tvPipVideo.addEventListener("playing", () => {
+  tvPipPlayOverlay.hidden = true;
+  setTvPlayingState(true);
+});
+tvPipVideo.addEventListener("pause", () => setTvPlayingState(false));
+tvPipVideo.addEventListener("ended", () => setTvPlayingState(false));
+tvPipPlayOverlay.addEventListener("click", () => { startTvStream(); });
 
 function setTvPipOpen(open, persist = true) {
   tvPip.hidden = !open;
@@ -2984,9 +3163,17 @@ function setTvPipOpen(open, persist = true) {
   tvLauncher.setAttribute("aria-expanded", String(open));
   if (persist) localStorage.setItem(tvPipPrefKey, open ? "1" : "0");
   if (open) {
-    if (!tvPipFrame.hasAttribute("src")) tvPipFrame.src = tvPipFrame.dataset.src;
+    if (tvUsingFallback) {
+      if (!tvPipFrame.hasAttribute("src")) tvPipFrame.src = tvPipFrame.dataset.src;
+    } else if (!tvHlsInstance && !tvPipVideo.src) {
+      tvPipStatus.textContent = "Click to play Bloomberg Live";
+      tvPipPlayOverlay.hidden = false;
+    }
   } else {
+    destroyTvHls();
     tvPipFrame.removeAttribute("src");
+    tvPipStatus.textContent = "Click to play Bloomberg Live";
+    tvPipPlayOverlay.hidden = false;
   }
 }
 
