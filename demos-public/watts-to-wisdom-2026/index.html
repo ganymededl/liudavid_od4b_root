@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Watts to Wisdom: an interactive, modeled 2026 observatory of AI energy, grid carbon and token economics for SLED, Higher Education and public audiences.">
+<title>Watts to Wisdom: 2026 AI Energy, Grid &amp; Token Economics Observatory</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Watts to Wisdom: 2026 AI Energy, Grid &amp; Token Economics Observatory">
+<meta property="og:description" content="Interactive 2026 AI energy, power grid, and token economics Sankey observatory built with Copilot Cowork.">
+<meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
+<meta property="og:url" content="https://ganymededl.github.io/liudavid_od4b_root/demos-public/watts-to-wisdom-2026/index.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+:root{
+  --bg:#050912; --bg-2:#0a1122; --panel:rgba(13,21,38,.82); --panel-solid:#0d1526; --panel-2:rgba(27,39,64,.55);
+  --ink:#e7eefb; --muted:#97a6c4; --faint:#5d6c8a; --line:rgba(148,163,184,.17); --line-strong:rgba(148,163,184,.32);
+  --accent:#38e1ff; --accent-2:#a78bfa; --accent-ink:#04121a; --good:#34d399; --warn:#fbbf24; --bad:#fb7185; --gas:#fb923c;
+  --base-bar:#64748b; --scen-bar:linear-gradient(90deg,#22d3ee,#34d399);
+  --shadow:0 18px 50px rgba(0,0,0,.45); --radius:16px; --focus:#fde047;
+  --glow-a:rgba(56,225,255,.16); --glow-b:rgba(167,139,250,.14);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eef3fa; --bg-2:#e3eaf5; --panel:rgba(255,255,255,.9); --panel-solid:#ffffff; --panel-2:rgba(226,234,246,.7);
+  --ink:#0b1324; --muted:#44536f; --faint:#7c89a3; --line:rgba(30,41,59,.13); --line-strong:rgba(30,41,59,.26);
+  --accent:#0369a1; --accent-2:#6d28d9; --accent-ink:#ffffff; --good:#047857; --warn:#b45309; --bad:#be123c; --gas:#c2410c;
+  --base-bar:#94a3b8; --scen-bar:linear-gradient(90deg,#0284c7,#059669);
+  --shadow:0 14px 40px rgba(15,23,42,.12); --focus:#b45309;
+  --glow-a:rgba(14,165,233,.12); --glow-b:rgba(124,58,237,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#eef3fa; --bg-2:#e3eaf5; --panel:rgba(255,255,255,.9); --panel-solid:#ffffff; --panel-2:rgba(226,234,246,.7);
+    --ink:#0b1324; --muted:#44536f; --faint:#7c89a3; --line:rgba(30,41,59,.13); --line-strong:rgba(30,41,59,.26);
+    --accent:#0369a1; --accent-2:#6d28d9; --accent-ink:#ffffff; --good:#047857; --warn:#b45309; --bad:#be123c; --gas:#c2410c;
+    color-scheme:light;
+  }
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark; }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.45; min-height:100vh;
+  background-image:radial-gradient(1200px 600px at 12% -10%,var(--glow-a),transparent 60%),radial-gradient(900px 600px at 95% 0%,var(--glow-b),transparent 60%);
+  background-attachment:fixed; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;inset-block-start:-60px;z-index:50;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{inset-block-start:12px}
+
+/* ---------- Top bar (in normal flow: never overlaps content) ---------- */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px clamp(14px,3vw,32px);border-block-end:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 420px}
+.brand svg{flex:0 0 auto}
+.brand h1{margin:0;font-size:clamp(1.05rem,1.4vw + .7rem,1.55rem);letter-spacing:-.01em;line-height:1.2}
+.brand h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--panel-2);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.9rem;transition:transform .15s ease,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--accent-ink);border-color:transparent}
+.btn svg{width:16px;height:16px}
+.banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px clamp(14px,3vw,32px);background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(56,225,255,.08));border-block-end:1px solid var(--line);font-size:.86rem;color:var(--ink)}
+.banner strong{color:var(--warn)}
+
+/* ---------- Layout ---------- */
+.app{display:grid;gap:18px;padding:18px clamp(12px,2.6vw,32px) 28px;grid-template-columns:minmax(290px,350px) minmax(0,1fr);grid-template-areas:"controls stage" "controls kpis" "controls compare" "controls insight";align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stage{grid-area:stage;padding:14px;min-width:0}
+.controls{grid-area:controls;align-self:start;padding:16px;position:sticky;inset-block-start:14px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin}
+.kpis{grid-area:kpis;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;min-width:0}
+.compare{grid-area:compare;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;min-width:0}
+.insight{min-width:0}
+.insight{grid-area:insight;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+@media (max-width:1100px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "controls" "kpis" "compare" "insight"}
+  .controls{position:static;max-height:none}
+  .compare{grid-template-columns:minmax(0,1fr)}
+}
+h2{font-size:1.02rem;margin:0;letter-spacing:.01em}
+h3{font-size:.95rem;margin:0 0 6px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
+
+/* ---------- Stage ---------- */
+.stage-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:2px 4px 10px}
+.stage-head .left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel-2)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.stage-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip-btn{border:1px solid var(--line-strong);background:var(--panel-2);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
+.chip-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.canvas-wrap{position:relative;width:100%;height:clamp(460px,46vw,640px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.canvas-wrap canvas{position:absolute;inset:0;display:block}
+@media (max-width:720px){.canvas-wrap{height:600px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 4px 0;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+details.data{margin:10px 4px 0;font-size:.84rem}
+details.data summary{cursor:pointer;color:var(--accent);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem}
+.tbl th,.tbl td{text-align:start;padding:6px 8px;border-block-end:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600}
+.tbl td.num,.tbl th.num{text-align:end;font-variant-numeric:tabular-nums}
+
+/* ---------- Controls ---------- */
+.ctl-section{margin-block-end:18px}
+.ctl-section:last-child{margin-block-end:0}
+.ctl-section > .eyebrow{display:block;margin-block-end:10px}
+.presets{display:grid;gap:8px}
+.preset{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:start;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;transition:border-color .2s,transform .15s}
+.preset:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.preset[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 24px var(--glow-a)}
+.preset .num{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--line);font-weight:800;font-size:.85rem}
+.preset[aria-pressed="true"] .num{background:var(--accent);color:var(--accent-ink)}
+.preset b{display:block;font-size:.88rem;line-height:1.25}
+.preset small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px;line-height:1.3}
+.ctl{margin-block-end:14px}
+.ctl-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-block-end:4px}
+.ctl-row label{font-weight:600;font-size:.86rem}
+.ctl-row output{font-variant-numeric:tabular-nums;font-weight:700;font-size:.88rem;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:0;cursor:pointer;background:transparent}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.7rem;margin-top:-2px}
+.hint{color:var(--muted);font-size:.75rem;margin:4px 0 0}
+.mixbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);margin:6px 0 12px}
+.mixbar span{display:block;height:100%;transition:width .35s ease}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
+
+/* ---------- KPI cards ---------- */
+.kpi{padding:16px;position:relative;overflow:hidden;min-width:0}
+.kpi::after{content:"";position:absolute;inset-inline-end:-40px;inset-block-start:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(var(--glow-a),transparent 70%);pointer-events:none}
+.kpi .val{font-size:clamp(1.6rem,1.4vw + 1rem,2.15rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0 2px}
+.kpi .unit{color:var(--muted);font-size:.8rem;font-weight:600}
+.kpi ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px;font-size:.8rem;color:var(--muted)}
+.kpi ul li b{color:var(--ink);font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:6px;background:var(--line)}
+.delta.good{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.delta.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.delta.neutral{color:var(--muted)}
+.ringrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.ring{width:64px;height:64px;flex:0 0 auto}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset .5s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--ink);font-size:17px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+
+/* ---------- Compare ---------- */
+.compare > .panel{padding:16px;min-width:0}
+.cmp-row{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) 70px;gap:10px;align-items:center;padding:10px 0;border-block-end:1px solid var(--line)}
+.cmp-row:last-child{border-block-end:0}
+.cmp-label{font-weight:600;font-size:.85rem}
+.cmp-label small{display:block;color:var(--muted);font-weight:500;font-size:.72rem}
+.bars{display:grid;gap:5px;min-width:0}
+.bar{position:relative;height:18px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar > span{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.base > span{background:var(--base-bar)}
+.bar.scen > span{background:var(--scen-bar)}
+.bar em{position:absolute;inset-inline-start:8px;inset-block-start:0;line-height:18px;font-style:normal;font-size:.72rem;font-weight:700;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);white-space:nowrap}
+.cmp-delta{text-align:end;font-weight:800;font-variant-numeric:tabular-nums}
+.cmp-delta.good{color:var(--good)} .cmp-delta.bad{color:var(--bad)} .cmp-delta.neutral{color:var(--muted)}
+.cmp-key{display:flex;gap:14px;font-size:.76rem;color:var(--muted);margin:6px 0 4px;flex-wrap:wrap}
+.cmp-key i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-inline-end:5px}
+.wf-row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-block-end:1px dashed var(--line)}
+.wf-row:last-child{border-block-end:0}
+.wf-row .bar{height:14px}
+.wf-row .bar > span{background:linear-gradient(90deg,var(--gas),var(--warn))}
+.wf-row.final .bar > span{background:var(--scen-bar)}
+.wf-row.base .bar > span{background:var(--base-bar)}
+.wf-val{text-align:end;font-size:.8rem;font-variant-numeric:tabular-nums}
+.wf-val small{display:block;color:var(--good);font-weight:700}
+.insight .panel{padding:16px}
+.insight p{margin:6px 0 0;color:var(--muted);font-size:.86rem}
+.insight .big{font-size:1.25rem;font-weight:800;color:var(--ink)}
+footer{padding:4px clamp(14px,3vw,32px) 32px;color:var(--muted);font-size:.8rem}
+footer p{margin:6px 0}
+
+/* ---------- Dialogs ---------- */
+dialog{border:1px solid var(--line-strong);border-radius:18px;padding:0;background:var(--panel-solid);color:var(--ink);box-shadow:var(--shadow);width:min(900px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(2,6,15,.62);backdrop-filter:blur(3px)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100vh - 34px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-block-end:1px solid var(--line)}
+.dlg-head h2{font-size:1.15rem}
+.dlg-head p{margin:4px 0 0;color:var(--muted);font-size:.84rem}
+.dlg-body{padding:16px 20px;overflow:auto;font-size:.9rem}
+.dlg-body h3{margin:18px 0 8px;font-size:.98rem}
+.dlg-body h3:first-child{margin-top:0}
+.dlg-body ol,.dlg-body ul{padding-inline-start:20px;margin:6px 0}
+.dlg-body li{margin:5px 0}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 20px;border-block-start:1px solid var(--line)}
+.icon-btn{border:1px solid var(--line-strong);background:var(--panel-2);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.note{border-inline-start:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);padding:10px 12px;border-radius:8px;font-size:.84rem;margin:12px 0}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;inset-block-start:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);font-weight:800;font-size:.8rem}
+.toast{position:fixed;inset-block-end:18px;inset-inline-start:50%;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--panel-solid);border:1px solid var(--accent);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-weight:600;font-size:.88rem;transition:opacity .25s,transform .25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  :root{--ink:#000;--muted:#333;--panel-solid:#fff;--line:#ccc;--line-strong:#999;--bg:#fff;--panel:#fff;--panel-2:#fff}
+  body{background:#fff!important}
+  body.print-brief > *:not(#briefDlg){display:none!important}
+  body.print-brief #briefDlg{position:static;display:block;box-shadow:none;border:0;width:auto;max-width:none;max-height:none;background:#fff;color:#000}
+  body.print-brief #briefDlg .dlg{max-height:none}
+  body.print-brief #briefDlg .dlg-body{overflow:visible}
+  body.print-brief .dlg-actions,body.print-brief .icon-btn{display:none!important}
+  dialog::backdrop{display:none}
+}
+</style>
+</head>
+<body>
+<div class="noprint" data-ph-last-updated style="position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(8,12,24,.92);color:#e8f2ff;font:600 11.5px/1.4 'Segoe UI',system-ui,sans-serif;padding:5px 16px;border-bottom:1px solid rgba(130,190,255,.16);letter-spacing:.01em"><a href="../index.html" style="color:#00d9ff;text-decoration:none;font-weight:700">&larr; Back to Demos</a><span>Built with Copilot Cowork &middot; Last updated: December 1, 2026</span></div>
+
+<a class="skip" href="#controls">Skip to scenario controls</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <rect x="1" y="1" width="42" height="42" rx="12" fill="none" stroke="url(#lg1)" stroke-width="2"/>
+      <path d="M24 7 13 25h8l-2 12 12-19h-8z" fill="url(#lg1)"/>
+    </svg>
+    <div>
+      <h1>Watts to Wisdom: <span>2026 AI Energy, Grid &amp; Token Economics Observatory</span></h1>
+      <p>From the substation to the syllabus: how model routing, caching and a cleaner grid change the energy, carbon and cost of AI at campus and civic scale.</p>
+    </div>
+  </div>
+  <nav class="actions" aria-label="Observatory actions">
+    <button class="btn primary" id="btnBrief" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+      Generate Boardroom Summary
+    </button>
+    <button class="btn" id="btnCowork" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      Built with Copilot Cowork
+    </button>
+    <button class="btn" id="btnTheme" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="themeLabel">Light mode</span>
+    </button>
+  </nav>
+</header>
+
+<div class="banner" role="note">
+  <strong>Modeled 2026 scenarios.</strong>
+  <span>Every number here is an illustrative, educational estimate from transparent assumptions. These are not measurements, forecasts, or Microsoft or vendor pricing.</span>
+</div>
+
+<main class="app" id="main">
+  <section class="stage panel" aria-labelledby="obsTitle">
+    <div class="stage-head">
+      <div class="left">
+        <span class="eyebrow">Live flow observatory</span>
+        <h2 id="obsTitle">Energy-to-Intelligence Flow: generation → grid → AI compute → outcomes</h2>
+      </div>
+      <div class="stage-tools">
+        <span class="badge" id="scenarioBadge"><span class="dot" aria-hidden="true"></span><span id="scenarioName">Scenario</span></span>
+        <button class="chip-btn" id="btnMotion" type="button" aria-pressed="true">Pause animation</button>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="obs" role="img" aria-label="Energy flow observatory"></canvas>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:#a78bfa"></i>Nuclear SMR</span>
+      <span><i style="background:#facc15"></i>Solar + Battery</span>
+      <span><i style="background:#2dd4bf"></i>Hydro / Wind</span>
+      <span><i style="background:#fb923c"></i>Gas Peaker</span>
+      <span><i style="background:#4ade80"></i>Small models</span>
+      <span><i style="background:#60a5fa"></i>Balanced</span>
+      <span><i style="background:#f472b6"></i>Frontier reasoning</span>
+      <span>Ribbon width = modeled energy · particle speed = response latency · particle density = task volume</span>
+    </div>
+    <details class="data">
+      <summary>View the flow as a data table</summary>
+      <div id="flowTable"></div>
+    </details>
+  </section>
+
+  <aside id="controls" class="controls panel" aria-label="Scenario controls" tabindex="-1">
+    <div class="ctl-section">
+      <span class="eyebrow" id="presetsLbl">One-click modeled 2026 presets</span>
+      <div class="presets" role="group" aria-labelledby="presetsLbl" id="presets"></div>
+    </div>
+
+    <div class="ctl-section">
+      <span class="eyebrow">Demand</span>
+      <div class="ctl">
+        <div class="ctl-row"><label for="usersR">Active users</label><output id="usersO" for="usersR"></output></div>
+        <input type="range" id="usersR" min="0" max="1000" step="1">
+        <div class="ticks" aria-hidden="true"><span>500</span><span>100,000</span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="tasksR">Daily tasks per user</label><output id="tasksO" for="tasksR"></output></div>
+        <input type="range" id="tasksR" min="2" max="40" step="1">
+        <div class="ticks" aria-hidden="true"><span>2</span><span>40</span></div>
+      </div>
+    </div>
+
+    <div class="ctl-section">
+      <span class="eyebrow">Model routing mix (auto-normalized to 100%)</span>
+      <div class="mixbar" aria-hidden="true"><span id="mixS" style="background:#4ade80"></span><span id="mixB" style="background:#60a5fa"></span><span id="mixF" style="background:#f472b6"></span></div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="mix0"><span class="swatch" style="background:#4ade80"></span>Small efficient models</label><output id="mix0O" for="mix0"></output></div>
+        <input type="range" id="mix0" min="0" max="100" step="1">
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="mix1"><span class="swatch" style="background:#60a5fa"></span>Balanced workhorse</label><output id="mix1O" for="mix1"></output></div>
+        <input type="range" id="mix1" min="0" max="100" step="1">
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="mix2"><span class="swatch" style="background:#f472b6"></span>Frontier reasoning</label><output id="mix2O" for="mix2"></output></div>
+        <input type="range" id="mix2" min="0" max="100" step="1">
+      </div>
+    </div>
+
+    <div class="ctl-section">
+      <span class="eyebrow">Efficiency &amp; grid</span>
+      <div class="ctl">
+        <div class="ctl-row"><label for="cacheR">Prompt caching hit rate</label><output id="cacheO" for="cacheR"></output></div>
+        <input type="range" id="cacheR" min="0" max="85" step="1">
+        <p class="hint">Share of input tokens served from cache (reused system prompts, templates, grounding).</p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="cleanR">Grid clean-energy share</label><output id="cleanO" for="cleanR"></output></div>
+        <input type="range" id="cleanR" min="15" max="100" step="1">
+        <p class="hint" id="cleanSplit"></p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="yearR">Projection horizon year</label><output id="yearO" for="yearR"></output></div>
+        <input type="range" id="yearR" min="2026" max="2030" step="1">
+        <p class="hint">Applies a modeled hardware and software efficiency curve to energy, unit cost and latency.</p>
+      </div>
+    </div>
+  </aside>
+
+  <section class="kpis" aria-label="Live impact telemetry">
+    <article class="kpi panel" aria-labelledby="kE">
+      <span class="eyebrow" id="kE">Annual energy</span>
+      <div class="val" id="kEnergy">0</div><div class="unit">MWh per year (inference, incl. data-center overhead)</div>
+      <span class="delta" id="kEnergyDelta"></span>
+      <ul>
+        <li id="kLoad"></li>
+        <li id="eqSolar"></li>
+        <li id="eqEV"></li>
+        <li id="eqChiller"></li>
+      </ul>
+    </article>
+    <article class="kpi panel" aria-labelledby="kC">
+      <span class="eyebrow" id="kC">Annual carbon footprint</span>
+      <div class="val" id="kCarbon">0</div><div class="unit">metric tons CO₂e per year</div>
+      <span class="delta" id="kCarbonDelta"></span>
+      <ul>
+        <li id="kIntensity"></li>
+        <li id="kCarbonBase"></li>
+      </ul>
+    </article>
+    <article class="kpi panel" aria-labelledby="kD">
+      <span class="eyebrow" id="kD">Token &amp; compute cost</span>
+      <div class="val" id="kCost">0</div><div class="unit">estimated per year</div>
+      <span class="delta" id="kCostDelta"></span>
+      <ul>
+        <li id="kCostSave"></li>
+        <li id="kPerUser"></li>
+        <li id="kTokens"></li>
+      </ul>
+    </article>
+    <article class="kpi panel" aria-labelledby="kL">
+      <span class="eyebrow" id="kL">Latency &amp; efficiency</span>
+      <div class="val" id="kLat">0</div><div class="unit">median response latency</div>
+      <span class="delta" id="kLatDelta"></span>
+      <div class="ringrow">
+        <svg class="ring" viewBox="0 0 64 64" role="img" aria-labelledby="ringTitle">
+          <title id="ringTitle">Tokens-per-watt efficiency score</title>
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+          <circle class="bg" cx="32" cy="32" r="26"/>
+          <circle class="fg" id="ringFg" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+          <text x="32" y="33" id="ringTxt">0</text>
+        </svg>
+        <ul style="margin:0">
+          <li>Tokens-per-Watt score <b id="kScore">0</b>/100</li>
+          <li><b id="kTpw">0</b> tokens per Wh</li>
+          <li>P90 latency <b id="kP90">0</b></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="compare" aria-label="Before versus after comparison">
+    <div class="panel">
+      <span class="eyebrow">Before vs. after</span>
+      <h2>Your scenario vs. the Unoptimized All-Frontier baseline</h2>
+      <p class="hint">Baseline uses the same users, tasks and year, with 100% frontier reasoning, 0% prompt caching and a 25% clean (gas-heavy) grid.</p>
+      <div class="cmp-key" aria-hidden="true"><span><i style="background:var(--base-bar)"></i>Unoptimized baseline</span><span><i style="background:linear-gradient(90deg,#22d3ee,#34d399)"></i>Your scenario</span></div>
+      <div id="cmpRows"></div>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">Savings attribution</span>
+      <h2>Where the carbon reduction comes from</h2>
+      <p class="hint">Each step applies one lever on top of the previous one.</p>
+      <div id="wfRows"></div>
+    </div>
+  </section>
+
+  <section class="insight" aria-label="Key insights">
+    <div class="panel"><span class="eyebrow">Routing lever</span><div class="big" id="insRouting"></div><p id="insRoutingTxt"></p></div>
+    <div class="panel"><span class="eyebrow">Caching lever</span><div class="big" id="insCache"></div><p id="insCacheTxt"></p></div>
+    <div class="panel"><span class="eyebrow">Grid lever</span><div class="big" id="insGrid"></div><p id="insGridTxt"></p></div>
+    <div class="panel"><span class="eyebrow">FinOps lens</span><div class="big" id="insFin"></div><p id="insFinTxt"></p></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Method note:</strong> Modeled inference-only energy at the data center (with a power usage effectiveness factor). The model excludes model training, embodied hardware carbon, networks, end-user devices and water. Emissions use average grid intensity, not marginal or provider-reported values. Open <em>Built with Copilot Cowork</em> for the full assumption table.</p>
+  <p>Watts to Wisdom · modeled 2026 scenarios for education and planning conversations only.</p>
+</footer>
+
+<div id="srStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="briefDlg" aria-labelledby="briefTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div>
+        <h2 id="briefTitle">Executive Brief: AI Energy &amp; Token Economics (modeled)</h2>
+        <p id="briefMeta"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close executive brief">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body" id="briefBody"></div>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="btnCopyBrief">Copy as text</button>
+      <button class="btn" type="button" id="btnPrintBrief">Print</button>
+      <button class="btn primary" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="coworkDlg" aria-labelledby="coworkTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <div>
+        <h2 id="coworkTitle">Built with Copilot Cowork</h2>
+        <p>One prompt in, one self-contained interactive observatory out, plus the assumptions behind every number.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close Built with Copilot Cowork">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <h3>How Cowork orchestrated this observatory</h3>
+      <ol class="steps">
+        <li><b>Interpreted one prompt into a build spec.</b> The spec covered the canvas flow (4 generation sources, 1 substation, 3 compute tiers, 4 outcomes), 4 presets, 8 controls, 4 telemetry cards, the comparison view and 2 dialogs.</li>
+        <li><b>Wrote a transparent model first.</b> All unit assumptions sit in one constants block, shown in the table below, so a reviewer can trace each number.</li>
+        <li><b>Built the experience in plain HTML, CSS and JavaScript.</b> It is one file with no libraries, CDNs, fonts or network calls. The canvas renders at high DPI and redraws each frame.</li>
+        <li><b>Tested it before delivery.</b> Checks covered the self-contained structure (no external references), a headless browser run of all presets and controls with zero console errors, keyboard and reduced-motion behavior, and desktop and mobile layouts.</li>
+        <li><b>Published it to the user's OneDrive Cowork folder</b> as one downloadable file.</li>
+      </ol>
+      <h3>Modeled assumptions (illustrative 2026 values)</h3>
+      <div id="assumpTable"></div>
+      <div class="note"><b>What this model leaves out:</b> training energy, embodied hardware carbon, networks and end-user devices, water use, marginal-versus-average emissions, provider-specific efficiency, and quality trade-offs between model tiers. Replace the unit assumptions with contracted pricing and measured or provider-reported telemetry before you make budget or sustainability decisions.</div>
+      <h3>Reading the canvas</h3>
+      <ul>
+        <li><b>Ribbon width</b> shows modeled annual energy. It uses a logarithmic scale, so a 500-user pilot and a 100,000-user rollout both stay readable.</li>
+        <li><b>Particle density</b> shows task volume, and <b>particle speed</b> on the right shows each tier's modeled latency. Small models stream fast. Frontier reasoning moves slowly but heavily.</li>
+        <li><b>Grid particle color</b> blends from orange (gas peaker) toward teal as the clean share rises.</li>
+        <li>The <b>telemetry strip</b> shows a modeled substation-to-rack load signal derived from the scenario. It is not a live feed.</li>
+      </ul>
+    </div>
+    <div class="dlg-actions"><button class="btn primary" type="button" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* MODEL-START */
+  var MODEL = {
+    tiers: [
+      { key: 'small',    name: 'Efficient Small Models', short: 'Small',    color: '#4ade80', tok: 2500,  whPerKTok: 0.04, usdPerMTok: 0.30,  latMs: 350 },
+      { key: 'balanced', name: 'Balanced Workhorse',     short: 'Balanced', color: '#60a5fa', tok: 4000,  whPerKTok: 0.20, usdPerMTok: 3.00,  latMs: 1200 },
+      { key: 'frontier', name: 'Frontier Reasoning',     short: 'Frontier', color: '#f472b6', tok: 12000, whPerKTok: 0.90, usdPerMTok: 15.00, latMs: 9000 }
+    ],
+    inputShare: 0.75,          // share of tokens that are input (cacheable)
+    cacheEnergyFactor: 0.20,   // cached input token energy vs. uncached
+    cacheCostFactor: 0.10,     // cached input token price vs. uncached
+    cacheLatencyGain: 0.35,    // max latency reduction at 100% hit
+    pue: 1.2,                  // data-center power usage effectiveness
+    workDays: 250, businessHours: 10,
+    yearEnergy: 0.78, yearCost: 0.72, yearLatency: 0.90, // per-year multipliers after 2026
+    cleanTPerMWh: 0.02, gasTPerMWh: 0.60,                 // t CO2e per MWh
+    cleanSplit: [0.40, 0.35, 0.25],                       // nuclear, solar+battery, hydro/wind share of clean energy
+    baseline: { mix: [0, 0, 100], cache: 0, clean: 25 },
+    equiv: { solarArrayMWh: 328.5, solarArrayKW: 250, evMWh: 3.6, chillerMW: 1.3 },
+    outcomes: ['Lecture Summaries', 'Autonomous Cowork Runs', 'FOIA Discovery', 'Clinical Triage Notes'],
+    outcomeMatrix: [[0.45, 0.15, 0.20, 0.20], [0.25, 0.30, 0.25, 0.20], [0.10, 0.45, 0.25, 0.20]]
+  };
+
+  function computeScenario(s) {
+    var dy = s.year - 2026;
+    var eY = Math.pow(MODEL.yearEnergy, dy), cY = Math.pow(MODEL.yearCost, dy), lY = Math.pow(MODEL.yearLatency, dy);
+    var hit = s.cache / 100;
+    var eCache = 1 - hit * MODEL.inputShare * (1 - MODEL.cacheEnergyFactor);
+    var cCache = 1 - hit * MODEL.inputShare * (1 - MODEL.cacheCostFactor);
+    var lCache = 1 - hit * MODEL.cacheLatencyGain;
+    var tasks = s.users * s.tasks * MODEL.workDays;
+    var mixSum = s.mix[0] + s.mix[1] + s.mix[2] || 1;
+    var shares = s.mix.map(function (v) { return v / mixSum; });
+    var tier = MODEL.tiers.map(function (t, i) {
+      var n = tasks * shares[i];
+      var tokens = n * t.tok;
+      var wh = tokens / 1000 * t.whPerKTok * eCache * eY * MODEL.pue;
+      var usd = tokens / 1e6 * t.usdPerMTok * cCache * cY;
+      return { n: n, tokens: tokens, mwh: wh / 1e6, usd: usd, lat: t.latMs * lCache * lY, share: shares[i] };
+    });
+    var mwh = 0, usd = 0, tokens = 0;
+    tier.forEach(function (t) { mwh += t.mwh; usd += t.usd; tokens += t.tokens; });
+    var clean = s.clean / 100;
+    var intensity = clean * MODEL.cleanTPerMWh + (1 - clean) * MODEL.gasTPerMWh;
+    var co2 = mwh * intensity;
+    var gen = [clean * MODEL.cleanSplit[0], clean * MODEL.cleanSplit[1], clean * MODEL.cleanSplit[2], 1 - clean].map(function (f) { return f * mwh; });
+    var l3 = [], l3Tasks = [], outMWh = [0, 0, 0, 0], outTasks = [0, 0, 0, 0];
+    tier.forEach(function (t, j) {
+      MODEL.outcomeMatrix[j].forEach(function (f, k) {
+        l3.push(t.mwh * f); l3Tasks.push(t.n * f);
+        outMWh[k] += t.mwh * f; outTasks[k] += t.n * f;
+      });
+    });
+    function pct(p) {
+      var c = 0;
+      for (var i = 0; i < 3; i++) { c += shares[i]; if (shares[i] > 0 && c >= p - 1e-9) return tier[i].lat; }
+      return tier[2].lat;
+    }
+    var tpwh = tokens / Math.max(mwh * 1e6, 1e-9);
+    var score = Math.max(0, Math.min(100, Math.round(100 * (Math.log10(tpwh) - 2.5) / 2.5)));
+    var avgKW = mwh * 1000 / (MODEL.workDays * MODEL.businessHours);
+    return {
+      tasks: tasks, tokens: tokens, mwh: mwh, usd: usd, co2: co2, intensity: intensity, clean: clean,
+      tier: tier, gen: gen, l3: l3, l3Tasks: l3Tasks, outMWh: outMWh, outTasks: outTasks,
+      median: pct(0.5), p90: pct(0.9), tpwh: tpwh, score: score, avgKW: avgKW,
+      perUserMonth: usd / s.users / 12,
+      tokPerSec: tokens / (MODEL.workDays * MODEL.businessHours * 3600),
+      eq: { solar: mwh / MODEL.equiv.solarArrayMWh, ev: mwh / MODEL.equiv.evMWh, chillerMin: mwh / MODEL.equiv.chillerMW * 60 }
+    };
+  }
+
+  function normalizeMix(mix, idx, val) {
+    val = Math.max(0, Math.min(100, Math.round(val)));
+    var others = [0, 1, 2].filter(function (i) { return i !== idx; });
+    var rem = 100 - val;
+    var os = mix[others[0]] + mix[others[1]];
+    var a;
+    if (os <= 0) { a = Math.floor(rem / 2); } else { a = Math.round(mix[others[0]] * rem / os); }
+    var out = mix.slice();
+    out[idx] = val; out[others[0]] = a; out[others[1]] = rem - a;
+    return out;
+  }
+  /* MODEL-END */
+
+  var PRESETS = [
+    { name: 'Naive All-Frontier Campus', desc: '100% frontier reasoning, no caching, gas-heavy grid. Watch the megawatt spike.',
+      v: { users: 25000, tasks: 10, mix: [0, 0, 100], cache: 0, clean: 25, year: 2026 } },
+    { name: 'Smart Model Routing + Caching (Recommended)', desc: '70 / 20 / 10 routing, 65% prompt-cache hit. Cost, latency and energy drop sharply.',
+      v: { users: 25000, tasks: 10, mix: [70, 20, 10], cache: 65, clean: 40, year: 2026 } },
+    { name: 'State Agency 100K-Employee Rollout', desc: 'High daily volume across Copilot Chat and Cowork autonomous runs.',
+      v: { users: 100000, tasks: 18, mix: [55, 30, 15], cache: 55, clean: 40, year: 2026 } },
+    { name: '2028 Clean-Grid Net-Zero Campus', desc: 'Nuclear SMR, solar and battery, plus efficient routing on a 2028 efficiency curve.',
+      v: { users: 25000, tasks: 12, mix: [75, 18, 7], cache: 75, clean: 95, year: 2028 } }
+  ];
+
+  /* ---------------- helpers ---------------- */
+  function $(s) { return document.querySelector(s); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function fmtNum(n, dec) { dec = dec || 0; return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function fmtCompact(n) {
+    var a = Math.abs(n);
+    if (a >= 1e12) return (n / 1e12).toFixed(2) + 'T';
+    if (a >= 1e9) return (n / 1e9).toFixed(a >= 1e10 ? 1 : 2) + 'B';
+    if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 1 : 2) + 'M';
+    if (a >= 1e4) return (n / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'K';
+    if (a >= 100) return fmtNum(n, 0);
+    if (a >= 10) return fmtNum(n, 1);
+    return fmtNum(n, 2);
+  }
+  function fmtUSD(n) { return '$' + fmtCompact(n); }
+  function fmtQty(n) {
+    if (n >= 100) return fmtNum(n, 0);
+    if (n >= 10) return fmtNum(n, 1);
+    if (n >= 1) return fmtNum(n, 2);
+    return fmtNum(n, 3);
+  }
+  function fmtCount(n) { return n >= 10 ? fmtCompact(n) : (n >= 1 ? n.toFixed(1) : n.toFixed(2)); }
+  function fmtMs(ms) { return ms >= 1000 ? (ms / 1000).toFixed(ms >= 10000 ? 0 : 1) + ' s' : Math.round(ms) + ' ms'; }
+  function fmtKW(kw) { if (kw < 1) return Math.round(kw * 1000) + ' W'; return kw >= 1000 ? (kw / 1000).toFixed(2) + ' MW' : (kw >= 10 ? fmtNum(kw, 0) : kw.toFixed(1)) + ' kW'; }
+  function fmtPUM(v) { return '$' + (v < 0.1 ? v.toFixed(3) : v.toFixed(2)); }
+  function pctChange(base, cur) { return base > 0 ? (cur - base) / base : 0; }
+  function fmtPctSigned(p) { var v = Math.round(p * 100); return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hexRgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function rgbHex(r) { return '#' + r.map(function (v) { return ('0' + Math.round(clamp(v, 0, 255)).toString(16)).slice(-2); }).join(''); }
+  function mixHex(a, b, t) { var A = hexRgb(a), B = hexRgb(b); return rgbHex([lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)]); }
+  function rgba(hex, a) { var c = hexRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage unavailable (sandboxed preview) */ } }
+
+  /* ---------------- state ---------------- */
+  var state = JSON.parse(JSON.stringify(PRESETS[1].v));
+  var activePreset = 1;
+  var R = null, B = null;
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var motionOn = !(reduceMQ && reduceMQ.matches);
+
+  /* ---------------- theme ---------------- */
+  var root = document.documentElement;
+  var themeBtn = $('#btnTheme'), themeLabel = $('#themeLabel');
+  function initialTheme() {
+    var saved = safeGet('w2w-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var light = t === 'light';
+    themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
+    themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    readTheme();
+  }
+
+  /* ---------------- controls ---------------- */
+  var usersR = $('#usersR'), tasksR = $('#tasksR'), cacheR = $('#cacheR'), cleanR = $('#cleanR'), yearR = $('#yearR');
+  var mixR = [$('#mix0'), $('#mix1'), $('#mix2')];
+  var LOGU = Math.log(200);
+  function sliderToUsers(v) {
+    var u = 500 * Math.exp(LOGU * v / 1000);
+    if (u < 2000) u = Math.round(u / 50) * 50;
+    else if (u < 20000) u = Math.round(u / 100) * 100;
+    else u = Math.round(u / 500) * 500;
+    return clamp(u, 500, 100000);
+  }
+  function usersToSlider(u) { return Math.round(1000 * Math.log(u / 500) / LOGU); }
+
+  var presetWrap = $('#presets');
+  var presetBtns = PRESETS.map(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'preset'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.desc) + '</small></span>';
+    b.addEventListener('click', function () { applyPreset(i); });
+    presetWrap.appendChild(b);
+    return b;
+  });
+  function setActivePreset(i) {
+    activePreset = i;
+    presetBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+  }
+  function matchPreset() {
+    for (var i = 0; i < PRESETS.length; i++) {
+      var v = PRESETS[i].v;
+      if (v.users === state.users && v.tasks === state.tasks && v.cache === state.cache && v.clean === state.clean && v.year === state.year &&
+          v.mix[0] === state.mix[0] && v.mix[1] === state.mix[1] && v.mix[2] === state.mix[2]) return i;
+    }
+    return -1;
+  }
+  function applyPreset(i) {
+    state = JSON.parse(JSON.stringify(PRESETS[i].v));
+    setActivePreset(i);
+    syncControls();
+    updateAll(true);
+    burst();
+  }
+  function syncControls() {
+    usersR.value = usersToSlider(state.users);
+    tasksR.value = state.tasks; cacheR.value = state.cache; cleanR.value = state.clean; yearR.value = state.year;
+    mixR.forEach(function (r, i) { r.value = state.mix[i]; });
+    syncOutputs();
+  }
+  function syncOutputs() {
+    var c = state.clean / 100, cs = MODEL.cleanSplit;
+    $('#usersO').textContent = fmtNum(state.users);
+    usersR.setAttribute('aria-valuetext', fmtNum(state.users) + ' active users');
+    $('#tasksO').textContent = state.tasks + ' / user / day';
+    tasksR.setAttribute('aria-valuetext', state.tasks + ' tasks per user per day');
+    $('#cacheO').textContent = state.cache + '%';
+    cacheR.setAttribute('aria-valuetext', state.cache + ' percent cache hit rate');
+    $('#cleanO').textContent = state.clean + '%';
+    cleanR.setAttribute('aria-valuetext', state.clean + ' percent clean energy');
+    $('#yearO').textContent = String(state.year);
+    yearR.setAttribute('aria-valuetext', 'Year ' + state.year);
+    var names = ['small efficient models', 'balanced workhorse', 'frontier reasoning'];
+    mixR.forEach(function (r, i) {
+      $('#mix' + i + 'O').textContent = state.mix[i] + '%';
+      r.setAttribute('aria-valuetext', state.mix[i] + ' percent ' + names[i]);
+    });
+    $('#mixS').style.width = state.mix[0] + '%';
+    $('#mixB').style.width = state.mix[1] + '%';
+    $('#mixF').style.width = state.mix[2] + '%';
+    $('#cleanSplit').textContent = 'Nuclear SMR ' + Math.round(c * cs[0] * 100) + '% · Solar + Battery ' + Math.round(c * cs[1] * 100) +
+      '% · Hydro / Wind ' + Math.round(c * cs[2] * 100) + '% · Gas peaker ' + Math.round((1 - c) * 100) + '%';
+  }
+  function onControl() { setActivePreset(matchPreset()); syncOutputs(); updateAll(false); }
+  usersR.addEventListener('input', function () { state.users = sliderToUsers(+usersR.value); onControl(); });
+  tasksR.addEventListener('input', function () { state.tasks = +tasksR.value; onControl(); });
+  cacheR.addEventListener('input', function () { state.cache = +cacheR.value; onControl(); });
+  cleanR.addEventListener('input', function () { state.clean = +cleanR.value; onControl(); });
+  yearR.addEventListener('input', function () { state.year = +yearR.value; onControl(); });
+  mixR.forEach(function (r, i) {
+    r.addEventListener('input', function () {
+      state.mix = normalizeMix(state.mix, i, +r.value);
+      mixR.forEach(function (rr, k) { if (k !== i) rr.value = state.mix[k]; });
+      onControl();
+    });
+  });
+
+  /* ---------------- number tweening ---------------- */
+  var tweens = new Map(), tweenRaf = 0;
+  function setNum(el, value, fmt) {
+    var tw = tweens.get(el);
+    if (!motionOn || !tw) {
+      tweens.set(el, { cur: value, from: value, to: value, t0: 0, fmt: fmt, done: true });
+      el.textContent = fmt(value); return;
+    }
+    tw.from = tw.cur; tw.to = value; tw.t0 = performance.now(); tw.fmt = fmt; tw.done = false;
+    if (!tweenRaf) tweenRaf = requestAnimationFrame(stepTweens);
+  }
+  function stepTweens(now) {
+    tweenRaf = 0; var active = false;
+    tweens.forEach(function (tw, el) {
+      if (tw.done) return;
+      var k = clamp((now - tw.t0) / 480, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      tw.cur = (tw.from > 0 && tw.to > 0) ? Math.exp(lerp(Math.log(tw.from), Math.log(tw.to), e)) : lerp(tw.from, tw.to, e);
+      if (k >= 1) { tw.cur = tw.to; tw.done = true; } else active = true;
+      el.textContent = tw.fmt(tw.cur);
+    });
+    if (active) tweenRaf = requestAnimationFrame(stepTweens);
+  }
+
+  /* ---------------- KPI + comparison rendering ---------------- */
+  function setDelta(el, change, label) {
+    var cls = change < -0.005 ? 'good' : change > 0.005 ? 'bad' : 'neutral';
+    el.className = 'delta ' + cls;
+    el.textContent = (cls === 'neutral' ? 'Same as' : fmtPctSigned(change) + ' vs.') + ' ' + label;
+  }
+  var CMP = [
+    { key: 'mwh', label: 'Annual energy', unit: 'MWh / yr', fmt: function (v) { return fmtQty(v) + ' MWh'; } },
+    { key: 'usd', label: 'Token & compute cost', unit: '$ / yr', fmt: fmtUSD },
+    { key: 'co2', label: 'Carbon footprint', unit: 't CO₂e / yr', fmt: function (v) { return fmtQty(v) + ' t'; } },
+    { key: 'median', label: 'Median latency', unit: 'per response', fmt: fmtMs },
+    { key: 'avgKW', label: 'Avg. load', unit: 'business hours', fmt: fmtKW }
+  ];
+  var cmpWrap = $('#cmpRows');
+  CMP.forEach(function (c) {
+    var row = document.createElement('div');
+    row.className = 'cmp-row';
+    row.innerHTML = '<div class="cmp-label">' + esc(c.label) + '<small>' + esc(c.unit) + '</small></div>' +
+      '<div class="bars"><div class="bar base"><span></span><em></em></div><div class="bar scen"><span></span><em></em></div></div>' +
+      '<div class="cmp-delta"></div>';
+    cmpWrap.appendChild(row);
+    c.el = row;
+  });
+  var WF = ['Unoptimized baseline', '+ Smart model routing', '+ Prompt caching', '+ Cleaner grid = your scenario'];
+  var wfWrap = $('#wfRows');
+  var wfEls = WF.map(function (label, i) {
+    var row = document.createElement('div');
+    row.className = 'wf-row' + (i === 0 ? ' base' : i === WF.length - 1 ? ' final' : '');
+    row.innerHTML = '<div class="cmp-label">' + esc(label) + '</div><div class="bar"><span></span></div><div class="wf-val"></div>';
+    wfWrap.appendChild(row);
+    return row;
+  });
+
+  function renderKPIs(r, b) {
+    setNum($('#kEnergy'), r.mwh, fmtQty);
+    setDelta($('#kEnergyDelta'), pctChange(b.mwh, r.mwh), 'all-frontier baseline');
+    $('#kLoad').innerHTML = 'Avg. business-hours load <b>' + fmtKW(r.avgKW) + '</b> (baseline ' + fmtKW(b.avgKW) + ')';
+    $('#eqSolar').innerHTML = '≈ <b>' + fmtCount(r.eq.solar) + '</b> campus rooftop solar arrays (' + MODEL.equiv.solarArrayKW + ' kW each)';
+    $('#eqEV').innerHTML = '≈ <b>' + fmtCount(r.eq.ev) + '</b> EVs charged for a year';
+    $('#eqChiller').innerHTML = '≈ <b>' + fmtCompact(r.eq.chillerMin) + '</b> minutes of a ' + MODEL.equiv.chillerMW + ' MW campus chiller plant';
+
+    setNum($('#kCarbon'), r.co2, fmtQty);
+    var cs = -pctChange(b.co2, r.co2);
+    setDelta($('#kCarbonDelta'), pctChange(b.co2, r.co2), 'baseline');
+    $('#kIntensity').innerHTML = 'Clean-routing savings <b>' + Math.round(cs * 100) + '%</b> · grid intensity <b>' + fmtNum(r.intensity * 1000) + '</b> g CO₂e/kWh';
+    $('#kCarbonBase').innerHTML = 'Baseline <b>' + fmtQty(b.co2) + ' t</b> → avoided <b>' + fmtQty(Math.max(0, b.co2 - r.co2)) + ' t</b> CO₂e / yr';
+
+    setNum($('#kCost'), r.usd, fmtUSD);
+    setDelta($('#kCostDelta'), pctChange(b.usd, r.usd), 'baseline');
+    var save = b.usd - r.usd;
+    $('#kCostSave').innerHTML = 'Smart-routing savings <b>' + fmtUSD(Math.max(0, save)) + '</b> (' + Math.round(Math.max(0, save / b.usd) * 100) + '%)';
+    $('#kPerUser').innerHTML = '<b>' + fmtPUM(r.perUserMonth) + '</b> per user per month (baseline ' + fmtPUM(b.perUserMonth) + ')';
+    $('#kTokens').innerHTML = '<b>' + fmtCompact(r.tokens) + '</b> tokens · <b>' + fmtCompact(r.tasks) + '</b> tasks per year';
+
+    setNum($('#kLat'), r.median, function (v) { return fmtNum(Math.round(v)) + ' ms'; });
+    setDelta($('#kLatDelta'), pctChange(b.median, r.median), 'baseline');
+    $('#kP90').textContent = fmtMs(r.p90);
+    $('#kTpw').textContent = fmtNum(Math.round(r.tpwh));
+    $('#kScore').textContent = r.score;
+    $('#ringTxt').textContent = r.score;
+    $('#ringFg').setAttribute('stroke-dashoffset', (163.36 * (1 - r.score / 100)).toFixed(2));
+
+    CMP.forEach(function (c) {
+      var bv = b[c.key], rv = r[c.key], mx = Math.max(bv, rv, 1e-12);
+      var bars = c.el.querySelectorAll('.bar');
+      bars[0].firstChild.style.width = Math.max(1.5, bv / mx * 100) + '%';
+      bars[1].firstChild.style.width = Math.max(1.5, rv / mx * 100) + '%';
+      bars[0].querySelector('em').textContent = c.fmt(bv);
+      bars[1].querySelector('em').textContent = c.fmt(rv);
+      var ch = pctChange(bv, rv), d = c.el.querySelector('.cmp-delta');
+      d.textContent = fmtPctSigned(ch);
+      d.className = 'cmp-delta ' + (ch < -0.005 ? 'good' : ch > 0.005 ? 'bad' : 'neutral');
+    });
+
+    var r1 = computeScenario({ users: state.users, tasks: state.tasks, mix: state.mix, cache: 0, clean: MODEL.baseline.clean, year: state.year });
+    var r2 = computeScenario({ users: state.users, tasks: state.tasks, mix: state.mix, cache: state.cache, clean: MODEL.baseline.clean, year: state.year });
+    var steps = [b.co2, r1.co2, r2.co2, r.co2];
+    wfEls.forEach(function (row, i) {
+      row.querySelector('.bar > span').style.width = Math.max(1, steps[i] / Math.max(steps[0], 1e-12) * 100) + '%';
+      var delta = i === 0 ? '' : '<small>' + fmtPctSigned(pctChange(steps[i - 1], steps[i])) + ' step</small>';
+      row.querySelector('.wf-val').innerHTML = fmtQty(steps[i]) + ' t' + delta;
+    });
+
+    var routeSave = 1 - r1.mwh / b.mwh, cacheSave = 1 - r2.mwh / r1.mwh, gridSave = 1 - r.intensity / b.intensity;
+    $('#insRouting').textContent = Math.round(routeSave * 100) + '% less energy';
+    $('#insRoutingTxt').textContent = state.mix[0] + '% of tasks go to small models and only ' + state.mix[2] +
+      '% to frontier reasoning. Frontier reasoning still uses ' + Math.round(r.tier[2].mwh / Math.max(r.mwh, 1e-12) * 100) + '% of the energy.';
+    $('#insCache').textContent = Math.round(cacheSave * 100) + '% less energy';
+    $('#insCacheTxt').textContent = 'At ' + state.cache + '% cache hits, reused system prompts and grounding skip most of their recompute. Cached input is modeled at 20% of normal energy and 10% of normal price.';
+    $('#insGrid').textContent = Math.round(gridSave * 100) + '% cleaner kWh';
+    $('#insGridTxt').textContent = 'At ' + state.clean + '% clean supply, intensity is ' + fmtNum(r.intensity * 1000) + ' g CO₂e/kWh, compared with ' + fmtNum(b.intensity * 1000) + ' g on the gas-heavy baseline grid.';
+    $('#insFin').textContent = fmtPUM(r.perUserMonth) + ' / user / month';
+    $('#insFinTxt').textContent = 'That is ' + fmtUSD(r.usd) + ' a year for ' + fmtNum(state.users) + ' users at ' + state.tasks + ' tasks a day, compared with ' + fmtUSD(b.usd) + ' unoptimized. These are illustrative unit costs, not contracted rates.';
+  }
+
+  function renderFlowTable(r) {
+    var rows = [];
+    var gn = ['Nuclear SMR / Baseload', 'Solar + Battery', 'Hydro / Wind', 'Natural Gas Peaker'];
+    gn.forEach(function (n, i) { rows.push(['Generation', n, fmtQty(r.gen[i]) + ' MWh', Math.round(r.gen[i] / Math.max(r.mwh, 1e-12) * 100) + '% of supply']); });
+    rows.push(['Grid', 'Regional Grid Substation', fmtQty(r.mwh) + ' MWh', fmtNum(r.intensity * 1000) + ' g CO₂e/kWh']);
+    r.tier.forEach(function (t, i) { rows.push(['AI compute', MODEL.tiers[i].name, fmtQty(t.mwh) + ' MWh', fmtCompact(t.n) + ' tasks · ' + fmtMs(t.lat) + ' latency']); });
+    MODEL.outcomes.forEach(function (n, k) { rows.push(['Outcome', n, fmtQty(r.outMWh[k]) + ' MWh', fmtCompact(r.outTasks[k]) + ' tasks / yr']); });
+    $('#flowTable').innerHTML = '<table class="tbl"><caption class="sr-only">Modeled annual flows for the current scenario</caption><thead><tr><th scope="col">Stage</th><th scope="col">Node</th><th scope="col" class="num">Energy / yr</th><th scope="col">Detail</th></tr></thead><tbody>' +
+      rows.map(function (rw) { return '<tr><td>' + rw[0] + '</td><th scope="row">' + esc(rw[1]) + '</th><td class="num">' + rw[2] + '</td><td>' + rw[3] + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+
+  var announceT = 0;
+  function announce() {
+    clearTimeout(announceT);
+    announceT = setTimeout(function () {
+      $('#srStatus').textContent = 'Scenario updated. Energy ' + fmtQty(R.mwh) + ' megawatt hours per year, carbon ' + fmtQty(R.co2) +
+        ' tons, cost ' + fmtUSD(R.usd) + ', median latency ' + Math.round(R.median) + ' milliseconds. Carbon ' +
+        Math.round(-pctChange(B.co2, R.co2) * 100) + ' percent below the all-frontier baseline.';
+    }, 700);
+  }
+
+  function updateAll(isPreset) {
+    R = computeScenario(state);
+    B = computeScenario({ users: state.users, tasks: state.tasks, mix: MODEL.baseline.mix, cache: MODEL.baseline.cache, clean: MODEL.baseline.clean, year: state.year });
+    renderKPIs(R, B);
+    renderFlowTable(R);
+    $('#scenarioName').textContent = (activePreset >= 0 ? PRESETS[activePreset].name : 'Custom scenario') + ' · modeled ' + state.year;
+    CV.setAttribute('aria-label', 'Animated flow observatory. ' + fmtQty(R.mwh) + ' MWh per year flows from a grid that is ' + state.clean +
+      '% clean through the regional substation to AI compute: small models ' + state.mix[0] + '%, balanced ' + state.mix[1] + '%, frontier reasoning ' +
+      state.mix[2] + '% of tasks, then out to lecture summaries, autonomous Cowork runs, FOIA discovery and clinical triage notes. The data table below the canvas has the full values.');
+    setFlowTargets(R, isPreset);
+    if (!motionOn) requestStatic();
+    announce();
+  }
+
+  /* ================= CANVAS OBSERVATORY ================= */
+  var CV = $('#obs'), ctx = CV.getContext('2d'), wrap = $('#canvasWrap');
+  var W = 0, H = 0, DPR = 1, narrow = false, medium = false, time = 0;
+  var GEN = [
+    { name: 'Nuclear SMR / Baseload', short: 'Nuclear SMR', color: '#a78bfa' },
+    { name: 'Solar + Battery', short: 'Solar+Batt', color: '#facc15' },
+    { name: 'Hydro / Wind', short: 'Hydro/Wind', color: '#2dd4bf' },
+    { name: 'Natural Gas Peaker', short: 'Gas Peaker', color: '#fb923c' }
+  ];
+  var OUT = [
+    { name: 'Lecture Summaries', short: 'Lectures', mid: 'Lecture Summaries', color: '#fde68a' },
+    { name: 'Autonomous Cowork Runs', short: 'Cowork', mid: 'Cowork Runs', color: '#c4b5fd' },
+    { name: 'FOIA Discovery', short: 'FOIA', mid: 'FOIA Discovery', color: '#93c5fd' },
+    { name: 'Clinical Triage Notes', short: 'Clinical', mid: 'Clinical Triage', color: '#fda4af' }
+  ];
+  var SUBC = '#67e8f9';
+  var TIER_LABEL = ['Small Efficient', 'Balanced Workhorse', 'Frontier Reasoning'];
+  var TH = { dark: true, ink: '#e7eefb', muted: '#97a6c4', pill: 'rgba(13,21,38,.86)', line: 'rgba(148,163,184,.25)', bg: '#0a1122' };
+
+  // flows: [gen0..3, tier0..2, l3 0..11, total]
+  var NF = 4 + 3 + 12 + 1;
+  var flowT = new Float64Array(NF), flowD = new Float64Array(NF);
+  var tierLat = [350, 1200, 9000], l3Tasks = new Float64Array(12), totalTasks = 1, gridColor = '#fb923c';
+  var flowsInit = false;
+
+  function setFlowTargets(r) {
+    for (var i = 0; i < 4; i++) flowT[i] = r.gen[i];
+    for (i = 0; i < 3; i++) { flowT[4 + i] = r.tier[i].mwh; tierLat[i] = r.tier[i].lat; }
+    for (i = 0; i < 12; i++) { flowT[7 + i] = r.l3[i]; l3Tasks[i] = r.l3Tasks[i]; }
+    flowT[19] = r.mwh;
+    totalTasks = r.tasks;
+    gridColor = mixHex('#fb923c', '#2dd4bf', Math.round(r.clean * 20) / 20);
+    if (!flowsInit || !motionOn) { flowD.set(flowT); flowsInit = true; }
+  }
+
+  function readTheme() {
+    var cs = getComputedStyle(root);
+    TH.dark = root.getAttribute('data-theme') !== 'light';
+    TH.ink = cs.getPropertyValue('--ink').trim() || '#e7eefb';
+    TH.muted = cs.getPropertyValue('--muted').trim() || '#97a6c4';
+    TH.pill = TH.dark ? 'rgba(10,17,34,.86)' : 'rgba(255,255,255,.9)';
+    TH.line = TH.dark ? 'rgba(148,163,184,.28)' : 'rgba(30,41,59,.18)';
+    TH.bg = cs.getPropertyValue('--bg-2').trim() || '#0a1122';
+    spriteCache.clear();
+    buildBg();
+    if (!motionOn) requestStatic();
+  }
+
+  var spriteCache = new Map();
+  function sprite(hex) {
+    var key = hex + (TH.dark ? 'd' : 'l');
+    var s = spriteCache.get(key);
+    if (s) return s;
+    var c = document.createElement('canvas'), Rr = 32;
+    c.width = c.height = Rr * 2;
+    var g = c.getContext('2d'), rg = g.createRadialGradient(Rr, Rr, 0, Rr, Rr, Rr), col = hexRgb(hex);
+    if (TH.dark) {
+      rg.addColorStop(0, 'rgba(255,255,255,1)');
+      rg.addColorStop(0.16, 'rgba(' + col + ',0.95)');
+      rg.addColorStop(0.42, 'rgba(' + col + ',0.32)');
+      rg.addColorStop(1, 'rgba(' + col + ',0)');
+    } else {
+      var d = col.map(function (v) { return Math.round(v * 0.62); });
+      rg.addColorStop(0, 'rgba(' + d + ',1)');
+      rg.addColorStop(0.28, 'rgba(' + d + ',0.85)');
+      rg.addColorStop(0.5, 'rgba(' + col + ',0.25)');
+      rg.addColorStop(1, 'rgba(' + col + ',0)');
+    }
+    g.fillStyle = rg; g.fillRect(0, 0, Rr * 2, Rr * 2);
+    spriteCache.set(key, c);
+    return c;
+  }
+
+  var bgCanvas = document.createElement('canvas');
+  function buildBg() {
+    if (!W || !H) return;
+    bgCanvas.width = Math.round(W * DPR); bgCanvas.height = Math.round(H * DPR);
+    var g = bgCanvas.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.fillStyle = TH.bg; g.fillRect(0, 0, W, H);
+    var rg = g.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.45, Math.max(W, H) * 0.65);
+    rg.addColorStop(0, TH.dark ? 'rgba(56,225,255,0.10)' : 'rgba(14,165,233,0.08)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    g.fillStyle = TH.dark ? 'rgba(148,163,184,0.13)' : 'rgba(30,41,59,0.10)';
+    for (var x = 14; x < W; x += 26) for (var y = 14; y < H; y += 26) g.fillRect(x, y, 1.2, 1.2);
+  }
+
+  function resize() {
+    var rect = wrap.getBoundingClientRect();
+    var w = Math.max(280, Math.round(rect.width)), h = Math.max(360, Math.round(rect.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (w === W && h === H && dpr === DPR) return;
+    W = w; H = h; DPR = dpr;
+    CV.width = Math.round(W * DPR); CV.height = Math.round(H * DPR);
+    CV.style.width = W + 'px'; CV.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildBg();
+    if (!motionOn) requestStatic();
+  }
+
+  /* ---- layout ---- */
+  var G = null; // geometry
+  function spread(ys, minGap, lo, hi) {
+    var o = ys.slice(), n = o.length, i;
+    for (i = 1; i < n; i++) if (o[i] < o[i - 1] + minGap) o[i] = o[i - 1] + minGap;
+    if (o[n - 1] > hi) { o[n - 1] = hi; for (i = n - 2; i >= 0; i--) if (o[i] > o[i + 1] - minGap) o[i] = o[i + 1] - minGap; }
+    if (o[0] < lo) { o[0] = lo; for (i = 1; i < n; i++) if (o[i] < o[i - 1] + minGap) o[i] = o[i - 1] + minGap; }
+    return o;
+  }
+  function layout() {
+    var f = flowD, total = Math.max(f[19], 1e-12);
+    narrow = W < 720; medium = !narrow && W < 940;
+    var nodeW = narrow ? 9 : 14, subW = nodeW + 6;
+    var padL = 14 + measureCol(function (i) { return [genName(i), genVal(i)]; }, 4);
+    var padR = 18 + nodeW + measureCol(function (i) { return [outName(i), outVal(i)]; }, 4);
+    var maxPad = W * (narrow ? 0.3 : 0.24);
+    padL = Math.min(padL, maxPad); padR = Math.min(padR, maxPad);
+    var top = narrow ? 78 : 84, telemH = narrow ? 76 : 62, bottom = telemH + 24;
+    var x0 = padL, x3 = W - padR - nodeW, x1 = x0 + (x3 - x0) * 0.30, x2 = x0 + (x3 - x0) * 0.60;
+    var availH = Math.max(140, H - top - bottom);
+    var gap = narrow ? 14 : 18;
+    var norm = clamp((Math.log10(total) + 2) / 6.2, 0, 1);
+    var T = Math.min(availH - gap * 3, Math.max(22, availH * (0.24 + 0.6 * norm)));
+    var sc = T / total, i, j, k;
+
+    var gen = [], y = top + (availH - (T + gap * 3)) / 2;
+    for (i = 0; i < 4; i++) { var h = f[i] * sc; gen.push({ x: x0, y: y, h: h }); y += h + gap; }
+    var sub = { x: x1 - subW / 2, y: top + (availH - T) / 2, w: subW, h: T };
+    var clu = []; y = top + (availH - (T + gap * 2)) / 2;
+    for (j = 0; j < 3; j++) { h = f[4 + j] * sc; clu.push({ x: x2 - nodeW / 2, y: y, h: h }); y += h + gap; }
+    var outH = [0, 0, 0, 0];
+    for (j = 0; j < 3; j++) for (k = 0; k < 4; k++) outH[k] += f[7 + j * 4 + k] * sc;
+    var out = []; y = top + (availH - (T + gap * 3)) / 2;
+    for (k = 0; k < 4; k++) { out.push({ x: x3, y: y, h: outH[k] }); y += outH[k] + gap; }
+
+    var links = [], cum = 0, w;
+    for (i = 0; i < 4; i++) {
+      w = f[i] * sc;
+      links.push({ xs: x0 + nodeW, ys: gen[i].y + w / 2, xt: sub.x, yt: sub.y + cum + w / 2, w: w, c0: GEN[i].color, c1: SUBC });
+      cum += w;
+    }
+    cum = 0;
+    for (j = 0; j < 3; j++) {
+      w = f[4 + j] * sc;
+      links.push({ xs: sub.x + subW, ys: sub.y + cum + w / 2, xt: clu[j].x, yt: clu[j].y + w / 2, w: w, c0: SUBC, c1: MODEL.tiers[j].color });
+      cum += w;
+    }
+    var outCum = [0, 0, 0, 0];
+    for (j = 0; j < 3; j++) {
+      cum = 0;
+      for (k = 0; k < 4; k++) {
+        w = f[7 + j * 4 + k] * sc;
+        links.push({ xs: clu[j].x + nodeW, ys: clu[j].y + cum + w / 2, xt: x3, yt: out[k].y + outCum[k] + w / 2, w: w, c0: MODEL.tiers[j].color, c1: OUT[k].color });
+        cum += w; outCum[k] += w;
+      }
+    }
+    G = { gen: gen, sub: sub, clu: clu, out: out, links: links, nodeW: nodeW, top: top, telemH: telemH, x0: x0, x1: x1, x2: x2, x3: x3, T: T, availH: availH };
+  }
+
+  function fs1() { return narrow ? 10 : 12.5; }
+  function fs2() { return narrow ? 9 : 11; }
+  function genName(i) { return narrow || medium ? GEN[i].short : GEN[i].name; }
+  function genVal(i) { return R ? fmtQty(R.gen[i]) + ' MWh · ' + Math.round(R.gen[i] / Math.max(R.mwh, 1e-12) * 100) + '%' : ''; }
+  function outName(i) { return narrow ? OUT[i].short : medium ? OUT[i].mid : OUT[i].name; }
+  function outVal(i) { return R ? fmtCompact(R.outTasks[i]) + (narrow ? '/yr' : ' tasks/yr') : ''; }
+  function measureCol(fn, n) {
+    var m = 0;
+    for (var i = 0; i < n; i++) {
+      var l = fn(i);
+      ctx.font = '700 ' + fs1() + 'px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
+      m = Math.max(m, ctx.measureText(l[0]).width);
+      ctx.font = '500 ' + fs2() + 'px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
+      m = Math.max(m, ctx.measureText(l[1]).width);
+    }
+    return Math.ceil(m);
+  }
+
+  /* ---- particles ---- */
+  var P = [], MAXP = 1600, spawnAcc = new Float64Array(19), linkSpeed = new Float64Array(19), linkRate = new Float64Array(19);
+  function volNorm() { return clamp((Math.log10(Math.max(totalTasks, 1)) - 5.3) / 3.8, 0, 1); }
+  function computeRates() {
+    var vn = volNorm(), total = Math.max(flowD[19], 1e-12);
+    var base = (24 + 130 * vn) * clamp(W / 1100, 0.45, 1), sp = 0.2 + 0.26 * vn;
+    for (var i = 0; i < 19; i++) {
+      var share;
+      if (i < 4) share = flowD[i] / total;
+      else if (i < 7) share = flowD[i] / total;
+      else share = l3Tasks[i - 7] / Math.max(totalTasks, 1);
+      linkRate[i] = base * share;
+      if (i < 7) linkSpeed[i] = sp;
+      else { var lat = tierLat[Math.floor((i - 7) / 4)]; linkSpeed[i] = clamp(1.05 - 0.38 * Math.log10(lat / 100), 0.14, 1.1); }
+    }
+  }
+  function particleColor(i) { return i < 4 ? GEN[i].color : i < 7 ? gridColor : MODEL.tiers[Math.floor((i - 7) / 4)].color; }
+  function particleSize(i) {
+    var vn = volNorm();
+    if (i < 7) return 1.6 + 1.6 * vn;
+    return 1.4 + MODEL.tiers[Math.floor((i - 7) / 4)].tok / 5200;
+  }
+  function updateParticles(dt) {
+    computeRates();
+    for (var i = 0; i < 19; i++) {
+      if (!G || G.links[i].w < 0.35) { spawnAcc[i] = 0; continue; }
+      spawnAcc[i] += linkRate[i] * dt;
+      while (spawnAcc[i] >= 1) {
+        spawnAcc[i] -= 1;
+        if (P.length < MAXP) P.push({ i: i, t: 0, lane: (Math.random() - 0.5) * 0.8, j: 0.85 + Math.random() * 0.3 });
+      }
+    }
+    for (var k = P.length - 1; k >= 0; k--) {
+      var p = P[k];
+      p.t += linkSpeed[p.i] * p.j * dt;
+      if (p.t >= 1 || (G && G.links[p.i].w < 0.2)) { P[k] = P[P.length - 1]; P.pop(); }
+    }
+  }
+  function bez(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+
+  /* ---- telemetry ---- */
+  var TELN = 220, tel = new Float64Array(TELN), telHead = 0, telAcc = 0, telFilled = false;
+  function telSample(tm, rnd) {
+    var kw = R ? R.avgKW : 0;
+    return kw * (1 + 0.06 * Math.sin(tm * 1.7) + 0.035 * Math.sin(tm * 4.3 + 1.2) + rnd);
+  }
+  function updateTelemetry(dt) {
+    telAcc += dt;
+    if (!telFilled) { for (var i = 0; i < TELN; i++) tel[i] = telSample(time - (TELN - i) * 0.05, 0); telFilled = true; }
+    while (telAcc >= 0.05) { telAcc -= 0.05; tel[telHead] = telSample(time, (Math.random() - 0.5) * 0.04); telHead = (telHead + 1) % TELN; }
+  }
+  function fillStaticTelemetry() { for (var i = 0; i < TELN; i++) tel[i] = telSample(i * 0.05, 0); telHead = 0; telFilled = true; }
+
+  /* ---- drawing ---- */
+  function rr(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function ribbon(L) {
+    if (L.w < 0.25) return;
+    var xm = (L.xs + L.xt) / 2, h = L.w / 2;
+    ctx.beginPath();
+    ctx.moveTo(L.xs, L.ys - h);
+    ctx.bezierCurveTo(xm, L.ys - h, xm, L.yt - h, L.xt, L.yt - h);
+    ctx.lineTo(L.xt, L.yt + h);
+    ctx.bezierCurveTo(xm, L.yt + h, xm, L.ys + h, L.xs, L.ys + h);
+    ctx.closePath();
+    var a = TH.dark ? 0.24 : 0.30;
+    var g = ctx.createLinearGradient(L.xs, 0, L.xt, 0);
+    g.addColorStop(0, rgba(L.c0, a)); g.addColorStop(1, rgba(L.c1, a));
+    ctx.fillStyle = g; ctx.fill();
+  }
+  function node(x, y, w, h, color, glow) {
+    h = Math.max(h, 2);
+    var a = TH.dark ? 1 : 0.45, g = glow * 0.5;
+    ctx.fillStyle = rgba(color, 0.10 * a); rr(x - g, y - g, w + g * 2, h + g * 2, 6 + g); ctx.fill();
+    ctx.fillStyle = rgba(color, 0.18 * a); rr(x - g * 0.45, y - g * 0.45, w + g * 0.9, h + g * 0.9, 5); ctx.fill();
+    ctx.fillStyle = color; rr(x, y, w, h, 3); ctx.fill();
+  }
+  function text(str, x, y, opt) {
+    ctx.font = (opt.weight || 600) + ' ' + (opt.size || 12) + 'px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
+    ctx.fillStyle = opt.color || TH.ink; ctx.textAlign = opt.align || 'left'; ctx.textBaseline = opt.base || 'middle';
+    ctx.fillText(str, x, y);
+  }
+  var pillMaxX = 0;
+  function pill(cx, cy, lines, align, leds) {
+    var fs1 = narrow ? 10 : 12, fs2 = narrow ? 9 : 11;
+    ctx.font = '700 ' + fs1 + 'px "Segoe UI",system-ui,sans-serif'; var w1 = ctx.measureText(lines[0]).width;
+    ctx.font = '500 ' + fs2 + 'px "Segoe UI",system-ui,sans-serif'; var w2 = ctx.measureText(lines[1]).width;
+    var one = !lines[1];
+    var w = Math.max(w1, one ? 0 : w2, leds ? 64 : 0) + 16, h = (one ? 18 : (narrow ? 30 : 36)) + (leds ? 8 : 0);
+    var x = align === 'center' ? cx - w / 2 : cx, y = cy - h / 2;
+    x = clamp(x, 4, (pillMaxX || W) - w - 4);
+    ctx.save();
+    ctx.fillStyle = TH.pill; ctx.strokeStyle = leds ? rgba(leds.color, 0.6) : TH.line; ctx.lineWidth = 1;
+    rr(x, y, w, h, 8); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    text(lines[0], x + 8, y + (one ? 9 : narrow ? 10 : 12), { size: fs1, weight: 700 });
+    if (!one) text(lines[1], x + 8, y + (narrow ? 22 : 26), { size: fs2, weight: 500, color: TH.muted });
+    if (leds) {
+      var n = 10, step = 6, lx = x + 8, ly = y + h - 8;
+      for (var i = 0; i < n; i++) {
+        var on = ((Math.sin(i * 12.9898 + Math.floor(time * (3 + leds.rate * 9)) * 78.233) * 43758.5453) % 1 + 1) % 1 < leds.util;
+        ctx.fillStyle = on ? leds.color : TH.line;
+        ctx.fillRect(lx + i * step, ly - 2, 4, 3);
+      }
+    }
+  }
+
+  function draw(staticMode) {
+    if (!W || !H) return;
+    layout();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+    // column headers
+    var hy = narrow ? 18 : 24, hs = narrow ? 9 : 10.5;
+    text('GENERATION', 12, hy, { size: hs, weight: 800, color: TH.muted, align: 'left' });
+    if (!narrow) text('REGIONAL GRID', G.x1, hy, { size: hs, weight: 800, color: TH.muted, align: 'center' });
+    text('AI COMPUTE', G.x2, hy, { size: hs, weight: 800, color: TH.muted, align: 'center' });
+    text(narrow || medium ? 'OUTCOMES' : 'CAMPUS & CIVIC OUTCOMES', W - 12, hy, { size: hs, weight: 800, color: TH.muted, align: 'right' });
+
+    // ribbons
+    for (var i = 0; i < G.links.length; i++) ribbon(G.links[i]);
+
+    // particles
+    ctx.globalCompositeOperation = TH.dark ? 'lighter' : 'source-over';
+    if (staticMode) {
+      computeRates();
+      for (i = 0; i < 19; i++) {
+        var L = G.links[i]; if (L.w < 0.35) continue;
+        var n = clamp(Math.round(linkRate[i] * 0.22), 2, 14), spr = sprite(particleColor(i)), s = particleSize(i);
+        for (var q = 0; q < n; q++) {
+          var t = (q + 0.5) / n, lane = (((q * 0.618 + i * 0.37) % 1) - 0.5) * 0.7;
+          var xm = (L.xs + L.xt) / 2, px = bez(L.xs, xm, xm, L.xt, t), py = bez(L.ys, L.ys, L.yt, L.yt, t) + lane * L.w;
+          ctx.drawImage(spr, px - s * 2.4, py - s * 2.4, s * 4.8, s * 4.8);
+        }
+      }
+    } else {
+      for (var k = 0; k < P.length; k++) {
+        var p = P[k], Lk = G.links[p.i]; if (Lk.w < 0.35) continue;
+        var xmk = (Lk.xs + Lk.xt) / 2, x = bez(Lk.xs, xmk, xmk, Lk.xt, p.t), y = bez(Lk.ys, Lk.ys, Lk.yt, Lk.yt, p.t) + p.lane * Lk.w;
+        var sz = particleSize(p.i);
+        ctx.globalAlpha = Math.min(1, p.t * 10, (1 - p.t) * 10);
+        ctx.drawImage(sprite(particleColor(p.i)), x - sz * 2.4, y - sz * 2.4, sz * 4.8, sz * 4.8);
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    // nodes
+    var pulse = staticMode ? 0 : Math.sin(time * 2.2);
+    G.gen.forEach(function (n, gi) { node(n.x, n.y, G.nodeW, n.h, GEN[gi].color, 16 + 6 * Math.sin(time * 2 + gi)); });
+    var sb = G.sub;
+    node(sb.x, sb.y, sb.w, sb.h, SUBC, 26 + 10 * pulse);
+    if (!staticMode && sb.h > 6) {
+      var sy = sb.y + ((time * 0.55) % 1) * sb.h;
+      var sg = ctx.createLinearGradient(sb.x - 14, 0, sb.x + sb.w + 14, 0);
+      sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, TH.dark ? 'rgba(255,255,255,0.95)' : 'rgba(8,47,73,0.8)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sg; ctx.fillRect(sb.x - 14, sy - 1, sb.w + 28, 2);
+    }
+    G.clu.forEach(function (n, ci) { node(n.x, n.y, G.nodeW, n.h, MODEL.tiers[ci].color, 18 + 5 * Math.sin(time * 3 + ci)); });
+    G.out.forEach(function (n, oi) { node(n.x, n.y, G.nodeW, n.h, OUT[oi].color, 14); });
+
+    // labels
+    var r = R, f1 = fs1(), f2 = fs2(), mg = narrow ? 30 : 36;
+    var lo = G.top - 6, hi = H - G.telemH - 34;
+    var gy = spread(G.gen.map(function (n) { return n.y + n.h / 2; }), mg, lo, hi);
+    G.gen.forEach(function (n, gi) {
+      var lx = G.x0 - 10;
+      text(genName(gi), lx, gy[gi] - 7, { size: f1, weight: 700, align: 'right' });
+      text(genVal(gi), lx, gy[gi] + 8, { size: f2, weight: 500, color: TH.muted, align: 'right' });
+    });
+    if (narrow) {
+      text('Grid Substation', G.x1, sb.y + sb.h + 14, { size: f1, weight: 700, align: 'center' });
+      text(fmtQty(r.mwh) + ' MWh · ' + state.clean + '% clean', G.x1, sb.y + sb.h + 27, { size: f2, weight: 500, color: TH.muted, align: 'center' });
+    } else {
+      text('Regional Grid Substation', G.x1, sb.y - 30, { size: f1, weight: 700, align: 'center' });
+      text(fmtQty(r.mwh) + ' MWh · ' + state.clean + '% clean', G.x1, sb.y - 14, { size: f2, weight: 500, color: TH.muted, align: 'center' });
+    }
+
+    pillMaxX = narrow ? W : G.x3 - 4;
+    var cy = spread(G.clu.map(function (n) { return n.y + n.h / 2; }), narrow ? 44 : 50, lo, hi);
+    G.clu.forEach(function (n, ci) {
+      var t = r.tier[ci];
+      var l1 = narrow || medium ? MODEL.tiers[ci].short + ' · ' + state.mix[ci] + '%' : TIER_LABEL[ci] + ' · ' + state.mix[ci] + '%';
+      if (narrow) l1 = MODEL.tiers[ci].short + ' ' + state.mix[ci] + '% · ' + fmtMs(t.lat);
+      var l2 = narrow ? '' : medium ? fmtMs(t.lat) + ' median' : fmtQty(t.mwh) + ' MWh · ' + fmtMs(t.lat);
+      pill(narrow ? n.x + G.nodeW / 2 : n.x + G.nodeW + 8, cy[ci], [l1, l2], narrow ? 'center' : 'left',
+        { color: MODEL.tiers[ci].color, util: clamp(t.share * 1.2 + 0.08, 0.08, 0.95), rate: t.share });
+    });
+
+    var oy = spread(G.out.map(function (n) { return n.y + n.h / 2; }), mg, lo, hi);
+    G.out.forEach(function (n, oi) {
+      var lx = G.x3 + G.nodeW + 10;
+      text(outName(oi), lx, oy[oi] - 7, { size: f1, weight: 700 });
+      text(outVal(oi), lx, oy[oi] + 8, { size: f2, weight: 500, color: TH.muted });
+    });
+
+    drawTelemetry(staticMode);
+  }
+
+  function drawTelemetry(staticMode) {
+    var th = G.telemH, x = 10, y = H - th - 10, w = W - 20;
+    ctx.save();
+    ctx.fillStyle = TH.pill; ctx.strokeStyle = TH.line; ctx.lineWidth = 1;
+    rr(x, y, w, th, 10); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    var r = R, idx = (telHead - 1 + TELN) % TELN, cur = tel[idx] || r.avgKW;
+    var blink = staticMode || Math.sin(time * 6) > -0.2;
+    ctx.fillStyle = blink ? (TH.dark ? '#34d399' : '#047857') : 'rgba(52,211,153,0.25)';
+    ctx.beginPath(); ctx.arc(x + 14, y + 15, 4, 0, Math.PI * 2); ctx.fill();
+    var fsz = narrow ? 9.5 : 11;
+    text(narrow ? 'LIVE SUBSTATION → RACK (modeled)' : 'LIVE SUBSTATION → RACK TELEMETRY · modeled signal', x + 24, y + 15, { size: fsz, weight: 800, color: TH.muted });
+    var temp = 21.5 + 5 * clamp(Math.log10(Math.max(r.avgKW, 0.01) + 1) / 4, 0, 1) + (cur / Math.max(r.avgKW, 1e-9) - 1) * 6;
+    var variants = [
+      'Load ' + fmtKW(cur) + ' · Feeder 13.2 kV · PUE ' + MODEL.pue.toFixed(2) + ' · Rack inlet ' + temp.toFixed(1) + ' °C · ' + fmtNum(r.intensity * 1000) + ' g CO₂e/kWh · ' + fmtCompact(r.tokPerSec) + ' tokens/s',
+      'Load ' + fmtKW(cur) + ' · PUE ' + MODEL.pue.toFixed(2) + ' · Rack inlet ' + temp.toFixed(1) + ' °C · ' + fmtNum(r.intensity * 1000) + ' g/kWh · ' + fmtCompact(r.tokPerSec) + ' tok/s',
+      'Load ' + fmtKW(cur) + ' · ' + fmtNum(r.intensity * 1000) + ' g/kWh · ' + fmtCompact(r.tokPerSec) + ' tok/s'
+    ];
+    var lfs = narrow ? 10 : 12, line2 = variants[2], tw = 0;
+    ctx.font = '600 ' + lfs + 'px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
+    for (var vi = 0; vi < variants.length; vi++) {
+      tw = ctx.measureText(variants[vi]).width;
+      if (narrow ? tw <= w - 24 : tw <= w - 24 - 180) { line2 = variants[vi]; break; }
+      line2 = variants[vi];
+    }
+    tw = ctx.measureText(line2).width;
+    text(line2, x + 12, y + (narrow ? 33 : 40), { size: lfs, weight: 600, color: TH.ink });
+
+    var sx, sw, sy, sh;
+    if (narrow) { sx = x + 12; sw = w - 24; sy = y + 46; sh = th - 54; }
+    else { sx = x + 12 + tw + 24; sw = x + w - 14 - sx; sy = y + 10; sh = th - 20; }
+    if (sw < 40) return;
+    var mn = Infinity, mx = -Infinity, i;
+    for (i = 0; i < TELN; i++) { mn = Math.min(mn, tel[i]); mx = Math.max(mx, tel[i]); }
+    if (!(mx > mn)) { mx = mn + 1; }
+    var pad = (mx - mn) * 0.25; mn -= pad; mx += pad;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx, sy, sw, sh); ctx.clip();
+    ctx.beginPath();
+    for (i = 0; i < TELN; i++) {
+      var v = tel[(telHead + i) % TELN], px = sx + i / (TELN - 1) * sw, py = sy + sh - (v - mn) / (mx - mn) * sh;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    if (TH.dark) { ctx.strokeStyle = rgba(gridColor, 0.25); ctx.lineWidth = 5; ctx.stroke(); }
+    ctx.strokeStyle = gridColor; ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.lineTo(sx + sw, sy + sh); ctx.lineTo(sx, sy + sh); ctx.closePath();
+    var fg = ctx.createLinearGradient(0, sy, 0, sy + sh);
+    fg.addColorStop(0, rgba(gridColor, 0.28)); fg.addColorStop(1, rgba(gridColor, 0));
+    ctx.fillStyle = fg; ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---- loop ---- */
+  var rafId = 0, last = 0, onScreen = true, staticPending = false;
+  function frame(ts) {
+    rafId = 0;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 1 / 60;
+    last = ts; time += dt;
+    var k = 1 - Math.exp(-dt * 5);
+    for (var i = 0; i < NF; i++) flowD[i] = lerp(flowD[i], flowT[i], k);
+    updateParticles(dt);
+    updateTelemetry(dt);
+    draw(false);
+    if (motionOn && onScreen) rafId = requestAnimationFrame(frame);
+  }
+  function startLoop() { if (!rafId && motionOn && onScreen) { last = 0; rafId = requestAnimationFrame(frame); } }
+  function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+  function requestStatic() {
+    if (motionOn || staticPending || !R) return;
+    staticPending = true;
+    requestAnimationFrame(function () { staticPending = false; flowD.set(flowT); fillStaticTelemetry(); draw(true); });
+  }
+  function prewarm() {
+    flowD.set(flowT);
+    for (var s = 0; s < 150; s++) { time += 1 / 50; layout(); updateParticles(1 / 50); updateTelemetry(1 / 50); }
+  }
+  function burst() {
+    if (!motionOn || !G) return;
+    for (var i = 0; i < 4; i++) { if (G.links[i].w < 0.35) continue; for (var q = 0; q < 10; q++) if (P.length < MAXP) P.push({ i: i, t: Math.random() * 0.12, lane: (Math.random() - 0.5) * 0.8, j: 1.2 + Math.random() * 0.5 }); }
+  }
+
+  var motionBtn = $('#btnMotion');
+  function setMotion(on) {
+    motionOn = on;
+    motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    motionBtn.textContent = on ? 'Pause animation' : 'Play animation';
+    if (on) { flowD.set(flowT); startLoop(); } else { stopLoop(); requestStatic(); }
+  }
+  motionBtn.addEventListener('click', function () { setMotion(!motionOn); });
+  if (reduceMQ) {
+    var onReduce = function () { setMotion(!reduceMQ.matches); };
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
+  }
+
+  /* ================= DIALOGS ================= */
+  var briefDlg = $('#briefDlg'), coworkDlg = $('#coworkDlg'), lastTrigger = null;
+  function openDlg(d, trigger) {
+    lastTrigger = trigger || null;
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    var f = d.querySelector('[data-close]'); if (f) f.focus();
+  }
+  function closeDlg(d) {
+    if (typeof d.close === 'function') d.close(); else { d.removeAttribute('open'); }
+  }
+  [briefDlg, coworkDlg].forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (e.target === d) closeDlg(d);
+      var c = e.target.closest ? e.target.closest('[data-close]') : null;
+      if (c) closeDlg(d);
+    });
+    d.addEventListener('close', function () { document.body.classList.remove('print-brief'); if (lastTrigger) lastTrigger.focus(); });
+  });
+
+  function recommendations(r, b) {
+    var recs = [];
+    var front = state.mix[2], small = state.mix[0];
+    recs.push(['Adopt a model-routing policy',
+      front > 20
+        ? 'This scenario routes ' + front + '% of tasks to frontier reasoning, which drives ' + Math.round(r.tier[2].mwh / Math.max(r.mwh, 1e-12) * 100) + '% of modeled energy. Make efficient models the default. Allow frontier reasoning by exception through an approved use-case list such as legal analysis, research synthesis or complex FOIA review.'
+        : 'Keep efficient models as the default for ' + small + '% of tasks, and keep frontier reasoning (' + front + '%) to approved, high-value use cases. Review the routing mix every quarter against quality feedback.']);
+    recs.push(['Treat prompt-cache hit rate as a FinOps KPI',
+      state.cache < 50
+        ? 'Cache hits are ' + state.cache + '%. Standardize system prompts, shared templates and reusable grounding so repeated context is served from cache. That is a low-effort lever.'
+        : 'At ' + state.cache + '% cache hits, protect the gain. Version-control shared prompts and templates, and alert when the hit rate drifts below target.']);
+    recs.push(['Department-level showback and budgets',
+      'Modeled cost is ' + fmtPUM(r.perUserMonth) + ' per user per month. Show consumption back by college, department or agency (Copilot credits, Azure AI token spend) with monthly budgets and anomaly alerts before you move to chargeback.']);
+    recs.push(['Govern autonomous agents',
+      'Inventory Cowork runs and Copilot Studio agents with named owners, run caps, approval gates for actions that send or modify data, and regular review of consumption and audit logs. Autonomous runs are where volume can grow without a matching rise in value.']);
+    recs.push(['Protect sensitive workloads first',
+      'Before FOIA discovery and clinical triage use cases go live, enforce sensitivity labels, DLP, retention and Purview audit, and confirm eDiscovery hold processes. Clinical notes need HIPAA-aligned review, and student data falls under FERPA obligations.']);
+    recs.push([state.clean < 60 ? 'Shift deferrable work to cleaner energy' : 'Report with provider data, not models',
+      state.clean < 60
+        ? 'At ' + state.clean + '% clean supply, schedule deferrable batch work (transcript backlogs, bulk FOIA review) for lower-carbon hours or regions where policy allows. Include AI in Scope 2 and 3 conversations using provider-reported emissions data.'
+        : 'With a ' + state.clean + '% clean grid, carbon falls ' + Math.round(-pctChange(b.co2, r.co2) * 100) + '% against the baseline. For sustainability reporting, use provider-reported emissions and energy data, not these modeled values.']);
+    recs.push(['Confirm cloud-specific availability (GCC, GCC High, DoD)',
+      'Model tiers, Copilot Cowork and agent capabilities can reach Commercial before GCC, GCC High and DoD. Confirm what is available in your tenant\u2019s cloud with your tenant administrator and Microsoft account team before you plan around a specific tier.']);
+    recs.push(['Validate with a 30- to 60-day measured pilot',
+      'Replace the illustrative unit costs and energy factors with contracted pricing, usage reports and provider telemetry. Then re-run this model to set budget guardrails.']);
+    return recs;
+  }
+
+  function buildBrief() {
+    var r = R, b = B;
+    var now = new Date();
+    var dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    var scen = activePreset >= 0 ? PRESETS[activePreset].name : 'Custom scenario';
+    var params = [
+      ['Scenario', scen], ['Active users', fmtNum(state.users)], ['Daily tasks per user', String(state.tasks)],
+      ['Routing mix (small / balanced / frontier)', state.mix.join('% / ') + '%'], ['Prompt caching hit rate', state.cache + '%'],
+      ['Grid clean-energy share', state.clean + '%'], ['Projection year', String(state.year)]
+    ];
+    var results = [
+      ['Annual energy', fmtQty(b.mwh) + ' MWh', fmtQty(r.mwh) + ' MWh', fmtPctSigned(pctChange(b.mwh, r.mwh))],
+      ['Avg. business-hours load', fmtKW(b.avgKW), fmtKW(r.avgKW), fmtPctSigned(pctChange(b.avgKW, r.avgKW))],
+      ['Carbon (t CO₂e / yr)', fmtQty(b.co2), fmtQty(r.co2), fmtPctSigned(pctChange(b.co2, r.co2))],
+      ['Token & compute cost / yr', fmtUSD(b.usd), fmtUSD(r.usd), fmtPctSigned(pctChange(b.usd, r.usd))],
+      ['Cost per user per month', fmtPUM(b.perUserMonth), fmtPUM(r.perUserMonth), fmtPctSigned(pctChange(b.perUserMonth, r.perUserMonth))],
+      ['Median latency', fmtMs(b.median), fmtMs(r.median), fmtPctSigned(pctChange(b.median, r.median))],
+      ['Tokens per Wh', fmtNum(Math.round(b.tpwh)), fmtNum(Math.round(r.tpwh)), fmtPctSigned(pctChange(b.tpwh, r.tpwh))]
+    ];
+    var save = Math.max(0, b.usd - r.usd), co2Avoided = Math.max(0, b.co2 - r.co2);
+    var takeaways = [
+      'This modeled scenario uses ' + fmtQty(r.mwh) + ' MWh per year, about ' + fmtCount(r.eq.ev) + ' EVs charged for a year. The unoptimized all-frontier approach would use ' + fmtQty(b.mwh) + ' MWh.',
+      'Smart routing and caching avoid an estimated ' + fmtUSD(save) + ' per year (' + Math.round(save / Math.max(b.usd, 1e-12) * 100) + '%) in token and compute cost at illustrative unit prices.',
+      'Carbon falls by ' + fmtQty(co2Avoided) + ' t CO₂e per year (' + Math.round(-pctChange(b.co2, r.co2) * 100) + '%) through routing, caching and a ' + state.clean + '% clean grid. Median response time moves from ' + fmtMs(b.median) + ' to ' + fmtMs(r.median) + '.'
+    ];
+    var recs = recommendations(r, b);
+    var html = '';
+    html += '<h3>Scenario parameters</h3><table class="tbl"><tbody>' + params.map(function (p) { return '<tr><th scope="row">' + esc(p[0]) + '</th><td>' + esc(p[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    html += '<h3>Results vs. Unoptimized All-Frontier baseline</h3><table class="tbl"><thead><tr><th scope="col">Metric</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">Scenario</th><th scope="col" class="num">Change</th></tr></thead><tbody>' +
+      results.map(function (x) { return '<tr><th scope="row">' + esc(x[0]) + '</th><td class="num">' + esc(x[1]) + '</td><td class="num">' + esc(x[2]) + '</td><td class="num">' + esc(x[3]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    html += '<h3>Key takeaways</h3><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    html += '<h3>SLED &amp; Higher-Ed FinOps governance recommendations</h3><ol>' + recs.map(function (x) { return '<li><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ol>';
+    html += '<div class="note"><b>Modeled and illustrative.</b> The baseline uses the same users, tasks and year, with 100% frontier reasoning, 0% caching and a 25% clean grid. Unit costs, energy factors and latencies are educational assumptions, not Microsoft or vendor pricing or measured data. Validate them before you make budget or sustainability decisions.</div>';
+
+    var txt = [];
+    txt.push('EXECUTIVE BRIEF: AI ENERGY & TOKEN ECONOMICS (MODELED)');
+    txt.push('Watts to Wisdom 2026 Observatory · Generated ' + dateStr);
+    txt.push('');
+    txt.push('SCENARIO PARAMETERS');
+    params.forEach(function (p) { txt.push('- ' + p[0] + ': ' + p[1]); });
+    txt.push('');
+    txt.push('RESULTS VS. UNOPTIMIZED ALL-FRONTIER BASELINE (baseline | scenario | change)');
+    results.forEach(function (x) { txt.push('- ' + x[0] + ': ' + x[1] + ' | ' + x[2] + ' | ' + x[3]); });
+    txt.push('');
+    txt.push('KEY TAKEAWAYS');
+    takeaways.forEach(function (t) { txt.push('- ' + t); });
+    txt.push('');
+    txt.push('SLED & HIGHER-ED FINOPS GOVERNANCE RECOMMENDATIONS');
+    recs.forEach(function (x, i) { txt.push((i + 1) + '. ' + x[0] + '. ' + x[1]); });
+    txt.push('');
+    txt.push('NOTE: Modeled, illustrative estimates. Baseline = same users, tasks and year; 100% frontier reasoning; 0% caching; 25% clean grid. Not Microsoft or vendor pricing or measured data.');
+    return { html: html, text: txt.join('\n'), meta: scen + ' · generated ' + dateStr };
+  }
+
+  var briefText = '';
+  $('#btnBrief').addEventListener('click', function (e) {
+    var bb = buildBrief();
+    $('#briefBody').innerHTML = bb.html;
+    $('#briefMeta').textContent = bb.meta;
+    briefText = bb.text;
+    openDlg(briefDlg, e.currentTarget);
+  });
+  $('#btnCowork').addEventListener('click', function (e) { openDlg(coworkDlg, e.currentTarget); });
+
+  var toastT = 0;
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function fallbackCopy(str) {
+    var ta = document.createElement('textarea');
+    ta.value = str; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    briefDlg.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    briefDlg.removeChild(ta);
+    toast(ok ? 'Executive brief copied to clipboard' : 'Copy is blocked here. Select the brief text and copy it manually.');
+  }
+  $('#btnCopyBrief').addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(briefText).then(function () { toast('Executive brief copied to clipboard'); }, function () { fallbackCopy(briefText); });
+    } else fallbackCopy(briefText);
+  });
+  $('#btnPrintBrief').addEventListener('click', function () {
+    document.body.classList.add('print-brief');
+    try { window.print(); } catch (e) { toast('Printing is not available in this viewer. Download the file and open it in a browser.'); }
+    setTimeout(function () { document.body.classList.remove('print-brief'); }, 500);
+  });
+
+  function buildAssumptions() {
+    var rows = MODEL.tiers.map(function (t) {
+      return '<tr><th scope="row">' + esc(t.name) + '</th><td class="num">' + fmtNum(t.tok) + '</td><td class="num">' + t.whPerKTok.toFixed(2) + '</td><td class="num">$' + t.usdPerMTok.toFixed(2) + '</td><td class="num">' + fmtNum(t.latMs) + '</td></tr>';
+    }).join('');
+    var other = [
+      ['Cacheable input share of tokens', Math.round(MODEL.inputShare * 100) + '%'],
+      ['Cached input energy / price vs. uncached', Math.round(MODEL.cacheEnergyFactor * 100) + '% / ' + Math.round(MODEL.cacheCostFactor * 100) + '%'],
+      ['Latency reduction at 100% cache hit', Math.round(MODEL.cacheLatencyGain * 100) + '%'],
+      ['Data-center PUE', MODEL.pue.toFixed(2)],
+      ['Working days and business hours', MODEL.workDays + ' days × ' + MODEL.businessHours + ' h'],
+      ['Annual efficiency curve after 2026 (energy / cost / latency)', '×' + MODEL.yearEnergy + ' / ×' + MODEL.yearCost + ' / ×' + MODEL.yearLatency + ' per year'],
+      ['Grid intensity: clean mix vs. gas peaker', fmtNum(MODEL.cleanTPerMWh * 1000) + ' vs. ' + fmtNum(MODEL.gasTPerMWh * 1000) + ' g CO₂e/kWh'],
+      ['Clean supply split (nuclear / solar + battery / hydro + wind)', MODEL.cleanSplit.map(function (v) { return Math.round(v * 100) + '%'; }).join(' / ')],
+      ['Campus rooftop solar array', MODEL.equiv.solarArrayKW + ' kW ≈ ' + MODEL.equiv.solarArrayMWh + ' MWh/yr (≈15% capacity factor)'],
+      ['EV charged for a year', MODEL.equiv.evMWh + ' MWh (≈12,000 miles)'],
+      ['Campus chiller plant load', MODEL.equiv.chillerMW + ' MW'],
+      ['Latency percentiles', 'Median and P90 of the routed task mix; network time excluded']
+    ].map(function (o) { return '<tr><th scope="row">' + esc(o[0]) + '</th><td>' + esc(o[1]) + '</td></tr>'; }).join('');
+    $('#assumpTable').innerHTML =
+      '<table class="tbl"><thead><tr><th scope="col">Compute tier</th><th scope="col" class="num">Tokens / task</th><th scope="col" class="num">Wh / 1K tokens</th><th scope="col" class="num">$ / 1M tokens</th><th scope="col" class="num">Latency (ms)</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="tbl" style="margin-top:12px"><tbody>' + other + '</tbody></table>';
+  }
+
+  /* ================= INIT ================= */
+  applyTheme(initialTheme());
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    safeSet('w2w-theme', t); applyTheme(t);
+  });
+  buildAssumptions();
+  setActivePreset(1);
+  syncControls();
+  resize();
+  updateAll(true);
+  motionBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
+  motionBtn.textContent = motionOn ? 'Pause animation' : 'Play animation';
+  if (motionOn) { prewarm(); startLoop(); } else requestStatic();
+
+  if (window.ResizeObserver) { new ResizeObserver(function () { resize(); }).observe(wrap); }
+  else window.addEventListener('resize', resize);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen) startLoop(); else stopLoop();
+    }).observe(wrap);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopLoop(); else startLoop(); });
+})();
+</script>
+</body>
+</html>

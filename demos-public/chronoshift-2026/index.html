@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ChronoShift 2026: a 24-hour split-screen agentic workday diorama comparing a 2024 manual workday with a late-2026 Copilot Cowork workday.">
+<title>ChronoShift 2026 · 24-Hour Split-Screen Agentic Workday Diorama</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChronoShift 2026: 24-Hour Split-Screen Agentic Workday Diorama">
+<meta property="og:description" content="Interactive orbital 24-hour sky diorama comparing a 2024 manual workday against a late-2026 Copilot Cowork workday across five personas.">
+<meta property="og:image" content="https://ganymededl.github.io/liudavid_od4b_root/assets/og-card.png">
+<meta property="og:url" content="https://ganymededl.github.io/liudavid_od4b_root/demos-public/chronoshift-2026/index.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+:root{
+  --bg:#f3f5fb; --bg2:#e8ecf7; --surface:#ffffff; --surface2:#f6f8fd; --text:#141a2e; --muted:#58617a;
+  --border:#d8deec; --accent:#5b5bf0; --accent2:#0fb5a6; --manual:#e2513b; --manual2:#f29b38;
+  --cowork:#11a99b; --cowork2:#6d5ff5; --shadow:0 10px 30px rgba(28,38,80,.10); --chip:#eef1fb;
+  --focus-ring:0 0 0 3px rgba(91,91,240,.55); --radius:16px;
+}
+:root[data-theme="dark"]{
+  --bg:#070b1a; --bg2:#0d1430; --surface:#121a36; --surface2:#18213f; --text:#eaf0ff; --muted:#a3add0;
+  --border:#26315a; --accent:#8c8cff; --accent2:#3fe0cf; --manual:#ff6b55; --manual2:#ffb057;
+  --cowork:#3fe0cf; --cowork2:#a294ff; --shadow:0 14px 40px rgba(0,0,0,.45); --chip:#1d2750;
+  --focus-ring:0 0 0 3px rgba(140,140,255,.6);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070b1a; --bg2:#0d1430; --surface:#121a36; --surface2:#18213f; --text:#eaf0ff; --muted:#a3add0;
+    --border:#26315a; --accent:#8c8cff; --accent2:#3fe0cf; --manual:#ff6b55; --manual2:#ffb057;
+    --cowork:#3fe0cf; --cowork2:#a294ff; --shadow:0 14px 40px rgba(0,0,0,.45); --chip:#1d2750;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -200px,var(--bg2),var(--bg)) fixed;color:var(--text);
+  line-height:1.45;min-height:100vh;display:flex;flex-direction:column;transition:background-color .4s,color .4s}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:10px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;inset-block-start:-60px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:10px;z-index:100;text-decoration:none}
+.skip:focus{inset-block-start:12px}
+
+/* Topbar */
+.topbar{position:sticky;inset-block-start:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
+  padding:10px clamp(12px,3vw,28px);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-block-end:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 320px}
+.brand svg{flex:0 0 auto}
+.brand h1{font-size:clamp(1rem,1.6vw,1.25rem);margin:0;letter-spacing:.2px;line-height:1.2}
+.brand p{margin:0;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .txt{min-width:0}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface2);padding:8px 14px;border-radius:999px;
+  font-weight:600;font-size:.9rem;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--cowork2),var(--cowork));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(80,90,240,.35)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:16px clamp(10px,2.4vw,28px) 40px;display:flex;flex-direction:column;gap:16px}
+
+/* Sky */
+.sky-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.sky-stage{position:relative;height:clamp(230px,32vw,400px)}
+#sky{display:block;width:100%;height:100%}
+.sky-overlay{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 18px;gap:10px;flex-wrap:wrap}
+.clock{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.clock .time{font-size:clamp(2rem,5vw,3.6rem);font-weight:750;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.clock .phase{font-size:clamp(.8rem,1.4vw,1rem);opacity:.95;margin-block-start:6px;letter-spacing:.14em;text-transform:uppercase;font-weight:650}
+.legend-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.glass{background:rgba(10,16,40,.38);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 18px;border-block-start:1px solid var(--border)}
+.ctl-btns{display:flex;gap:8px;flex-wrap:wrap}
+.scrub{flex:1 1 380px;min-width:240px}
+.scrub label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-block-end:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#f6a36b 0%,#7cc4ff 22%,#3d8ff0 45%,#ffbe6b 72%,#7b4b94 84%,#0d1433 100%)}
+input[type=range]::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#f6a36b 0%,#7cc4ff 22%,#3d8ff0 45%,#ffbe6b 72%,#7b4b94 84%,#0d1433 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+input[type=range]:focus-visible{box-shadow:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--focus-ring)}
+.ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);padding:0 4px;font-variant-numeric:tabular-nums}
+.kbd-hint{font-size:.75rem;color:var(--muted)}
+kbd{border:1px solid var(--border);border-block-end-width:2px;border-radius:6px;padding:0 6px;background:var(--surface2);font-size:.72rem}
+
+/* Personas */
+.personas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.persona{display:flex;gap:10px;align-items:center;text-align:start;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:10px 12px;
+  box-shadow:var(--shadow);transition:transform .15s,border-color .2s,background .2s;min-width:0}
+.persona:hover{transform:translateY(-2px);border-color:var(--accent)}
+.persona[aria-pressed="true"]{border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--cowork2),var(--cowork)) border-box;border:2px solid transparent}
+.avatar{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.9rem}
+.persona .pt{min-width:0}
+.persona .pr{font-weight:700;font-size:.88rem;line-height:1.2}
+.persona .pn{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Scoreboard */
+.scoreboard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--cowork2),var(--cowork))}
+.kpi .k-label{font-size:.74rem;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+.kpi .k-val{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;font-variant-numeric:tabular-nums;margin-block:2px}
+.kpi .k-sub{font-size:.74rem;color:var(--muted)}
+.kbar{height:6px;border-radius:99px;background:var(--chip);margin-block-start:8px;overflow:hidden}
+.kbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cowork2),var(--cowork))}
+
+/* Split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.side{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;overflow:hidden}
+.side.manual{background:linear-gradient(180deg,color-mix(in srgb,var(--manual) 9%,var(--surface)),var(--surface) 45%)}
+.side.cowork{background:linear-gradient(180deg,color-mix(in srgb,var(--cowork) 10%,var(--surface)),var(--surface) 45%)}
+.side-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.side-title{display:flex;flex-direction:column;gap:2px}
+.era{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}
+.manual .era{color:var(--manual)} .cowork .era{color:var(--cowork)}
+.side h2{margin:0;font-size:clamp(1.05rem,1.8vw,1.35rem)}
+.status{font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.status.bad{background:color-mix(in srgb,var(--manual) 18%,transparent);color:var(--manual)}
+.status.warn{background:color-mix(in srgb,var(--manual2) 22%,transparent);color:var(--manual2)}
+.status.good{background:color-mix(in srgb,var(--cowork) 18%,transparent);color:var(--cowork)}
+.onclock{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.now-card{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--surface2);display:flex;gap:12px;align-items:flex-start;min-height:84px}
+.now-card .ico{font-size:1.6rem;line-height:1}
+.now-card .nt{font-size:.74rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.now-card .nx{font-weight:600;margin-block-start:2px}
+.now-card .inspect-inline{margin-block-start:8px}
+.enter{animation:enter .45s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meter .ml{display:flex;justify-content:space-between;font-size:.78rem;font-weight:650;color:var(--muted)}
+.meter .ml b{color:var(--text);font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:99px;background:var(--chip);overflow:hidden;margin-block-start:4px}
+.track i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s ease}
+.manual .track i{background:linear-gradient(90deg,var(--manual2),var(--manual))}
+.manual .track i.hot{animation:throb 1.1s ease-in-out infinite}
+@keyframes throb{50%{filter:brightness(1.35)}}
+.cowork .track i{background:linear-gradient(90deg,var(--cowork2),var(--cowork))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--border);border-radius:12px;padding:8px 10px;background:var(--surface2);min-width:0}
+.stat .sv{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .sl{font-size:.7rem;color:var(--muted);line-height:1.2}
+.stat.inbox{position:relative}
+.stat.inbox.overflow{border-color:var(--manual)}
+.stat.inbox.overflow .sv{color:var(--manual)}
+.stat.inbox.overflow.anim{animation:shake 2.4s ease-in-out infinite}
+@keyframes shake{0%,88%,100%{transform:none}91%{transform:translateX(-2px) rotate(-1deg)}94%{transform:translateX(2px) rotate(1deg)}97%{transform:translateX(-1px)}}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.feed li{display:grid;grid-template-columns:62px 22px 1fr;gap:6px;align-items:start;font-size:.84rem;padding:6px 8px;border-radius:10px;color:var(--muted)}
+.feed li.now{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.feed li.next{opacity:.6;font-style:italic}
+.feed time{font-variant-numeric:tabular-nums;font-weight:700;font-size:.76rem;padding-block-start:1px}
+.sect-h{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:750;margin:4px 0 0}
+.divider{display:flex;align-items:center;justify-content:center}
+.divider span{writing-mode:vertical-rl;font-weight:800;letter-spacing:.3em;font-size:.8rem;color:var(--muted);padding:12px 6px;border-radius:999px;border:1px dashed var(--border)}
+.overtime{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 300px at 50% 120%,rgba(255,80,60,.0),transparent);transition:background .6s}
+.manual.late .overtime{background:radial-gradient(700px 360px at 50% 115%,rgba(255,80,60,.20),transparent)}
+.cowork.off .signoff{display:flex}
+.signoff{display:none;align-items:center;gap:10px;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--cowork) 14%,transparent);border:1px solid color-mix(in srgb,var(--cowork) 45%,transparent);font-weight:650}
+
+/* Artifacts */
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.art{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--surface2);display:flex;flex-direction:column;gap:6px;min-width:0;transition:border-color .3s,box-shadow .3s}
+.art .at{font-size:.72rem;font-weight:750;color:var(--cowork);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.art .an{font-weight:700;font-size:.88rem;line-height:1.25}
+.art.locked{opacity:.6}
+.art.locked .at{color:var(--muted)}
+.art.fresh{border-color:var(--cowork);box-shadow:0 0 0 3px color-mix(in srgb,var(--cowork) 30%,transparent)}
+.art.fresh.anim{animation:glow 1.6s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--cowork) 18%,transparent)}}
+.art .btn{font-size:.78rem;padding:6px 10px;justify-content:center}
+
+footer{max-width:1440px;margin:0 auto;padding:0 clamp(10px,2.4vw,28px) 28px;color:var(--muted);font-size:.78rem;text-align:center}
+
+/* Dialogs */
+dialog{border:none;padding:0;border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.5);width:min(760px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(5,8,20,.6);backdrop-filter:blur(3px)}
+dialog[open]{display:flex;flex-direction:column}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-block-end:1px solid var(--border)}
+.dlg-head h2{margin:0;font-size:1.15rem}
+.dlg-meta{font-size:.78rem;color:var(--muted);margin-block-start:4px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--chip);font-weight:650}
+.tag.label{background:color-mix(in srgb,var(--cowork2) 18%,transparent);color:var(--cowork2)}
+.dlg-body{padding:14px 20px;overflow:auto}
+.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px 16px;border-block-start:1px solid var(--border)}
+.iconbtn{border:1px solid var(--border);background:var(--surface2);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;font-size:1.1rem;flex:0 0 auto}
+.doc h3{font-size:.9rem;margin:16px 0 6px;color:var(--cowork2);text-transform:uppercase;letter-spacing:.07em}
+.doc h3:first-child{margin-block-start:4px}
+.doc p,.doc li{font-size:.9rem}
+.doc ul,.doc ol{margin:4px 0;padding-inline-start:20px}
+.doc .callout{border-inline-start:4px solid var(--cowork);background:var(--surface2);padding:8px 12px;border-radius:8px;font-size:.84rem;color:var(--muted)}
+.doc table{width:100%;border-collapse:collapse;font-size:.84rem;margin:6px 0}
+.doc th,.doc td{border-block-end:1px solid var(--border);padding:6px 8px;text-align:start;vertical-align:top}
+.doc th{background:var(--surface2);font-weight:700}
+.doc sup.cite{display:inline-block;font-size:.66rem;font-weight:800;background:color-mix(in srgb,var(--cowork) 22%,transparent);color:var(--cowork);border-radius:6px;padding:0 5px;margin-inline-start:2px;vertical-align:super;line-height:1.3}
+.doc .sources{list-style:none;padding:0;margin:4px 0;font-size:.8rem;color:var(--muted)}
+.doc .sources li{font-size:.8rem;padding:3px 0}
+.doc .sources b{color:var(--cowork)}
+.copied{font-size:.82rem;color:var(--cowork);font-weight:650;min-height:1.2em}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.info-grid div{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface2);font-size:.86rem}
+.info-grid b{display:block;margin-block-end:2px}
+
+@media (max-width:1100px){
+  .personas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scoreboard{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .divider span{writing-mode:horizontal-tb;padding:6px 16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .personas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meters,.arts,.info-grid{grid-template-columns:minmax(0,1fr)}
+  .brand p{white-space:normal}
+  .feed li{grid-template-columns:54px 20px 1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{.topbar,.controls,dialog{display:none}}
+</style>
+</head>
+<body>
+<div class="noprint" data-ph-last-updated style="position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(8,12,24,.92);color:#e8f2ff;font:600 11.5px/1.4 'Segoe UI',system-ui,sans-serif;padding:5px 16px;border-bottom:1px solid rgba(130,190,255,.16);letter-spacing:.01em"><a href="../index.html" style="color:#00d9ff;text-decoration:none;font-weight:700">&larr; Back to Demos</a><span>Built with Copilot Cowork &middot; Last updated: December 1, 2026</span></div>
+
+<a class="skip" href="#main">Skip to the diorama</a>
+<header class="topbar">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a294ff"/><stop offset="1" stop-color="#3fe0cf"/></linearGradient></defs>
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)"/>
+      <path d="M8 26 A12 12 0 0 1 32 26" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/>
+      <circle cx="13" cy="18" r="4" fill="#fff6c9"/><path d="M29 14a4 4 0 1 0 0 8a5 5 0 0 1 0-8z" fill="#fff"/>
+      <rect x="6" y="27" width="28" height="2" rx="1" fill="#fff"/>
+    </svg>
+    <div class="txt">
+      <h1>ChronoShift 2026</h1>
+      <p>24-Hour Split-Screen Agentic Workday Diorama · 2024 manual grind vs. late-2026 Copilot Cowork</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="infoBtn" type="button" aria-haspopup="dialog"><span aria-hidden="true">ℹ️</span> Built with Copilot Cowork</button>
+    <button class="btn" id="themeBtn" type="button" aria-pressed="true"><span aria-hidden="true" id="themeIco">🌙</span> <span id="themeTxt">Dark</span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="sky-card" aria-labelledby="skyHeading">
+    <h2 id="skyHeading" class="sr-only">Orbital sun and moon sky arc, 7:00 AM to 9:00 PM</h2>
+    <div class="sky-stage">
+      <canvas id="sky" role="img" aria-label="Animated sky at 7:00 AM, dawn"></canvas>
+      <div class="sky-overlay">
+        <div class="clock" aria-hidden="true">
+          <div class="time" id="bigTime">7:00 AM</div>
+          <div class="phase" id="phase">Dawn</div>
+        </div>
+        <div class="legend-chips" aria-hidden="true">
+          <span class="glass" id="personaChip">University Provost</span>
+          <span class="glass" id="lapseChip">Scrub or press Play</span>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctl-btns">
+        <button class="btn primary" id="playBtn" type="button" aria-pressed="false"><span aria-hidden="true" id="playIco">▶</span> <span id="playTxt">Play day-lapse</span></button>
+        <button class="btn" id="speedBtn" type="button" aria-label="Playback speed 1x. Activate to switch to 2x.">Speed 1×</button>
+        <button class="btn" id="resetBtn" type="button">Reset to 7:00 AM</button>
+      </div>
+      <div class="scrub">
+        <label for="dial"><span>Time dial · drag, or use <kbd>←</kbd> <kbd>→</kbd> for hour steps</span><span id="dialVal" aria-hidden="true">7:00 AM</span></label>
+        <input id="dial" type="range" min="7" max="21" step="0.25" value="7" aria-valuetext="7:00 AM">
+        <div class="ticks" aria-hidden="true"><span>7a</span><span>9a</span><span>11a</span><span>1p</span><span>3p</span><span>5p</span><span>7p</span><span>9p</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pHeading">
+    <h2 id="pHeading" class="sr-only">Choose a persona</h2>
+    <div class="personas" id="personas" role="group" aria-label="Fictional personas"></div>
+  </section>
+
+  <section aria-labelledby="sbHeading">
+    <h2 id="sbHeading" class="sr-only">Live daily impact scoreboard</h2>
+    <div class="scoreboard" id="scoreboard">
+      <div class="kpi"><div class="k-label">Hours Reclaimed Today</div><div class="k-val" id="k-hr">0.0 h</div><div class="k-sub" id="k-hr-s">vs. the 2024 workday</div><div class="kbar"><i id="kb-hr"></i></div></div>
+      <div class="kpi"><div class="k-label">Context Switches Avoided</div><div class="k-val" id="k-cs">0</div><div class="k-sub" id="k-cs-s">app, thread and tab hops</div><div class="kbar"><i id="kb-cs"></i></div></div>
+      <div class="kpi"><div class="k-label">Decisions Ready Before Meetings</div><div class="k-val" id="k-dec">0 / 3</div><div class="k-sub">cited briefs in hand</div><div class="kbar"><i id="kb-dec"></i></div></div>
+      <div class="kpi"><div class="k-label">After-Hours Work Eliminated</div><div class="k-val" id="k-ah">0.0 h</div><div class="k-sub" id="k-ah-s">counts from 5:15 PM</div><div class="kbar"><i id="kb-ah"></i></div></div>
+      <div class="kpi"><div class="k-label">Deep Focus Time Gained</div><div class="k-val" id="k-fo">0.0 h</div><div class="k-sub">protected, uninterrupted</div><div class="kbar"><i id="kb-fo"></i></div></div>
+    </div>
+  </section>
+
+  <section class="split" aria-label="Split-screen workday comparison">
+    <article class="side manual" id="manualSide" aria-labelledby="mTitle">
+      <div class="overtime" aria-hidden="true"></div>
+      <div class="side-head">
+        <div class="side-title"><span class="era">Left · 2024</span><h2 id="mTitle">2024 Manual Grind</h2><span class="onclock" id="mClock">On the clock: 0h 00m</span></div>
+        <span class="status warn" id="mStatus">Starting the day</span>
+      </div>
+      <div class="now-card" id="mNow" aria-live="off"></div>
+      <div class="meters">
+        <div class="meter"><div class="ml"><span>Stress</span><b id="mStressV">0%</b></div><div class="track"><i id="mStress"></i></div></div>
+        <div class="meter"><div class="ml"><span>Cognitive load</span><b id="mCogV">0%</b></div><div class="track"><i id="mCog"></i></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat inbox" id="mInboxBox"><div class="sv" id="mInbox">0</div><div class="sl">Unread inbox</div></div>
+        <div class="stat"><div class="sv" id="mCS">0</div><div class="sl">Context switches</div></div>
+        <div class="stat"><div class="sv" id="mCopy">0</div><div class="sl">Copy-paste ops</div></div>
+        <div class="stat"><div class="sv" id="mMeet">0</div><div class="sl">Meetings, unprepped</div></div>
+      </div>
+      <h3 class="sect-h">Timeline so far</h3>
+      <ul class="feed" id="mFeed"></ul>
+    </article>
+
+    <div class="divider" aria-hidden="true"><span>VS</span></div>
+
+    <article class="side cowork" id="coworkSide" aria-labelledby="cTitle">
+      <div class="side-head">
+        <div class="side-title"><span class="era">Right · Late 2026</span><h2 id="cTitle">Late-2026 Copilot Cowork</h2><span class="onclock" id="cClock">On the clock: 0h 00m</span></div>
+        <span class="status good" id="cStatus">Brief compiling</span>
+      </div>
+      <div class="signoff" id="signoff"><span aria-hidden="true">🌇</span><span>Signed off at 5:15 PM. Overnight agent scheduled; nothing carried into tonight.</span></div>
+      <div class="now-card" id="cNow" aria-live="off"></div>
+      <div class="meters">
+        <div class="meter"><div class="ml"><span>Calm</span><b id="cCalmV">0%</b></div><div class="track"><i id="cCalm"></i></div></div>
+        <div class="meter"><div class="ml"><span>Focus protected</span><b id="cFocusV">0.0 h</b></div><div class="track"><i id="cFocus"></i></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="sv" id="cInbox">–</div><div class="sl">Mail that needs you</div></div>
+        <div class="stat"><div class="sv" id="cCS">0</div><div class="sl">Context switches</div></div>
+        <div class="stat"><div class="sv" id="cTasks">0</div><div class="sl">Agent tasks done</div></div>
+        <div class="stat"><div class="sv" id="cDrafts">0</div><div class="sl">Drafts for approval</div></div>
+      </div>
+      <h3 class="sect-h">Inspect Cowork Outputs</h3>
+      <div class="arts" id="arts"></div>
+      <h3 class="sect-h">Timeline so far</h3>
+      <ul class="feed" id="cFeed"></ul>
+    </article>
+  </section>
+</main>
+
+<footer>
+  All people, organizations, figures and documents are fictional and illustrative. No customer or patient data is used. Scenario values are not measured benchmarks.
+  · Keyboard: <kbd>←</kbd>/<kbd>→</kbd> hour, <kbd>Home</kbd>/<kbd>End</kbd> start/end, <kbd>Space</kbd> play/pause.
+</footer>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="artDlg" aria-labelledby="artTitle">
+  <div class="dlg-head">
+    <div><h2 id="artTitle">Cowork output</h2><div class="dlg-meta" id="artMeta"></div></div>
+    <button class="iconbtn" type="button" id="artClose" aria-label="Close preview">✕</button>
+  </div>
+  <div class="dlg-body doc" id="artBody"></div>
+  <div class="dlg-foot">
+    <span class="copied" id="copyMsg" role="status"></span>
+    <div class="ctl-btns">
+      <button class="btn primary" type="button" id="copyBtn"><span aria-hidden="true">📋</span> Copy text</button>
+      <button class="btn" type="button" id="artClose2">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="infoDlg" aria-labelledby="infoTitle">
+  <div class="dlg-head">
+    <div><h2 id="infoTitle">Built with Copilot Cowork</h2><div class="dlg-meta"><span class="tag">Single-file HTML</span><span class="tag">No external dependencies</span><span class="tag label">Fictional scenarios</span></div></div>
+    <button class="iconbtn" type="button" id="infoClose" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body doc">
+    <p>ChronoShift 2026 compares one workday two ways. The left side shows a 2024 workday run by hand. The right side shows the same day with Copilot Cowork doing the preparation, synthesis and drafting, while the person keeps every decision and approves every outgoing message.</p>
+    <div class="info-grid">
+      <div><b>🌅 Overnight preparation</b>A brief is ready at 7:15 AM: mail triaged, decisions surfaced, sources cited.</div>
+      <div><b>📚 Parallel synthesis</b>Several workbooks and documents are reconciled while the person is in meetings.</div>
+      <div><b>✍️ Drafts, not sends</b>Follow-ups are drafted and held for approval. Nothing goes out without the person.</div>
+      <div><b>🛡️ Governed citations</b>Outputs carry the sensitivity label of their sources and cite every figure.</div>
+    </div>
+    <h3>How to read the numbers</h3>
+    <ul>
+      <li>Every scoreboard value is an illustrative scenario value for a fictional persona, not a measured result or a product benchmark.</li>
+      <li>Outcomes in a real tenant depend on licensing, data readiness, permissions, sensitivity labeling and how the work is set up.</li>
+      <li>Copilot only reaches content the signed-in person can already access; Purview sensitivity labels and DLP policies keep applying.</li>
+      <li>Availability and features can differ between Commercial and US Government clouds (GCC, GCC High). Confirm with your tenant administrator.</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul>
+      <li>Drag the time dial, press <kbd>←</kbd>/<kbd>→</kbd> to move one hour, or press Play for a 24-second day-lapse (12 seconds at 2×).</li>
+      <li>Pick one of five fictional personas. The clock, workspaces and scoreboard stay in sync.</li>
+      <li>Open any unlocked output card to preview it and copy its text.</li>
+    </ul>
+    <p class="callout">Designed and built as one self-contained HTML file by Copilot Cowork. It works offline and follows your system's reduced-motion setting.</p>
+  </div>
+  <div class="dlg-foot"><span></span><button class="btn primary" type="button" id="infoClose2">Got it</button></div>
+</dialog>
+<script>
+const PERSONAS = [
+{
+  id:'provost', role:'University Provost', name:'Dr. Amara Okafor', org:'Northbridge State University', initials:'AO', hue:'linear-gradient(135deg,#6d5ff5,#b06ab3)',
+  inbox0:143, needs:9, drafts:7, csRate:7.2, reclaim:3.4,
+  focus:[[8,9],[11,12],[15.25,16]],
+  m:[
+    [7,'email','Opens laptop to 143 unread. Hunts for the Academic Senate agenda across three threads.'],
+    [8,'copy','Copy-pastes grant budget lines from six department spreadsheets into one sheet.'],
+    [9,'meeting','Back-to-back: Deans\u2019 Council, then a faculty chair 1:1, unprepared on a tenure case.'],
+    [10,'copy','Re-reads a 40-page accreditation self-study to find the missing evidence.'],
+    [11,'email','Senate prep: summarizes 22 comment emails by hand.'],
+    [12,'switch','Working lunch at the desk. Three Teams pings break up the budget reconciliation.'],
+    [13,'meeting','Chairs the Academic Senate and takes her own notes at the same time.'],
+    [14,'copy','Rebuilds the action list from memory. No follow-ups sent yet.'],
+    [15,'email','Grants office wants a variance explanation. Digs through SharePoint folders.'],
+    [16,'meeting','Faculty chairs\u2019 meeting runs over; the accreditation call starts late.'],
+    [17,'email','The unread count is still climbing. Starts writing Senate follow-ups.'],
+    [18,'copy','Skips dinner to draft the accreditation evidence-gap memo.'],
+    [19,'copy','Reconciles budget figures that changed in a chair\u2019s late reply.'],
+    [20.5,'late','8:30 PM: still editing Grant_Budget_FINAL_v7.xlsx.'],
+    [21,'late','Logs off. The board memo is still unfinished.']
+  ],
+  c:[
+    [7.25,'artifact','Overnight Executive Brief is ready: Senate agenda, plus 143 emails triaged down to the 9 that need her.','',0],
+    [8,'agent','Cowork reconciles six department budget sheets in parallel. She reviews only the exceptions.'],
+    [9,'meeting','Deans\u2019 Council: tenure-case brief with the cited policy sections already loaded.','d'],
+    [10.5,'artifact','Grant Budget Variance Summary delivered, with 3 variances flagged and sourced.','',1],
+    [11,'focus','Focus block: she writes her Senate opening remarks while the agent digests 22 comments.'],
+    [12,'focus','Lunch away from the desk. Pings are batched into a 1:00 PM digest.'],
+    [13,'meeting','Academic Senate: decisions and owners captured from the meeting transcript.','d'],
+    [14,'artifact','Decisions and 7 follow-up drafts are ready for her approval. None have been sent.','',2],
+    [15,'agent','Accreditation evidence index updated: 4 stale items, with requests drafted to their owners.'],
+    [15.25,'focus','Focus block: reads the tenure dossier summary in depth.'],
+    [16,'meeting','Faculty chairs: decision brief in hand, and the meeting ends on time.','d'],
+    [16.75,'artifact','Board-Ready Deck Outline is ready. Every figure links to its source.','',3],
+    [17.25,'done','5:15 PM: approves the queued follow-ups and signs off. Nothing carried into tonight.'],
+    [19,'done','Evening offline. The overnight agent is scheduled to build tomorrow\u2019s brief.']
+  ],
+  a:[
+    {t:7.25,kind:'Executive brief',title:'Overnight Executive Brief',label:'Confidential \u203a Academic Affairs',body:`> Prepared at 6:58 AM from mail, calendar, Teams and SharePoint content the Provost can already access. Fictional data.
+## Top 3 decisions today
+- Academic Senate, 1:00 PM: vote on the revised general-education credit cap. Senate Exec recommends 36 credits [1]
+- Chemistry tenure case: the chair asks for a 2-week extension for external letters [2]
+- Accreditation: the Standard IV evidence binder is due to the steering committee on Friday [3]
+## Inbox triage
+| Bucket | Count | Action |
+| Needs your reply | 9 | Drafts prepared, not sent |
+| FYI / read later | 41 | Summarized below |
+| Notices and newsletters | 93 | Filed |
+## Watch items
+- Two chairs cite conflicting deadlines for the grant budget roll-up: Dec 10 and Dec 14 [4]
+- The Registrar has asked for a decision on the catalog freeze date [5]
+## Sources
+[1] Senate Exec minutes 2026-11-24.docx \u00b7 Confidential \u203a Academic Affairs
+[2] Email from the Chair of Chemistry, 11:42 PM
+[3] Accreditation Steering Tracker.xlsx
+[4] Grants Office memo v2.pdf; email from the Dean of Engineering
+[5] Registrar weekly update, Teams post`},
+    {t:10.5,kind:'Workbook summary',title:'Grant Budget Variance Workbook Summary',label:'Confidential \u203a Finance',body:`> Six department workbooks synthesized in parallel; 214 line items reconciled. No source workbook was edited.
+## FY27 year-to-date variance
+| Department | Budget | Actual | Variance |
+| Chemistry | $1.42M | $1.51M | +6.3% |
+| Biology | $2.10M | $2.02M | \u22123.8% |
+| Engineering | $3.65M | $3.98M | +9.0% |
+| Psychology | $0.88M | $0.86M | \u22122.3% |
+## Flagged for your review
+- Engineering: one equipment purchase posted twice in October (duplicate PO 44871) [1]
+- Chemistry: the personnel line is $38K over the award cap and needs a rebudget request [2]
+- Biology: one sheet still applies the FY25 indirect cost rate [3]
+## Proposed corrections
+- Held in a separate tab for your approval. Nothing is applied automatically.
+## Sources
+[1] Engineering_FY27_Grants.xlsx, tab "Equipment"
+[2] Chemistry_Award_Budget.xlsx; Award notice 2026-0412.pdf
+[3] Biology_Grants_Rollup.xlsx, tab "IDC"`},
+    {t:14,kind:'Decisions + drafts',title:'Academic Senate Decisions & Follow-Up Drafts',label:'Confidential \u203a Academic Affairs',body:`> Built from the Senate meeting transcript and chat. Every draft is waiting for your approval; none have been sent.
+## Decisions recorded
+| # | Decision | Owner | Due |
+| 1 | Gen-ed credit cap set at 36 (vote 41\u201312\u20133) | Senate Exec | Fall 2027 catalog |
+| 2 | Curriculum committee publishes a transition FAQ | Associate Provost | Dec 15 |
+| 3 | Online-proctoring policy deferred to the January session | Senate Chair | Jan 20 |
+## Follow-up drafts
+- To department chairs: summary of the credit-cap decision and the catalog timeline
+- To the Registrar: request for a degree-audit impact estimate for 2027
+- To Senate Exec: thank-you note and January agenda request
+- To the Associate Provost: FAQ outline, with three questions raised in the meeting [1]
+## Open items with no named owner
+- Advising communication plan for current sophomores [1]
+## Sources
+[1] Academic Senate meeting transcript, 1:00\u20132:05 PM`},
+    {t:16.75,kind:'Deck outline',title:'Board-Ready Deck Outline: Trustees Academic Affairs Committee',label:'Confidential \u203a Academic Affairs',body:`> Five-slide outline with draft speaker notes. Every number is linked to its source; refresh before the meeting.
+## Slide outline
+1. The academic year at a glance: enrollment, retention and completion [1]
+2. General-education reform: what changed today, and why
+3. Research funding: FY27 year-to-date variance by college [2]
+4. Accreditation readiness: 18 of 22 Standard IV evidence items current [3]
+5. Risks and asks: rebudget approvals and advising capacity
+## Suggested asks of the committee
+- Endorse the gen-ed transition timeline
+- Note the Engineering and Chemistry rebudget requests
+## Sources
+[1] Institutional Research Fall Census.xlsx
+[2] Grant Budget Variance Summary (10:30 AM)
+[3] Accreditation Evidence Index.xlsx`}
+  ]
+},
+{
+  id:'budget', role:'City Budget Director', name:'Marcus Reyes', org:'City of Harbor Falls', initials:'MR', hue:'linear-gradient(135deg,#f29b38,#e2513b)',
+  inbox0:167, needs:11, drafts:6, csRate:7.8, reclaim:3.6,
+  focus:[[8,9],[11,12.5],[14.5,15]],
+  m:[
+    [7,'email','167 unread. A council aide wants transit numbers \u201cby 10.\u201d'],
+    [8,'copy','Exports the ledger from the finance system and pastes it into the FY27 capital workbook.'],
+    [9,'meeting','Department heads\u2019 huddle: three versions of the transit deficit are circulating.'],
+    [10,'copy','Rebuilds the deficit math by hand and misses the aide\u2019s 10:00 deadline.'],
+    [11,'switch','Capital hearing prep: searches shared drives for the bond schedule.'],
+    [12,'switch','Skips lunch. The Parks director calls about the deferred-maintenance list.'],
+    [13,'meeting','Council briefing: answers \u201cI\u2019ll get back to you\u201d to four questions.'],
+    [14,'copy','Types up hearing notes. Action owners are unclear.'],
+    [15,'copy','The transit authority sends a revised ridership forecast. Re-runs the model by hand.'],
+    [16,'meeting','Mayor\u2019s office pre-hearing: the numbers don\u2019t match the briefing packet.'],
+    [17,'email','The unread count keeps climbing. Starts council follow-ups.'],
+    [18,'copy','Reformats the hearing-deck charts one slide at a time.'],
+    [19,'copy','Reconciles capital plan totals after a late department change.'],
+    [20.5,'late','8:30 PM: still editing FY27_Capital_Plan_FINAL_v9.xlsx.'],
+    [21,'late','Logs off. The council memo will go out at midnight.']
+  ],
+  c:[
+    [7.25,'artifact','Overnight Budget Brief is ready: transit deficit drivers, hearing risks, and the 11 emails that need him.','',0],
+    [8,'agent','The agent reconciles the ledger export and capital workbook into one view. He checks only the exceptions.'],
+    [9,'meeting','Department huddle: one agreed deficit figure on screen, with its source.','d'],
+    [10,'agent','The council aide gets transit numbers at 9:40, every figure cited and approved by Marcus.'],
+    [10.5,'artifact','Cross-Agency Variance Workbook Summary is ready: 5 agencies, 3 flags.','',1],
+    [11,'focus','Focus block: he shapes the hearing narrative while the agent pulls the bond and debt-service schedules.'],
+    [13,'meeting','Council briefing: four likely questions answered in advance in his brief.','d'],
+    [14,'artifact','Briefing decisions and 6 follow-up drafts are ready for approval.','',2],
+    [14.5,'focus','Focus block: reviews the scenario assumptions.'],
+    [15,'agent','The revised ridership forecast arrives. The agent re-runs the scenario and flags a $2.1M swing.'],
+    [16,'meeting','Mayor\u2019s office pre-hearing: the packet and the deck reconcile to the same source.','d'],
+    [16.75,'artifact','Council-Ready Hearing Deck Outline is ready.','',3],
+    [17.25,'done','5:15 PM: approves follow-ups and signs off.'],
+    [19,'done','Evening off. The overnight agent watches for late department changes.']
+  ],
+  a:[
+    {t:7.25,kind:'Executive brief',title:'Overnight Budget Brief: FY27 Capital Hearing Day',label:'Confidential \u203a Finance',body:`> Prepared at 6:55 AM. Fictional data.
+## Transit deficit: what moved overnight
+- FY27 projected transit deficit: $18.4M, up $1.2M from last week\u2019s estimate [1]
+- Drivers: fare revenue \u2212$0.8M (ridership), fuel +$0.3M, paratransit contract +$0.1M [1][2]
+## Hearing risks today
+- The council aide expects transit figures by 10:00 AM [3]
+- The bond schedule in the packet predates the November refunding [4]
+## Inbox triage
+| Bucket | Count | Action |
+| Needs you | 11 | Drafts ready, not sent |
+| FYI | 52 | Summarized |
+| Filed | 104 | No action |
+## Sources
+[1] Transit Authority monthly financials, Oct.xlsx
+[2] Paratransit contract amendment 3.pdf
+[3] Email from the council aide, 10:12 PM
+[4] Debt Service Schedule FY27.xlsx`},
+    {t:10.5,kind:'Workbook summary',title:'Cross-Agency Variance Workbook Summary',label:'Confidential \u203a Finance',body:`> Five agency workbooks reconciled in parallel against the adopted FY27 budget.
+## Projected spend vs. adopted budget
+| Agency | FY27 adopted | Projected | Variance |
+| Transit | $142.0M | $148.6M | +4.6% |
+| Public Works | $96.5M | $94.1M | \u22122.5% |
+| Parks | $31.2M | $33.0M | +5.8% |
+| Police | $210.3M | $212.7M | +1.1% |
+| Libraries | $18.9M | $18.4M | \u22122.6% |
+## Flags
+- Parks: overtime coded to a capital project instead of operating [1]
+- Transit: the fuel hedge settlement is not reflected in the projection [2]
+- Public Works: vacancy savings counted in two tabs [3]
+## Sources
+[1] Parks_FY27_Projection.xlsx, tab "Labor"
+[2] Transit_FY27_Projection.xlsx; Treasury hedge memo
+[3] PublicWorks_FY27.xlsx, tabs "Personnel" and "Savings"`},
+    {t:14,kind:'Decisions + drafts',title:'Council Briefing Decisions & Follow-Up Drafts',label:'Confidential \u203a Finance',body:`> Built from the briefing transcript. Six drafts are waiting for approval; none have been sent.
+## Decisions recorded
+| # | Decision | Owner | Due |
+| 1 | Present two transit scenarios (fare-neutral and 5% service cut) at the hearing | Budget Director | Hearing day |
+| 2 | Parks to recode the overtime before the packet is final | Parks Finance Lead | Dec 4 |
+| 3 | Treasury to confirm the post-refunding debt service | Treasury Manager | Dec 3 |
+## Follow-up drafts
+- To council members: answers to the four questions raised, with sources [1]
+- To the Parks director: recoding request and deadline
+- To Treasury: confirmation request for the refunded bond schedule
+## Open items with no named owner
+- Public communication on possible route changes [1]
+## Sources
+[1] Council briefing transcript, 1:00\u20131:50 PM`},
+    {t:16.75,kind:'Deck outline',title:'Council-Ready Hearing Deck Outline',label:'General \u203a Public',body:`> Built for public presentation. Contains no data labeled Confidential.
+## Slide outline
+1. The FY27 capital plan in one page [1]
+2. Transit: the $18.4M gap and what drives it [2]
+3. Two scenarios: fare-neutral vs. targeted service reduction
+4. Agency variances and corrective actions [3]
+5. Debt service after the November refunding [4]
+6. Decisions requested from the council
+## Sources
+[1] FY27 Capital Plan, adopted
+[2] Overnight Budget Brief (7:15 AM)
+[3] Cross-Agency Variance Summary (10:30 AM)
+[4] Debt Service Schedule FY27, Treasury-confirmed`}
+  ]
+},
+{
+  id:'clinical', role:'Clinical Ops Lead', name:'Dana Whitfield, RN', org:'Lakeview Regional Medical Center', initials:'DW', hue:'linear-gradient(135deg,#11a99b,#2f80ed)',
+  inbox0:142, needs:8, drafts:5, csRate:8.4, reclaim:3.1,
+  focus:[[8.25,9],[11,12.5],[15.25,16]],
+  m:[
+    [7,'switch','Three overnight call-outs. Texts charge nurses one by one to fill the shifts.'],
+    [8,'copy','Copies census numbers from four unit dashboards into the staffing sheet.'],
+    [9,'meeting','Safety huddle: clinic wait times come from yesterday\u2019s paper logs.'],
+    [10,'copy','Builds the throughput report by hand. Orthopedics data is missing.'],
+    [11,'switch','Compliance drill prep: searches for last year\u2019s after-action report.'],
+    [12,'switch','Lunch at the nursing station, on a call disputing an agency staffing invoice.'],
+    [13,'meeting','Clinic leadership meeting: nobody has the no-show trend.'],
+    [14,'copy','Rewrites the drill checklist from memory.'],
+    [15,'email','A survey tracer question: digs through email for the current policy version.'],
+    [16,'meeting','The bed-flow meeting runs over. Evening staffing is still unconfirmed.'],
+    [17,'email','Unread mail keeps piling up. Starts drill follow-ups and staffing confirmations.'],
+    [18,'switch','Calls three per-diem nurses about tomorrow night.'],
+    [19,'copy','Fixes throughput spreadsheet formulas that broke.'],
+    [20.5,'late','8:30 PM: still editing Clinic_Throughput_Q4_v6.xlsx.'],
+    [21,'late','Logs off. Tomorrow\u2019s staffing plan still has two open gaps.']
+  ],
+  c:[
+    [7.25,'artifact','Overnight Ops Brief is ready: three call-outs with coverage options, and census by unit.','',0],
+    [8,'agent','The agent assembles census from four dashboards. Dana confirms the staffing swaps.'],
+    [8.25,'focus','Focus block: rounds on the units, with no screen time needed.'],
+    [9,'meeting','Safety huddle: today\u2019s clinic throughput, not yesterday\u2019s.','d'],
+    [10.5,'artifact','Clinic Throughput & Staffing Variance Summary is ready, with the orthopedics data gap flagged.','',1],
+    [11,'focus','Focus block: coaches charge nurses while the agent assembles the drill packet from last year\u2019s after-action report.'],
+    [13,'meeting','Clinic leadership: the no-show trend by clinic, with sources.','d'],
+    [14,'artifact','Compliance-drill decisions and 5 follow-up drafts are ready for approval.','',2],
+    [15,'agent','Tracer question answered: the current policy version found, with its approval date.'],
+    [15.25,'focus','Focus block: reviews drill roles with the unit educators.'],
+    [16,'meeting','Bed-flow meeting: evening staffing already confirmed, and it ends on time.','d'],
+    [16.75,'artifact','Executive Ops Committee Deck Outline is ready.','',3],
+    [17.25,'done','5:15 PM: hands off to the night supervisor and signs off.'],
+    [19,'done','Off shift. The overnight agent watches for call-outs and drafts options.']
+  ],
+  a:[
+    {t:7.25,kind:'Executive brief',title:'Overnight Clinical Operations Brief',label:'Confidential \u203a Operations',body:`> Prepared at 6:50 AM from aggregate operational data only. No patient-level information. Fictional data.
+## Staffing
+| Unit | Call-outs | Suggested coverage |
+| 4 West Med-Surg | 1 RN (day) | Float pool RN, confirmed available [1] |
+| ICU | 1 RN (evening) | Per-diem RN, offered and awaiting reply [1] |
+| ED | 1 tech (day) | Shift swap within the unit [1] |
+## Census snapshot (6:00 AM)
+- Inpatient occupancy 91%. Three expected discharges before noon on 4 West [2]
+## Today
+- Compliance fire drill, 2:00 PM, Building B [3]
+- 9 emails need you; replies drafted, not sent
+## Sources
+[1] Staffing roster export, 5:45 AM
+[2] Unit census dashboards (4)
+[3] Environment of Care calendar`},
+    {t:10.5,kind:'Workbook summary',title:'Clinic Throughput & Staffing Variance Summary',label:'Confidential \u203a Operations',body:`> Four clinic reports combined. Aggregates only.
+## Yesterday\u2019s clinic throughput
+| Clinic | Visits | Avg wait (min) | No-show rate |
+| Cardiology | 112 | 18 | 6% |
+| Primary Care | 240 | 27 | 11% |
+| Endocrinology | 64 | 21 | 9% |
+| Orthopedics | n/a | Data gap | n/a |
+## Flags
+- Orthopedics: the scheduling export failed overnight, so the numbers are left blank rather than estimated [1]
+- Primary Care: wait times have risen above 25 minutes on 3 of the last 5 days [2]
+- Staffing variance: 2.5 agency FTEs above plan in November [3]
+## Sources
+[1] Orthopedics scheduling export log
+[2] Primary Care throughput report, Nov 24\u201330
+[3] Agency staffing invoice summary, Nov`},
+    {t:14,kind:'Decisions + drafts',title:'Compliance Drill Decisions & Follow-Up Drafts',label:'Confidential \u203a Operations',body:`> Built from the drill debrief notes and transcript. Five drafts are waiting for approval.
+## Decisions recorded
+| # | Decision | Owner | Due |
+| 1 | Re-train the Building B stairwell marshals | Safety Officer | Dec 12 |
+| 2 | Update the evacuation map at the 3rd-floor nurse station | Facilities | Dec 8 |
+| 3 | Repeat the drill on night shift | Clinical Ops Lead | Jan 9 |
+## Follow-up drafts
+- To unit managers: drill findings and the re-training schedule
+- To Facilities: map update request with photo reference
+- To the night supervisor: scheduling the January night-shift drill
+## Open items with no named owner
+- Visitor communication during drills [1]
+## Sources
+[1] Drill debrief transcript, 2:30\u20132:55 PM`},
+    {t:16.75,kind:'Deck outline',title:'Executive Ops Committee Deck Outline',label:'Confidential \u203a Operations',body:`## Slide outline
+1. Staffing stability: call-outs, coverage time, agency use [1]
+2. Clinic throughput: wait times and no-shows by clinic [2]
+3. Compliance readiness: drill results and corrective actions [3]
+4. Asks: a float-pool expansion pilot and an Orthopedics scheduling fix
+## Sources
+[1] Overnight Clinical Operations Brief (7:15 AM)
+[2] Clinic Throughput Summary (10:30 AM)
+[3] Drill Decisions (2:00 PM)`}
+  ]
+},
+{
+  id:'ciso', role:'SLED CISO', name:'Priya Raman', org:'State of Westmont Office of Technology', initials:'PR', hue:'linear-gradient(135deg,#2f3a8f,#6d5ff5)',
+  inbox0:158, needs:6, drafts:6, csRate:8.8, reclaim:3.8,
+  focus:[[11,12.5],[14.25,15],[15.25,16]],
+  m:[
+    [7,'email','212 alerts queued overnight. Starts triaging from the top.'],
+    [8,'copy','Copies alert details between the security console and the ticketing tool.'],
+    [9,'meeting','Agency IT leads\u2019 stand-up: no shared view of the overnight incidents.'],
+    [10,'copy','Exports DLP policy matches to CSV and filters them by hand.'],
+    [11,'meeting','Vendor risk call. The board memo is still blank.'],
+    [12,'switch','Lunch interrupted by a phishing report from a county agency.'],
+    [13,'meeting','Incident review: the timeline is rebuilt from chat scrollback.'],
+    [14,'copy','Writes post-incident notes. No owners assigned.'],
+    [15,'email','The legislative auditor asks for the DLP exceptions list. Searches mail.'],
+    [16,'meeting','Cabinet IT council: the risk numbers differ from last quarter\u2019s deck.'],
+    [17,'email','Unread mail keeps piling up. Starts the board memo outline.'],
+    [18,'copy','Pulls risk register rows into a document by hand.'],
+    [19,'copy','Re-checks DLP false-positive counts.'],
+    [20.5,'late','8:30 PM: still editing Risk_Register_Board_v5.xlsx.'],
+    [21,'late','Logs off. The board memo is due at 8 AM.']
+  ],
+  c:[
+    [7.25,'artifact','Overnight Threat Triage Brief is ready: 212 alerts grouped into 6 that need a human decision.','',0],
+    [8,'agent','The agent correlates incidents across agencies. Priya approves two containment actions.'],
+    [9,'meeting','Stand-up: one shared view of overnight incidents.','d'],
+    [10.5,'artifact','Purview DLP Review Summary is ready: top policy matches, likely false positives, exceptions.','',1],
+    [11,'focus','Focus block: threat-model review while the agent drafts vendor risk questions.'],
+    [13,'meeting','Incident review: the timeline assembled from tickets and chat, with links.','d'],
+    [14,'artifact','Incident review decisions and 6 follow-up drafts are ready for approval.','',2],
+    [14.25,'focus','Focus block: tabletop exercise design.'],
+    [15,'agent','Auditor request: the DLP exceptions list is compiled and held for her review before release.'],
+    [15.25,'focus','Focus block: reviews identity protection policy changes.'],
+    [16,'meeting','Cabinet IT council: the risk trend reconciled to the register.','d'],
+    [16.75,'artifact','Board Risk Memo & Deck Outline is ready.','',3],
+    [17.25,'done','5:15 PM: approves the memo for an 8 AM send and signs off.'],
+    [19,'done','Off for the evening. The on-call SOC handles pages; the agent drafts tomorrow\u2019s brief.']
+  ],
+  a:[
+    {t:7.25,kind:'Executive brief',title:'Overnight Threat Triage Brief',label:'Highly Confidential \u203a Security',body:`> Prepared at 6:45 AM. Alerts were grouped by the agent; containment actions still need human approval. Fictional data.
+## Alert funnel
+| Stage | Count |
+| Alerts received overnight | 212 |
+| Grouped into incidents | 19 |
+| Auto-closed as known benign (rule-based) | 13 |
+| Need a human decision | 6 |
+## Needs your decision
+- Containment: disable a compromised service account at the Dept. of Revenue [1]
+- Containment: block an OAuth app with excessive mail permissions at two agencies [2]
+- Four incidents for SOC lead review; summaries attached [3]
+## Sources
+[1] Incident 26-1184, identity risk detections
+[2] Incident 26-1190, app consent audit log
+[3] SOC queue export, 6:30 AM`},
+    {t:10.5,kind:'Policy review',title:'Purview DLP Review Summary (7 days)',label:'Confidential \u203a Security',body:`> Policy-match aggregates only. No matched content is reproduced in this summary.
+## Policy performance
+| Policy | Matches | Likely false positives | Recommendation |
+| US SSN | 1,284 | 61% | Raise the confidence threshold; add a keyword proximity rule |
+| Student records | 402 | 18% | Keep; review 3 exceptions |
+| Health information | 97 | 9% | Keep |
+| Bank account numbers | 233 | 44% | Pilot exact data match |
+## Exceptions pending
+- 3 business-justification overrides from the Dept. of Education [1]
+## Validation needed before tuning
+- Test threshold changes in simulation mode for 14 days before enforcing [2]
+## Sources
+[1] DLP override report, Nov 24\u201330
+[2] DLP change-management standard v3`},
+    {t:14,kind:'Decisions + drafts',title:'Incident Review Decisions & Follow-Up Drafts',label:'Confidential \u203a Security',body:`> Built from the incident review transcript and tickets. Six drafts are waiting for approval.
+## Decisions recorded
+| # | Decision | Owner | Due |
+| 1 | Enforce admin consent for unverified OAuth apps statewide | Identity Lead | Dec 15 |
+| 2 | Rotate credentials on all Revenue service accounts | Agency IT, Revenue | Dec 5 |
+| 3 | Add the phishing lure to the awareness bulletin | Security Awareness | Dec 3 |
+## Follow-up drafts
+- To agency CIOs: incident summary and the consent policy change notice
+- To the Revenue IT lead: rotation checklist
+- To the legislative auditor: acknowledgment and delivery date for the exceptions list
+## Open items with no named owner
+- Exception process for research apps that need broad consent [1]
+## Sources
+[1] Incident review transcript, 1:00\u20131:45 PM`},
+    {t:16.75,kind:'Board memo',title:'Board Risk Memo & Deck Outline',label:'Confidential \u203a Security',body:`## Memo outline
+1. Overnight posture: 212 alerts to 6 decisions; two containments approved [1]
+2. Data protection: DLP tuning plan and its validation period [2]
+3. Identity: OAuth consent policy change and rollout risk [3]
+4. Top 5 risks: trend vs. last quarter, reconciled to the register [4]
+5. Requests: funding for exact data match and a tabletop exercise
+## Sources
+[1] Overnight Threat Triage Brief (7:15 AM)
+[2] DLP Review Summary (10:30 AM)
+[3] Incident Review Decisions (2:00 PM)
+[4] Enterprise Risk Register, Q4`}
+  ]
+},
+{
+  id:'student', role:'Undergraduate Researcher', name:'Leo Tran', org:'Riverbend College Neuroscience Lab', initials:'LT', hue:'linear-gradient(135deg,#ff8a5b,#f6c344)',
+  inbox0:89, needs:5, drafts:4, csRate:6.4, reclaim:2.9,
+  focus:[[9,10],[11,12],[15,16]],
+  m:[
+    [7,'switch','Reopens 34 browser tabs of papers from last night.'],
+    [8,'copy','Copies citations into a doc by hand. The formatting is inconsistent.'],
+    [9,'meeting','Lecture, with the lab group chat buzzing throughout.'],
+    [10,'copy','Cleans the lab dataset: merged cells and duplicate participant rows.'],
+    [11,'copy','Reads three papers, then forgets which one reported the effect size.'],
+    [12,'switch','Lunch while re-downloading a corrupted CSV.'],
+    [13,'meeting','Lab meeting: can\u2019t answer the PI\u2019s question about exclusion criteria.'],
+    [14,'copy','Rewrites notes. Action items are scattered.'],
+    [15,'email','Searches email for the approved IRB protocol version.'],
+    [16,'meeting','Advisor meeting: the literature review is still just an outline.'],
+    [17,'email','Unread mail keeps piling up. Replies to the group project thread.'],
+    [18,'switch','Dining hall, then back to the spreadsheet.'],
+    [19,'copy','Recomputes descriptive statistics after finding a sorting error.'],
+    [20.5,'late','8:30 PM: still editing lab_dataset_clean_FINAL2.xlsx.'],
+    [21,'late','Logs off. The literature synthesis is due tomorrow.']
+  ],
+  c:[
+    [7.25,'artifact','Morning Research Brief is ready: 34 papers narrowed to the 8 most relevant, with findings and citations.','',0],
+    [8,'agent','The agent builds a citation table. Leo checks the 8 core papers himself.'],
+    [9,'focus','Lecture with notifications batched. Full attention in class.'],
+    [10.5,'artifact','Lab Dataset Prep Summary is ready: duplicates and merged cells flagged, nothing overwritten.','',1],
+    [11,'focus','Focus block: reads the two key papers in depth.'],
+    [13,'meeting','Lab meeting: exclusion criteria pulled from the approved protocol, cited.','d'],
+    [14,'artifact','Lab meeting decisions and 4 follow-up drafts are ready for approval.','',2],
+    [15,'focus','Focus block: writes his own synthesis paragraphs; the agent checks the citations.'],
+    [16,'meeting','Advisor meeting: synthesis outline and dataset summary in hand.','d'],
+    [16.75,'artifact','Advisor-Ready Literature Synthesis Outline is ready.','',3],
+    [17,'meeting','Group project sync: the agent has summarized the thread and open asks.','d'],
+    [17.25,'done','5:15 PM: done. The evening is his.'],
+    [19,'done','Intramural soccer. Nothing pending.']
+  ],
+  a:[
+    {t:7.25,kind:'Research brief',title:'Morning Research Brief: Working Memory & Sleep',label:'General \u203a Coursework',body:`> Prepared at 7:05 AM from the papers Leo saved. Summaries support his reading; they do not replace it. Fictional data.
+## Most relevant papers (8 of 34)
+| Paper | Design | Key finding |
+| Alvarez & Kim (2024) | RCT, n=96 | Sleep restriction lowered n-back accuracy by 7% [1] |
+| Osei et al. (2023) | Meta-analysis, 41 studies | Small-to-moderate effect, g = 0.38 [2] |
+| Lindqvist (2025) | fMRI, n=40 | Prefrontal recruitment rose after one restricted night [3] |
+## Gaps you may want to address
+- Few studies in undergraduates with irregular schedules [2]
+## Sources
+[1] Alvarez_Kim_2024.pdf, Results p. 6
+[2] Osei_2023_meta.pdf, Table 2
+[3] Lindqvist_2025.pdf, Figure 3`},
+    {t:10.5,kind:'Dataset prep',title:'Lab Dataset Prep Summary',label:'Confidential \u203a Research Data',body:`> De-identified dataset. The original file was not changed; a cleaned copy is proposed for Leo to review.
+## Issues found
+| Issue | Rows affected | Proposed fix |
+| Duplicate participant IDs | 6 | Keep the first complete session [1] |
+| Merged header cells | 3 columns | Split into single headers |
+| Reaction times under 150 ms | 22 trials | Flag per protocol exclusion rule [2] |
+| Missing session dates | 4 | Leave blank; ask the lab manager |
+## Descriptives (proposed clean copy)
+- 58 participants, 4,640 trials retained
+## Sources
+[1] lab_dataset_raw.xlsx
+[2] IRB protocol v3 (approved), section 7.2`},
+    {t:14,kind:'Decisions + drafts',title:'Lab Meeting Decisions & Follow-Up Drafts',label:'General \u203a Coursework',body:`> Four drafts are waiting for Leo\u2019s approval.
+## Decisions recorded
+| # | Decision | Owner | Due |
+| 1 | Use the protocol exclusion rule (RT under 150 ms) | Leo | Friday |
+| 2 | Add sleep diary data as a covariate | Lab manager | Next week |
+## Follow-up drafts
+- To the lab manager: request for the missing session dates
+- To the PI: a one-paragraph summary of the dataset fixes
+- To the group: link to the shared citation table
+## Sources
+[1] Lab meeting notes, 1:00\u20131:40 PM`},
+    {t:16.75,kind:'Synthesis outline',title:'Advisor-Ready Literature Synthesis Outline',label:'General \u203a Coursework',body:`> Outline only. Leo writes the synthesis himself, following his course\u2019s academic-integrity policy.
+## Outline
+1. Why sleep and working memory matter for undergraduates
+2. Evidence from experiments: what sleep restriction does to accuracy [1]
+3. Evidence from meta-analysis: effect size and heterogeneity [2]
+4. Neural mechanisms: prefrontal compensation [3]
+5. Gap and proposed study: irregular schedules in undergraduates
+## Questions for the advisor
+- Is a within-subject design feasible this semester?
+## Sources
+[1] Alvarez & Kim (2024)
+[2] Osei et al. (2023)
+[3] Lindqvist (2025)`}
+  ]
+}
+];
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const START = 7, END = 21, COWORK_END = 17.25, DAY_SECONDS = 24;
+const TAGS = {
+  email:['\u2709\ufe0f','Email'], copy:['\ud83d\udccb','Copy-paste'], meeting:['\ud83d\udc65','Meeting'], switch:['\ud83d\udd00','Context switch'],
+  late:['\ud83c\udf19','After hours'], agent:['\ud83e\udd16','Agent work'], focus:['\ud83c\udfaf','Focus time'], done:['\u2705','Wrapped up'], artifact:['\ud83d\udcc4','Cowork output']
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const motionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+let reduced = !!(motionMQ && motionMQ.matches);
+if (motionMQ) {
+  const onMotion = (e) => { reduced = e.matches; refreshMotionClasses(); };
+  if (motionMQ.addEventListener) motionMQ.addEventListener('change', onMotion); else if (motionMQ.addListener) motionMQ.addListener(onMotion);
+}
+
+const state = { pi:0, t:START, playing:false, speed:1, stepAcc:0, last:0, keyM:'', keyC:'', unlocked:new Set(), firstRender:true };
+const shown = { hr:0, cs:0, dec:0, ah:0, fo:0 };
+
+function fmtTime(t, short) {
+  const mins = Math.round(t * 60);
+  const h24 = Math.floor(mins / 60) % 24, mm = mins % 60;
+  const ap = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = ((h24 + 11) % 12) + 1;
+  return short ? `${h12}:${String(mm).padStart(2,'0')}${ap === 'AM' ? 'a' : 'p'}` : `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
+}
+function fmtDur(h) { const m = Math.max(0, Math.round(h * 60)); return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`; }
+function phaseOf(t) {
+  if (t < 8) return 'Dawn'; if (t < 11) return 'Crisp Morning'; if (t < 14) return 'Noon';
+  if (t < 16.5) return 'Afternoon'; if (t < 18.3) return 'Golden Hour'; if (t < 19.5) return 'Dusk'; return 'Starry Evening';
+}
+function beatIndex(beats, t) { let i = -1; for (let k = 0; k < beats.length; k++) { if (beats[k][0] <= t + 1e-6) i = k; } return i; }
+function overlap(blocks, a, b) { let s = 0; for (const [x, y] of blocks) s += Math.max(0, Math.min(y, b) - Math.max(x, a)); return s; }
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const P = () => PERSONAS[state.pi];
+
+/* ---------- Metrics ---------- */
+function metrics(p, t) {
+  const h = t - START;
+  const mIdx = beatIndex(p.m, t), mTag = mIdx >= 0 ? p.m[mIdx][1] : 'email';
+  const meetBoost = mTag === 'meeting' ? 7 : mTag === 'late' ? 9 : 0;
+  const lateBoost = t > 17 ? (t - 17) * 3.2 : 0;
+  const stress = clamp(24 + h * 4.6 + meetBoost + lateBoost + Math.sin(h * 1.7) * 2.5, 0, 98);
+  const cog = clamp(30 + h * 4.1 + (mTag === 'switch' ? 9 : 0) + (mTag === 'copy' ? 5 : 0) + lateBoost * .8, 0, 97);
+  const dip = (t >= 17 && t < 18) ? (t - 17) * 25 : (t >= 18 ? 25 : 0);
+  const inbox = Math.max(0, Math.round(p.inbox0 + h * 6.2 + Math.sin(h * 1.3) * 5 - dip));
+  const csM = h * p.csRate;
+  const cwH = Math.max(0, Math.min(t, COWORK_END) - START);
+  const csC = cwH * 1.4;
+  const copyOps = Math.round(h * 10.5);
+  const meetings = p.m.filter((b) => b[1] === 'meeting' && b[0] <= t + 1e-6).length;
+  const focusTot = overlap(p.focus, START, END);
+  const focus = overlap(p.focus, START, t);
+  const cIdx = beatIndex(p.c, t), cTag = cIdx >= 0 ? p.c[cIdx][1] : 'agent';
+  const calm = clamp(t < 7.25 ? 80 : 86 + (cTag === 'focus' ? 7 : 0) + (cTag === 'done' ? 9 : 0) - (cTag === 'meeting' ? 4 : 0) + Math.sin(h * 1.1) * 2, 0, 97);
+  const needsYou = t < 7.25 ? null : (t >= COWORK_END ? 0 : Math.max(0, Math.round(p.needs * (1 - (t - 7.25) / 9))));
+  const tasks = Math.round(cwH * 4.3) + p.a.filter((a) => a.t <= t + 1e-6).length * 3;
+  const drafted = (t >= 7.25 ? p.needs : 0) + (t >= 14 ? p.drafts : 0);
+  const decTotal = p.c.filter((b) => b[3] === 'd').length;
+  const dec = p.c.filter((b) => b[3] === 'd' && b[0] <= t + 1e-6).length;
+  const hr = p.reclaim * clamp(h / (COWORK_END - START), 0, 1);
+  const ah = Math.max(0, Math.min(t, END) - COWORK_END);
+  return { stress, cog, inbox, csM:Math.round(csM), csC:Math.round(csC), csAvoid:Math.max(0, Math.round(csM - csC)), copyOps, meetings,
+    focus, focusTot, calm, needsYou, tasks, drafted, dec, decTotal, hr, ah, mIdx, cIdx,
+    csMax:Math.round((END - START) * p.csRate - (COWORK_END - START) * 1.4) };
+}
+
+/* ---------- Personas ---------- */
+function buildPersonas() {
+  const wrap = $('#personas');
+  PERSONAS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'persona'; b.setAttribute('aria-pressed', String(i === state.pi));
+    b.innerHTML = `<span class="avatar" style="background:${p.hue}" aria-hidden="true">${esc(p.initials)}</span><span class="pt"><span class="pr">${esc(p.role)}</span><span class="pn" style="display:block">${esc(p.name)} \u00b7 ${esc(p.org)}</span></span>`;
+    b.setAttribute('aria-label', `${p.role}: ${p.name}, ${p.org}. Fictional persona.`);
+    b.addEventListener('click', () => selectPersona(i));
+    wrap.appendChild(b);
+  });
+}
+function selectPersona(i) {
+  state.pi = i;
+  document.querySelectorAll('.persona').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  state.keyM = state.keyC = ''; state.unlocked = new Set(); state.firstRender = true;
+  buildArts();
+  update(true);
+  announce(`${P().role} selected. ${P().name}, ${P().org}.`);
+}
+
+/* ---------- Artifacts ---------- */
+function buildArts() {
+  const wrap = $('#arts'); wrap.innerHTML = '';
+  P().a.forEach((a, i) => {
+    const d = document.createElement('div'); d.className = 'art'; d.id = `art-${i}`;
+    d.innerHTML = `<span class="at">${fmtTime(a.t)} \u00b7 ${esc(a.kind)}</span><span class="an">${esc(a.title)}</span><button type="button" class="btn"></button>`;
+    d.querySelector('button').addEventListener('click', () => openArtifact(i));
+    wrap.appendChild(d);
+  });
+}
+function updateArts(t) {
+  const p = P();
+  p.a.forEach((a, i) => {
+    const d = document.getElementById(`art-${i}`); if (!d) return;
+    const btn = d.querySelector('button');
+    const open = a.t <= t + 1e-6;
+    const was = state.unlocked.has(i);
+    if (open && !was) {
+      state.unlocked.add(i);
+      btn.disabled = false; btn.textContent = 'Inspect Cowork Output';
+      btn.setAttribute('aria-label', `Inspect Cowork output: ${a.title}`);
+      d.classList.remove('locked');
+      if (!state.firstRender) { d.classList.add('fresh'); if (!reduced) d.classList.add('anim'); setTimeout(() => d.classList.remove('fresh','anim'), 5200); }
+    } else if (!open && (was || !btn.textContent)) {
+      state.unlocked.delete(i);
+      btn.disabled = true; btn.textContent = `Unlocks at ${fmtTime(a.t)}`;
+      btn.setAttribute('aria-label', `${a.title}. Unlocks at ${fmtTime(a.t)}`);
+      d.classList.add('locked'); d.classList.remove('fresh','anim');
+    }
+  });
+}
+function inlineMd(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(\d+)\]/g, '<sup class="cite" title="Source $1">$1</sup>'); }
+function renderDoc(src) {
+  const lines = src.split('\n'); let out = ''; let list = null; let table = [];
+  const flushList = () => { if (list) { out += `<${list.tag}${list.cls ? ` class="${list.cls}"` : ''}>${list.items.join('')}</${list.tag}>`; list = null; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.map((r) => r.split('|').slice(1, -1).map((c) => c.trim()));
+    out += '<table><thead><tr>' + rows[0].map((c) => `<th scope="col">${inlineMd(c)}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.slice(1).map((r) => '<tr>' + r.map((c) => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+    table = [];
+  };
+  const addItem = (tag, cls, html) => { if (!list || list.tag !== tag || list.cls !== cls) { flushList(); list = { tag, cls, items:[] }; } list.items.push(`<li>${html}</li>`); };
+  for (const raw of lines) {
+    const l = raw.trim();
+    if (l.startsWith('|')) { flushList(); table.push(l); continue; }
+    flushTable();
+    if (!l) { flushList(); continue; }
+    let m;
+    if (l.startsWith('## ')) { flushList(); out += `<h3>${esc(l.slice(3))}</h3>`; }
+    else if (l.startsWith('> ')) { flushList(); out += `<p class="callout">${inlineMd(l.slice(2))}</p>`; }
+    else if (l.startsWith('- ')) addItem('ul', '', inlineMd(l.slice(2)));
+    else if ((m = l.match(/^\d+\.\s+(.*)$/))) addItem('ol', '', inlineMd(m[1]));
+    else if ((m = l.match(/^\[(\d+)\]\s+(.*)$/))) addItem('ul', 'sources', `<b>[${m[1]}]</b> ${esc(m[2])}`);
+    else { flushList(); out += `<p>${inlineMd(l)}</p>`; }
+  }
+  flushList(); flushTable();
+  return out;
+}
+function plainText(a, p) {
+  const body = a.body.split('\n').map((l) => {
+    const s = l.trim();
+    if (s.startsWith('|')) return s.split('|').slice(1, -1).map((c) => c.trim()).join('\t');
+    if (s.startsWith('## ')) return '\n' + s.slice(3).toUpperCase();
+    if (s.startsWith('> ')) return s.slice(2);
+    return s;
+  }).join('\n');
+  return `${a.title}\n${p.name}, ${p.role}, ${p.org} (fictional)\nCopilot Cowork output \u00b7 ${fmtTime(a.t)} \u00b7 Sensitivity: ${a.label}\n${body}\n`;
+}
+let currentArt = null, lastFocus = null;
+function openDialog(dlg) {
+  lastFocus = document.activeElement;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  if (state.playing) togglePlay(false);
+}
+function closeDialog(dlg) {
+  if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
+function openArtifact(i) {
+  const p = P(), a = p.a[i]; if (!a || a.t > state.t + 1e-6) return;
+  currentArt = { a, p };
+  $('#artTitle').textContent = a.title;
+  $('#artMeta').innerHTML = `<span class="tag">${fmtTime(a.t)}</span><span class="tag">${esc(a.kind)}</span><span class="tag">${esc(p.name)} \u00b7 ${esc(p.role)}</span><span class="tag label" title="Sensitivity label inherited from the sources">\ud83d\udee1\ufe0f ${esc(a.label)}</span>`;
+  $('#artBody').innerHTML = renderDoc(a.body);
+  $('#artBody').scrollTop = 0;
+  $('#copyMsg').textContent = '';
+  openDialog($('#artDlg'));
+}
+async function copyArtifact() {
+  if (!currentArt) return;
+  const text = plainText(currentArt.a, currentArt.p);
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.insetBlockStart = '0';
+      $('#artDlg').appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch (e) { ok = false; }
+  }
+  $('#copyMsg').textContent = ok ? 'Copied to clipboard \u2713' : 'Copy is blocked here. Select the text and press Ctrl+C.';
+}
+
+/* ---------- Panels ---------- */
+function feedHTML(beats, idx, t) {
+  const items = [];
+  const next = beats[idx + 1];
+  if (next) items.push(`<li class="next"><time>${fmtTime(next[0], true)}</time><span aria-hidden="true">${TAGS[next[1]][0]}</span><span>Next: ${esc(next[2])}</span></li>`);
+  for (let k = idx, n = 0; k >= 0 && n < 6; k--, n++) {
+    const b = beats[k];
+    items.push(`<li class="${k === idx ? 'now' : ''}"><time>${fmtTime(b[0], true)}</time><span aria-hidden="true" title="${TAGS[b[1]][1]}">${TAGS[b[1]][0]}</span><span>${esc(b[2])}</span></li>`);
+  }
+  if (idx < 0) items.push('<li><time>\u2013</time><span aria-hidden="true">\u23f3</span><span>The day hasn\u2019t started yet.</span></li>');
+  return items.join('');
+}
+function nowHTML(beats, idx, side) {
+  if (idx < 0) {
+    return side === 'c'
+      ? '<span class="ico" aria-hidden="true">\ud83c\udf19</span><div><div class="nt">Before 7:15 AM</div><div class="nx">The overnight agent is finishing today\u2019s brief.</div></div>'
+      : '<span class="ico" aria-hidden="true">\u23f0</span><div><div class="nt">Before 7:00 AM</div><div class="nx">Alarm goes off.</div></div>';
+  }
+  const b = beats[idx];
+  const btn = (side === 'c' && typeof b[4] === 'number') ? `<div class="inspect-inline"><button type="button" class="btn primary" data-art="${b[4]}">\ud83d\udd0d Inspect Cowork Output</button></div>` : '';
+  const dec = b[3] === 'd' ? ' \u00b7 decision-ready' : '';
+  return `<span class="ico" aria-hidden="true">${TAGS[b[1]][0]}</span><div><div class="nt">${fmtTime(b[0])} \u00b7 ${TAGS[b[1]][1]}${dec}</div><div class="nx">${esc(b[2])}</div>${btn}</div>`;
+}
+function setBar(id, pct) { const el = document.getElementById(id); if (el) el.style.width = clamp(pct, 0, 100).toFixed(1) + '%'; }
+
+function update(force) {
+  const p = P(), t = state.t, m = metrics(p, t);
+  const timeStr = fmtTime(t);
+  $('#bigTime').textContent = timeStr; $('#dialVal').textContent = timeStr; $('#phase').textContent = phaseOf(t);
+  const dial = $('#dial'); if (Math.abs(parseFloat(dial.value) - t) > 0.124) dial.value = String(Math.round(t * 4) / 4);
+  dial.setAttribute('aria-valuetext', `${timeStr}, ${phaseOf(t)}`);
+  $('#sky').setAttribute('aria-label', `Sky at ${timeStr}: ${phaseOf(t)}. Sun and moon arc across a campus and city skyline.`);
+  $('#personaChip').textContent = `${p.role} \u00b7 ${p.name}`;
+
+  // manual side
+  const keyM = `${state.pi}|${m.mIdx}`;
+  if (force || keyM !== state.keyM) {
+    state.keyM = keyM;
+    const nowEl = $('#mNow'); nowEl.innerHTML = nowHTML(p.m, m.mIdx, 'm');
+    if (!reduced) { nowEl.classList.remove('enter'); void nowEl.offsetWidth; nowEl.classList.add('enter'); }
+    $('#mFeed').innerHTML = feedHTML(p.m, m.mIdx, t);
+  }
+  $('#mClock').textContent = `On the clock: ${fmtDur(t - START)}`;
+  const mS = $('#mStatus');
+  if (t >= END) { mS.textContent = 'Logged off 9:00 PM, work unfinished'; mS.className = 'status bad'; }
+  else if (t >= 17) { mS.textContent = 'After hours, still working'; mS.className = 'status bad'; }
+  else if (t >= 9) { mS.textContent = 'Back-to-back and behind'; mS.className = 'status warn'; }
+  else { mS.textContent = 'Starting the day behind'; mS.className = 'status warn'; }
+  $('#manualSide').classList.toggle('late', t >= 17.5);
+  setBar('mStress', m.stress); $('#mStressV').textContent = Math.round(m.stress) + '%';
+  setBar('mCog', m.cog); $('#mCogV').textContent = Math.round(m.cog) + '%';
+  $('#mStress').classList.toggle('hot', m.stress > 75 && !reduced);
+  $('#mInbox').textContent = m.inbox; $('#mCS').textContent = m.csM; $('#mCopy').textContent = m.copyOps; $('#mMeet').textContent = m.meetings;
+  const ib = $('#mInboxBox'); const over = m.inbox > p.inbox0 + 20; ib.classList.toggle('overflow', over); ib.classList.toggle('anim', over && !reduced);
+
+  // cowork side
+  const keyC = `${state.pi}|${m.cIdx}`;
+  if (force || keyC !== state.keyC) {
+    state.keyC = keyC;
+    const nowEl = $('#cNow'); nowEl.innerHTML = nowHTML(p.c, m.cIdx, 'c');
+    const ib2 = nowEl.querySelector('[data-art]'); if (ib2) ib2.addEventListener('click', () => openArtifact(Number(ib2.getAttribute('data-art'))));
+    if (!reduced) { nowEl.classList.remove('enter'); void nowEl.offsetWidth; nowEl.classList.add('enter'); }
+    $('#cFeed').innerHTML = feedHTML(p.c, m.cIdx, t);
+  }
+  $('#cClock').textContent = `On the clock: ${fmtDur(Math.min(t, COWORK_END) - START)}${t >= COWORK_END ? ' \u00b7 done for the day' : ''}`;
+  const cS = $('#cStatus');
+  if (t < 7.25) { cS.textContent = 'Brief compiling overnight'; cS.className = 'status'; }
+  else if (t < COWORK_END) { cS.textContent = 'On track, ahead of meetings'; cS.className = 'status good'; }
+  else { cS.textContent = 'Signed off at 5:15 PM'; cS.className = 'status good'; }
+  $('#coworkSide').classList.toggle('off', t >= COWORK_END);
+  setBar('cCalm', m.calm); $('#cCalmV').textContent = Math.round(m.calm) + '%';
+  setBar('cFocus', m.focusTot ? (m.focus / m.focusTot) * 100 : 0); $('#cFocusV').textContent = m.focus.toFixed(1) + ' h';
+  $('#cInbox').textContent = m.needsYou === null ? '\u2013' : m.needsYou;
+  $('#cCS').textContent = m.csC; $('#cTasks').textContent = m.tasks; $('#cDrafts').textContent = m.drafted;
+  updateArts(t);
+  state.firstRender = false;
+
+  // scoreboard targets
+  state.targets = { hr:m.hr, cs:m.csAvoid, dec:m.dec, ah:m.ah, fo:m.focus, decTotal:m.decTotal, reclaim:p.reclaim, csMax:m.csMax, foTot:m.focusTot };
+  if (force && reduced) Object.assign(shown, { hr:m.hr, cs:m.csAvoid, dec:m.dec, ah:m.ah, fo:m.focus });
+}
+function paintScore(dt) {
+  const T = state.targets; if (!T) return;
+  const k = reduced ? 1 : Math.min(1, dt * 7);
+  for (const key of ['hr','cs','dec','ah','fo']) { shown[key] += (T[key] - shown[key]) * k; if (Math.abs(T[key] - shown[key]) < 0.002) shown[key] = T[key]; }
+  $('#k-hr').textContent = shown.hr.toFixed(1) + ' h';
+  $('#k-cs').textContent = String(Math.round(shown.cs));
+  $('#k-dec').textContent = `${Math.round(shown.dec)} / ${T.decTotal}`;
+  $('#k-ah').textContent = shown.ah.toFixed(1) + ' h';
+  $('#k-fo').textContent = shown.fo.toFixed(1) + ' h';
+  $('#k-hr-s').textContent = `of ${T.reclaim.toFixed(1)} h for this persona`;
+  $('#k-ah-s').textContent = state.t < COWORK_END ? 'starts counting at 5:15 PM' : 'evening returned';
+  setBar('kb-hr', shown.hr / T.reclaim * 100);
+  setBar('kb-cs', T.csMax ? shown.cs / T.csMax * 100 : 0);
+  setBar('kb-dec', T.decTotal ? shown.dec / T.decTotal * 100 : 0);
+  setBar('kb-ah', shown.ah / (END - COWORK_END) * 100);
+  setBar('kb-fo', T.foTot ? shown.fo / T.foTot * 100 : 0);
+}
+
+/* ---------- Announcements ---------- */
+let annTimer = 0;
+function announce(msg) { const el = $('#live'); el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 30); }
+function announceTime() {
+  clearTimeout(annTimer);
+  annTimer = setTimeout(() => {
+    const p = P(), m = metrics(p, state.t);
+    const mb = m.mIdx >= 0 ? p.m[m.mIdx][2] : 'Day not started.';
+    const cb = m.cIdx >= 0 ? p.c[m.cIdx][2] : 'Overnight brief compiling.';
+    announce(`${fmtTime(state.t)}, ${phaseOf(state.t)}. 2024: ${mb} Copilot Cowork: ${cb} Hours reclaimed ${m.hr.toFixed(1)}.`);
+  }, 450);
+}
+
+/* ---------- Time control ---------- */
+function setTime(t, opts) {
+  state.t = clamp(t, START, END);
+  update(false);
+  if (opts && opts.announce) announceTime();
+}
+function togglePlay(force) {
+  const want = typeof force === 'boolean' ? force : !state.playing;
+  if (want && state.t >= END - 1e-6) setTime(START);
+  state.playing = want; state.stepAcc = 0;
+  const b = $('#playBtn'); b.setAttribute('aria-pressed', String(want));
+  $('#playIco').textContent = want ? '\u23f8' : '\u25b6';
+  $('#playTxt').textContent = want ? 'Pause day-lapse' : 'Play day-lapse';
+  $('#lapseChip').textContent = want ? `Day-lapse playing \u00b7 ${state.speed}\u00d7` : 'Scrub or press Play';
+  if (!want) announceTime();
+}
+function toggleSpeed() {
+  state.speed = state.speed === 1 ? 2 : 1;
+  const b = $('#speedBtn'); b.textContent = `Speed ${state.speed}\u00d7`;
+  b.setAttribute('aria-label', `Playback speed ${state.speed}x. Activate to switch to ${state.speed === 1 ? 2 : 1}x.`);
+  if (state.playing) $('#lapseChip').textContent = `Day-lapse playing \u00b7 ${state.speed}\u00d7`;
+}
+function stepHour(dir) {
+  const t = state.t;
+  const nt = dir > 0 ? Math.floor(t + 1e-6) + 1 : Math.ceil(t - 1e-6) - 1;
+  if (state.playing) togglePlay(false);
+  setTime(nt, { announce:true });
+}
+
+/* ---------- Sky canvas ---------- */
+const sky = $('#sky'); const ctx = sky.getContext('2d');
+let SW = 1, SH = 1, scene = null;
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function buildScene(w, h) {
+  const r = rng(20261201); const hz = h * 0.8;
+  const stars = []; for (let i = 0; i < Math.round(w / 6); i++) stars.push({ x:r() * w, y:r() * hz * 0.8, s:r() * 1.3 + 0.3, p:r() * 6.28 });
+  const clouds = []; for (let i = 0; i < 6; i++) clouds.push({ x:r() * w, y:h * (0.1 + r() * 0.32), s:0.5 + r() * 0.9, v:5 + r() * 10 });
+  const far = []; let x = -10; while (x < w + 10) { const bw = 18 + r() * 42; far.push({ x, w:bw, h:h * (0.07 + r() * 0.15) }); x += bw + r() * 3; }
+  const near = []; const wins = []; x = -6;
+  const towerX = w * 0.2, domeX = w * 0.66;
+  while (x < w + 10) {
+    const bw = 24 + r() * 50; let bh = h * (0.08 + r() * 0.22);
+    if (Math.abs(x + bw / 2 - towerX) < 40 || Math.abs(x + bw / 2 - domeX) < 70) bh *= 0.55;
+    near.push({ x, w:bw, h:bh });
+    const cols = Math.floor((bw - 8) / 8), rows = Math.floor((bh - 10) / 10);
+    for (let c = 0; c < cols; c++) for (let q = 0; q < rows; q++) {
+      if (r() < 0.72) wins.push({ x:x + 5 + c * 8, y:hz - bh + 7 + q * 10, on:17.3 + r() * 3.6, early:r() < 0.12, f:r() });
+    }
+    x += bw + 2 + r() * 6;
+  }
+  const trees = []; for (let i = 0; i < Math.round(w / 40); i++) trees.push({ x:r() * w, s:6 + r() * 8 });
+  return { hz, stars, clouds, far, near, wins, trees, towerX, domeX };
+}
+function resizeSky() {
+  const rect = sky.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  SW = Math.max(1, rect.width); SH = Math.max(1, rect.height);
+  sky.width = Math.round(SW * dpr); sky.height = Math.round(SH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scene = buildScene(SW, SH);
+}
+const SKY = [[7,'#1f2a5a','#f6a36b'],[8.25,'#3d7fd1','#ffd9a8'],[10,'#2f86e8','#bfe3ff'],[13,'#2a7de0','#a9d6ff'],[16,'#3b74c4','#ffd9a0'],
+  [17.6,'#4b4f9a','#ff9f5a'],[18.6,'#2a2a66','#e0646a'],[19.6,'#111a44','#4b3a78'],[21,'#040817','#121a3a']];
+function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(a, b, k) { const A = hex(a), B = hex(b); return `rgb(${Math.round(A[0] + (B[0] - A[0]) * k)},${Math.round(A[1] + (B[1] - A[1]) * k)},${Math.round(A[2] + (B[2] - A[2]) * k)})`; }
+function skyAt(t) {
+  for (let i = 0; i < SKY.length - 1; i++) { const [a, ta, ba] = SKY[i], [b, tb, bb] = SKY[i + 1];
+    if (t <= b) { const k = clamp((t - a) / (b - a), 0, 1); const s = k * k * (3 - 2 * k); return [mix(ta, tb, s), mix(ba, bb, s)]; } }
+  return [SKY[SKY.length - 1][1], SKY[SKY.length - 1][2]];
+}
+function drawCloud(x, y, s, a) {
+  ctx.globalAlpha = a; ctx.beginPath();
+  ctx.ellipse(x, y, 34 * s, 12 * s, 0, 0, Math.PI * 2); ctx.ellipse(x + 20 * s, y - 8 * s, 22 * s, 13 * s, 0, 0, Math.PI * 2);
+  ctx.ellipse(x - 18 * s, y - 4 * s, 18 * s, 10 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+}
+function drawSky(t, now) {
+  if (!scene) return;
+  const w = SW, h = SH, hz = scene.hz;
+  const [top, bot] = skyAt(t);
+  const g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, top); g.addColorStop(1, bot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  const night = clamp((t - 17.9) / 2, 0, 1), dawnDark = clamp((7.9 - t) / 0.9, 0, 1) * 0.55, dark = Math.max(night, dawnDark);
+  // stars
+  const starA = Math.max(clamp((t - 18.7) / 1.4, 0, 1), clamp((7.4 - t) / 0.4, 0, 1) * 0.4);
+  if (starA > 0) { ctx.fillStyle = '#ffffff'; for (const s of scene.stars) { const tw = reduced ? 0.85 : 0.6 + 0.4 * Math.sin(now / 650 + s.p * 3); ctx.globalAlpha = starA * tw; ctx.fillRect(s.x, s.y, s.s, s.s); } ctx.globalAlpha = 1; }
+  // arc guide
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.setLineDash([3, 7]); ctx.lineWidth = 1.2; ctx.beginPath();
+  for (let i = 0; i <= 60; i++) { const f = i / 60; const x = w * (0.04 + 0.92 * f), y = hz - Math.sin(Math.PI * f) * hz * 0.8; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.restore();
+  // horizon glow
+  const glowA = clamp(1 - Math.abs(t - 18.2) / 1.6, 0, 1) * 0.55 + clamp(1 - Math.abs(t - 7.1) / 1, 0, 1) * 0.45;
+  if (glowA > 0) { const gx = t < 12 ? w * 0.08 : w * 0.92; const rg = ctx.createRadialGradient(gx, hz, 0, gx, hz, w * 0.55);
+    rg.addColorStop(0, `rgba(255,170,90,${glowA})`); rg.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, w, hz); }
+  // sun
+  const sf = (t - 6.6) / 12.8;
+  if (sf > 0 && sf < 1) {
+    const sx = w * (0.04 + 0.92 * sf), sy = hz - Math.sin(Math.PI * sf) * hz * 0.8, alt = Math.sin(Math.PI * sf);
+    const col = mix('#ff9a3c', '#fff7d6', clamp(alt * 1.4, 0, 1)); const R = Math.max(12, Math.min(w, h) * 0.045);
+    const sg = ctx.createRadialGradient(sx, sy, R * 0.4, sx, sy, R * 4.2); sg.addColorStop(0, 'rgba(255,240,200,0.55)'); sg.addColorStop(1, 'rgba(255,240,200,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, R * 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
+  }
+  // moon
+  const mf = (t - 17.8) / 7.5, mA = clamp((t - 17.8) / 0.9, 0, 1);
+  if (mf > 0 && mA > 0) {
+    const mx = w * (0.06 + 0.88 * mf), my = hz - Math.sin(Math.PI * mf) * hz * 0.78, R = Math.max(10, Math.min(w, h) * 0.038);
+    ctx.globalAlpha = mA;
+    const mg = ctx.createRadialGradient(mx, my, R * 0.5, mx, my, R * 3.5); mg.addColorStop(0, 'rgba(210,220,255,0.35)'); mg.addColorStop(1, 'rgba(210,220,255,0)');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, R * 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#eef1ff'; ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(160,170,205,0.55)';
+    [[-0.3,-0.2,0.22],[0.25,0.15,0.16],[0.05,0.45,0.12],[0.35,-0.35,0.1]].forEach(([dx, dy, r]) => { ctx.beginPath(); ctx.arc(mx + dx * R, my + dy * R, r * R, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
+  }
+  // clouds
+  const cA = (1 - night) * 0.75;
+  if (cA > 0.02) { ctx.fillStyle = mix('#ffffff', '#ffc9a3', clamp(Math.abs(t - 12.5) / 6, 0, 1));
+    for (const c of scene.clouds) { const x = ((c.x + (reduced ? 0 : now / 1000 * c.v)) % (w + 160)) - 80; drawCloud(x, c.y, c.s, cA * 0.8); } }
+  // far skyline
+  ctx.fillStyle = mix('#6a7ba0', '#161d3c', dark); for (const b of scene.far) ctx.fillRect(b.x, hz - b.h, b.w, b.h + 2);
+  // landmarks: clock tower + dome
+  const sil = mix('#34425f', '#0a0f24', dark); ctx.fillStyle = sil;
+  const tx = scene.towerX, th = h * 0.44, tw = Math.max(22, w * 0.022);
+  ctx.fillRect(tx - tw / 2, hz - th, tw, th + 2);
+  ctx.beginPath(); ctx.moveTo(tx - tw / 2 - 3, hz - th); ctx.lineTo(tx, hz - th - tw * 1.4); ctx.lineTo(tx + tw / 2 + 3, hz - th); ctx.fill();
+  const dx = scene.domeX, dw = Math.max(70, w * 0.07), dh = h * 0.16;
+  ctx.fillRect(dx - dw / 2, hz - dh, dw, dh + 2);
+  ctx.beginPath(); ctx.arc(dx, hz - dh, dw * 0.33, Math.PI, 0); ctx.fill();
+  ctx.fillRect(dx - 1.5, hz - dh - dw * 0.33 - 10, 3, 12);
+  for (let i = -2; i <= 2; i++) { ctx.fillStyle = mix('#4a5878', '#141a35', dark); ctx.fillRect(dx + i * dw * 0.18 - 3, hz - dh + 8, 6, dh - 8); }
+  // near skyline
+  ctx.fillStyle = sil; for (const b of scene.near) ctx.fillRect(b.x, hz - b.h, b.w, b.h + 2);
+  // clock face
+  const cr = tw * 0.32, cy = hz - th + tw * 0.7;
+  ctx.fillStyle = dark > 0.5 ? '#ffe7a6' : '#e9edf7'; ctx.beginPath(); ctx.arc(tx, cy, cr, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#1b2240'; ctx.lineWidth = 1.4; const hrA = ((t % 12) / 12) * Math.PI * 2 - Math.PI / 2, mnA = ((t % 1)) * Math.PI * 2 - Math.PI / 2;
+  ctx.beginPath(); ctx.moveTo(tx, cy); ctx.lineTo(tx + Math.cos(hrA) * cr * 0.55, cy + Math.sin(hrA) * cr * 0.55); ctx.moveTo(tx, cy); ctx.lineTo(tx + Math.cos(mnA) * cr * 0.85, cy + Math.sin(mnA) * cr * 0.85); ctx.stroke();
+  // windows
+  for (const wn of scene.wins) {
+    let a = 0;
+    if (t >= wn.on) a = clamp((t - wn.on) / 0.35, 0, 1) * 0.9;
+    else if (wn.early && t < 7.7) a = 0.75 * clamp((7.7 - t) / 0.5, 0, 1);
+    if (a <= 0) continue;
+    if (!reduced && wn.f < 0.1) a *= 0.65 + 0.35 * Math.sin(now / (90 + wn.f * 900) + wn.f * 50);
+    ctx.globalAlpha = a; ctx.fillStyle = wn.f < 0.25 ? '#bfe0ff' : '#ffd27a'; ctx.fillRect(wn.x, wn.y, 4, 5);
+  }
+  ctx.globalAlpha = 1;
+  // ground + trees
+  const gg = ctx.createLinearGradient(0, hz, 0, h); gg.addColorStop(0, mix('#3f6e4f', '#0a1420', dark)); gg.addColorStop(1, mix('#2a4a37', '#050a12', dark));
+  ctx.fillStyle = gg; ctx.fillRect(0, hz, w, h - hz);
+  ctx.fillStyle = mix('#2d5a3d', '#08121a', dark);
+  for (const tr of scene.trees) { ctx.beginPath(); ctx.arc(tr.x, hz + 2, tr.s, Math.PI, 0); ctx.fill(); }
+  // path lights after dusk
+  if (night > 0.2) { ctx.fillStyle = `rgba(255,210,120,${night * 0.8})`; for (let x = 12; x < w; x += 46) ctx.fillRect(x, hz + (h - hz) * 0.45, 2, 2); }
+}
+
+/* ---------- Loop ---------- */
+function frame(now) {
+  const dt = state.last ? Math.min(0.1, (now - state.last) / 1000) : 0; state.last = now;
+  if (state.playing) {
+    if (reduced) {
+      state.stepAcc += dt * state.speed;
+      if (state.stepAcc >= 1.6) { state.stepAcc = 0; setTime(Math.floor(state.t + 1e-6) + 1); }
+    } else {
+      setTime(state.t + dt * ((END - START) / DAY_SECONDS) * state.speed);
+    }
+    if (state.t >= END - 1e-6) { setTime(END); togglePlay(false); }
+  }
+  drawSky(state.t, now);
+  paintScore(dt);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(th) {
+  document.documentElement.setAttribute('data-theme', th);
+  const dark = th === 'dark';
+  $('#themeBtn').setAttribute('aria-pressed', String(dark));
+  $('#themeBtn').setAttribute('aria-label', `Dark mode ${dark ? 'on' : 'off'}. Switch to ${dark ? 'light' : 'dark'} mode.`);
+  $('#themeIco').textContent = dark ? '\ud83c\udf19' : '\u2600\ufe0f';
+  $('#themeTxt').textContent = dark ? 'Dark' : 'Light';
+  try { localStorage.setItem('chronoshift-theme', th); } catch (e) { /* storage unavailable */ }
+}
+function refreshMotionClasses() { update(true); }
+
+/* ---------- Init ---------- */
+function init() {
+  let th = null; try { th = localStorage.getItem('chronoshift-theme'); } catch (e) { th = null; }
+  if (th !== 'light' && th !== 'dark') th = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  applyTheme(th);
+  buildPersonas(); buildArts();
+  $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  $('#playBtn').addEventListener('click', () => togglePlay());
+  $('#speedBtn').addEventListener('click', toggleSpeed);
+  $('#resetBtn').addEventListener('click', () => { togglePlay(false); setTime(START, { announce:true }); });
+  const dial = $('#dial');
+  dial.addEventListener('input', () => { if (state.playing) togglePlay(false); setTime(parseFloat(dial.value), { announce:true }); });
+  $('#infoBtn').addEventListener('click', () => openDialog($('#infoDlg')));
+  [['#artClose','#artDlg'],['#artClose2','#artDlg'],['#infoClose','#infoDlg'],['#infoClose2','#infoDlg']].forEach(([b, d]) => $(b).addEventListener('click', () => closeDialog($(d))));
+  ['#artDlg','#infoDlg'].forEach((id) => {
+    const d = $(id);
+    d.addEventListener('click', (e) => { if (e.target === d) closeDialog(d); });
+    d.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(d); });
+  });
+  $('#copyBtn').addEventListener('click', copyArtifact);
+  document.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]')) { if (e.key === 'Escape') { e.preventDefault(); closeDialog(document.querySelector('dialog[open]')); } return; }
+    const tg = e.target, tag = tg && tg.tagName;
+    const typing = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && tg.type !== 'range');
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp' && tg === dial) { e.preventDefault(); stepHour(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' && tg === dial) { e.preventDefault(); stepHour(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); togglePlay(false); setTime(START, { announce:true }); }
+    else if (e.key === 'End') { e.preventDefault(); togglePlay(false); setTime(END, { announce:true }); }
+    else if ((e.key === ' ' || e.code === 'Space') && (tag === 'BODY' || tg === dial || tag === 'MAIN' || tag === 'CANVAS')) { e.preventDefault(); togglePlay(); }
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => resizeSky()).observe(sky); else window.addEventListener('resize', resizeSky);
+  resizeSky();
+  update(true);
+  Object.assign(shown, { hr:state.targets.hr, cs:state.targets.cs, dec:state.targets.dec, ah:state.targets.ah, fo:state.targets.fo });
+  requestAnimationFrame(frame);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
