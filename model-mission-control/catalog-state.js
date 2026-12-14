@@ -1,9 +1,9 @@
 window.MODEL_MISSION_CATALOGS = {
-  updatedAt: "2026-11-25T06:35:00-05:00",
+  updatedAt: "2026-12-14T06:33:43-05:00",
   platforms: {
     copilot: {
       confidence: "account-observed",
-      source: "Authenticated Microsoft 365 Copilot Chat picker captured (2026-11-25); current top-level modes: Auto=Magic, Quick response=Chat, Think deeper=Reasoning, Advanced reasoning=DeepWork, Grok 4.6=Grok_Reasoning, Claude, MAI=Mai_Auto, GPT, Model fusion. Claude submenu: Sonnet 5.5=Claude_Sonnet, Opus 5.5=Claude_Opus, Fable 5.1=Claude_Fable. GPT submenu: GPT-6=Gpt_6_Sol_Chat, GPT-6.2 Sol=Gpt_62_Sol_Reasoning, GPT-6.2 Astra=Gpt_62_Astra_Reasoning; GPT-5.6 Sol choices previously listed are no longer visible. Model fusion Compare=Forum and Critique=Enhance are not model choices.",
+      source: "Authenticated Microsoft 365 Copilot Chat picker captured (2026-12-14): top-level Auto=Magic, Quick response=Chat, Think deeper=Reasoning, Advanced reasoning (Experimental)=DeepWork, Grok 4.6=Grok_Reasoning, Claude, MAI Flash=Mai_Auto, and GPT. Claude submenu: Sonnet 5.5=Claude_Sonnet, Opus 5.5=Claude_Opus, Fable 5.1=Claude_Fable. GPT submenu: GPT-6.2=Gpt_62_Chat, GPT-6.2 Sol=Gpt_62_Sol_Reasoning, GPT-6.2 Astra=Gpt_62_Astra_Reasoning. Model fusion Compare=Forum and Critique=Enhance are not model choices.",
       models: [
         "Magic",
         "Chat",
@@ -14,14 +14,14 @@ window.MODEL_MISSION_CATALOGS = {
         "Claude_Opus",
         "Claude_Fable",
         "Mai_Auto",
-        "Gpt_6_Sol_Chat",
+        "Gpt_62_Chat",
         "Gpt_62_Sol_Reasoning",
         "Gpt_62_Astra_Reasoning"
       ]
     },
     cowork: {
       confidence: "account-observed",
-      source: "Authenticated Microsoft 365 Copilot Cowork model picker captured (2026-11-25): Auto and Fast; Claude submenu: Opus 5.5, Opus 5.5 Fast, Sonnet 5.5; GPT submenu: GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.2 Sol Fast. Picker exposed labels but not state IDs; retained the existing exact IDs after matching visible choices. No Anthropic/API source used.",
+      source: "Authenticated Microsoft 365 Copilot Cowork picker captured (2026-12-14): Auto and Fast (autoFast). Claude submenu: Opus 5.5=opus-5.5, Opus 5.5 Fast=opus-5.5-fast, Sonnet 5.5=sonnet-5.5. GPT submenu: GPT 6.2 Astra=gpt-6.2-astra, GPT 6.2 Astra Fast=gpt-6.2-astra-fast, GPT 6.2 Sol=gpt-6.2-sol-substrate, GPT 6.2 Sol Fast=gpt-6.2-sol-fast. IDs were read from the authenticated Cowork picker's own in-product model response; no Anthropic API catalog used.",
       models: [
         "auto",
         "autoFast",
@@ -29,6 +29,7 @@ window.MODEL_MISSION_CATALOGS = {
         "opus-5.5-fast",
         "sonnet-5.5",
         "gpt-6.2-astra",
+        "gpt-6.2-astra-fast",
         "gpt-6.2-sol-substrate",
         "gpt-6.2-sol-fast"
       ]

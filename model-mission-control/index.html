@@ -698,6 +698,14 @@ const COWORK_MODELS = [
     scores: {reasoning: 9, speed: 6, coding: 8, writing: 8, tools: 8, context: 8}
   },
   {
+    id: "gpt-6.2-astra-fast", name: "GPT 6.2 Astra Fast", family: "OpenAI", tier: "fast",
+    known: "Faster responses for hard work; the picker marks it as 2x usage.",
+    excels: "Shorter-turnaround iterations on complex analysis and technical tasks.",
+    best: ["Fast technical iterations", "Quick analysis", "Rapid debugging"],
+    caveat: "The picker marks this choice as 2x usage; no benchmark comparison is implied.",
+    scores: {reasoning: 8, speed: 9, coding: 8, writing: 7, tools: 8, context: 8}
+  },
+  {
     id: "gpt-6.2-sol-substrate", name: "GPT 6.2 Sol", family: "OpenAI", tier: "power",
     known: "The picker describes it as intelligent and efficient for hard work.",
     excels: "Reasoning and technical work that needs a capable, balanced approach.",
@@ -797,11 +805,19 @@ const COPILOT_MODELS = [
     scores: {reasoning: 6, speed: 8, coding: 7, writing: 6, tools: 6, context: 6}
   },
   {
-    id: "Gpt_6_Sol_Chat", name: "GPT-6 (Gpt_6_Sol_Chat)", family: "OpenAI", tier: "general",
-    known: "The GPT submenu maps this ID to GPT-6.",
+    id: "Gpt_6_Sol_Chat", name: "GPT-6 (legacy picker ID)", family: "OpenAI", tier: "general",
+    known: "Retained as the former GPT-6 picker profile; this symbolic ID is absent from the current picker capture.",
     excels: "General-purpose analysis, writing, and technical questions.",
     best: ["Cross-domain tasks", "Analysis", "Drafting"],
-    caveat: "Picker label does not specify a particular reasoning or speed profile.",
+    caveat: "Historical profile only; use the current GPT-6.2 picker ID instead.",
+    scores: {reasoning: 8, speed: 7, coding: 8, writing: 8, tools: 7, context: 8}
+  },
+  {
+    id: "Gpt_62_Chat", name: "GPT-6.2", family: "OpenAI", tier: "general",
+    known: "The GPT submenu maps this symbolic ID to GPT-6.2.",
+    excels: "General-purpose analysis, writing, and technical questions.",
+    best: ["Cross-domain tasks", "Technical Q&A", "Structured planning"],
+    caveat: "The picker does not state a specific specialization or comparative ranking.",
     scores: {reasoning: 8, speed: 7, coding: 8, writing: 8, tools: 7, context: 8}
   },
   {
@@ -900,8 +916,8 @@ const PLATFORMS = {
     name: "Microsoft 365 Copilot",
     shortName: "Copilot",
     models: COPILOT_MODELS,
-    notice: "Exact top-level modes and Claude/GPT submenu choices observed in this Microsoft 365 Copilot account on November 28, 2026. Options can change by tenant, surface, license, region, policy, or release.",
-    source: "Authenticated Microsoft 365 Copilot Chat model picker (2026-11-28)",
+    notice: "Top-level modes and Claude/GPT submenu choices were observed in the authenticated Microsoft 365 Copilot Chat picker on December 14, 2026. Options can change by tenant, surface, license, region, policy, or release.",
+    source: "Authenticated Microsoft 365 Copilot Chat model picker (2026-12-14)",
     sourceUrl: "",
     catalogLabel: "Account-observed catalog"
   },
@@ -909,8 +925,8 @@ const PLATFORMS = {
     name: "Microsoft Copilot Cowork",
     shortName: "Cowork",
     models: COWORK_MODELS,
-    notice: "Exact Auto/Fast choices and Claude/GPT submenu options observed in the authenticated Microsoft Copilot Cowork picker on November 28, 2026. Picker labels and availability can change.",
-    source: "Authenticated Microsoft Copilot Cowork model picker (2026-11-28)",
+    notice: "Auto/Fast choices and Claude/GPT submenu options were observed in the authenticated Microsoft Copilot Cowork picker on December 14, 2026. Picker labels and availability can change.",
+    source: "Authenticated Microsoft Copilot Cowork model picker (2026-12-14)",
     sourceUrl: "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/",
     catalogLabel: "Account-observed catalog"
   },
